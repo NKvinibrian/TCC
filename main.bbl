@@ -1,0 +1,404 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{abrash1997}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b6eaed5eb9b3c64049ed3956fabf64f6}{%
+           family={Abrash},
+           familyi={A\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Albany}%
+      }
+      \list{publisher}{1}{%
+        {Coriolis Group}%
+      }
+      \strng{namehash}{b6eaed5eb9b3c64049ed3956fabf64f6}
+      \strng{fullhash}{b6eaed5eb9b3c64049ed3956fabf64f6}
+      \strng{fullhashraw}{b6eaed5eb9b3c64049ed3956fabf64f6}
+      \strng{bibnamehash}{b6eaed5eb9b3c64049ed3956fabf64f6}
+      \strng{authorbibnamehash}{b6eaed5eb9b3c64049ed3956fabf64f6}
+      \strng{authornamehash}{b6eaed5eb9b3c64049ed3956fabf64f6}
+      \strng{authorfullhash}{b6eaed5eb9b3c64049ed3956fabf64f6}
+      \strng{authorfullhashraw}{b6eaed5eb9b3c64049ed3956fabf64f6}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Michael Abrash's graphics programming black book}
+      \field{year}{1997}
+    \endentry
+    \entry{barr2006}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=1f590f436d602e75c03b0fa9947edc3c}{%
+           family={Barr},
+           familyi={B\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a2b6ae845e70ca51fd0842b872fa8dd5}{%
+           family={Massa},
+           familyi={M\bibinitperiod},
+           given={Anthony},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Sebastopol}%
+      }
+      \list{publisher}{1}{%
+        {O'Reilly Media}%
+      }
+      \strng{namehash}{de97cf125bb14b949d54276c9fb2e194}
+      \strng{fullhash}{de97cf125bb14b949d54276c9fb2e194}
+      \strng{fullhashraw}{de97cf125bb14b949d54276c9fb2e194}
+      \strng{bibnamehash}{de97cf125bb14b949d54276c9fb2e194}
+      \strng{authorbibnamehash}{de97cf125bb14b949d54276c9fb2e194}
+      \strng{authornamehash}{de97cf125bb14b949d54276c9fb2e194}
+      \strng{authorfullhash}{de97cf125bb14b949d54276c9fb2e194}
+      \strng{authorfullhashraw}{de97cf125bb14b949d54276c9fb2e194}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Programming embedded systems: with C and GNU development tools}
+      \field{year}{2006}
+    \endentry
+    \entry{bellard1997}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=4337d6f14dfa35071b858acc19f95129}{%
+           family={Bellard},
+           familyi={B\bibinitperiod},
+           given={Fabrice},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4337d6f14dfa35071b858acc19f95129}
+      \strng{fullhash}{4337d6f14dfa35071b858acc19f95129}
+      \strng{fullhashraw}{4337d6f14dfa35071b858acc19f95129}
+      \strng{bibnamehash}{4337d6f14dfa35071b858acc19f95129}
+      \strng{authorbibnamehash}{4337d6f14dfa35071b858acc19f95129}
+      \strng{authornamehash}{4337d6f14dfa35071b858acc19f95129}
+      \strng{authorfullhash}{4337d6f14dfa35071b858acc19f95129}
+      \strng{authorfullhashraw}{4337d6f14dfa35071b858acc19f95129}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{TinyGL}: a small implementation of {OpenGL}}
+      \field{urlday}{1}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{1997}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://bellard.org/TinyGL
+      \endverb
+      \verb{url}
+      \verb https://bellard.org/TinyGL
+      \endverb
+    \endentry
+    \entry{espressif2023}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ESP32} technical reference manual}
+      \field{urlday}{1}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.espressif.com
+      \endverb
+      \verb{url}
+      \verb https://docs.espressif.com
+      \endverb
+    \endentry
+    \entry{foley1997}{book}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=61151e3691774bd7a6ecf72e3c15d034}{%
+           family={Foley},
+           familyi={F\bibinitperiod},
+           given={James\bibnamedelima D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a5fcd842318c1ebb5f8d0f02842fc6e8}{%
+           family={{van Dam}},
+           familyi={v\bibinitperiod},
+           given={Andries},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9ee938827b8287c3d03a5d33738bed30}{%
+           family={Feiner},
+           familyi={F\bibinitperiod},
+           given={Steven\bibnamedelima K.},
+           giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f301cb8654c4029713c65f456589d819}{%
+           family={Hughes},
+           familyi={H\bibinitperiod},
+           given={John\bibnamedelima F.},
+           giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Reading}%
+      }
+      \list{publisher}{1}{%
+        {Addison-Wesley}%
+      }
+      \strng{namehash}{cf4d80734882b19e122eecb03a83971a}
+      \strng{fullhash}{3aab88c86ee81a15a63e44cb9073af41}
+      \strng{fullhashraw}{3aab88c86ee81a15a63e44cb9073af41}
+      \strng{bibnamehash}{cf4d80734882b19e122eecb03a83971a}
+      \strng{authorbibnamehash}{cf4d80734882b19e122eecb03a83971a}
+      \strng{authornamehash}{cf4d80734882b19e122eecb03a83971a}
+      \strng{authorfullhash}{3aab88c86ee81a15a63e44cb9073af41}
+      \strng{authorfullhashraw}{3aab88c86ee81a15a63e44cb9073af41}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Computer graphics: principles and practice}
+      \field{year}{1997}
+    \endentry
+    \entry{gambetta2021}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=1cf0f11213db40d088c94d74a6cb71b3}{%
+           family={Gambetta},
+           familyi={G\bibinitperiod},
+           given={Gabriel},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {San Francisco}%
+      }
+      \list{publisher}{1}{%
+        {No Starch Press}%
+      }
+      \strng{namehash}{1cf0f11213db40d088c94d74a6cb71b3}
+      \strng{fullhash}{1cf0f11213db40d088c94d74a6cb71b3}
+      \strng{fullhashraw}{1cf0f11213db40d088c94d74a6cb71b3}
+      \strng{bibnamehash}{1cf0f11213db40d088c94d74a6cb71b3}
+      \strng{authorbibnamehash}{1cf0f11213db40d088c94d74a6cb71b3}
+      \strng{authornamehash}{1cf0f11213db40d088c94d74a6cb71b3}
+      \strng{authorfullhash}{1cf0f11213db40d088c94d74a6cb71b3}
+      \strng{authorfullhashraw}{1cf0f11213db40d088c94d74a6cb71b3}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Computer graphics from scratch}
+      \field{year}{2021}
+    \endentry
+    \entry{kim2006}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=151abaa53dfc23bf4a896d0e930b36b5}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Hyunseung},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cd48e7e6c6689dab2aa5b2de3c3a258f}{%
+           family={Bae},
+           familyi={B\bibinitperiod},
+           given={Yonghwan},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a78efe6ae8f620913ab2a6bfa0c7d2a3}{%
+           family={Oh},
+           familyi={O\bibinitperiod},
+           given={Myung-Ryul},
+           giveni={M\bibinithyphendelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e8d1382f9907e3e9b84d98d4025ec49a}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Jaehoon},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=532ea0a52f23584f4dde341e3c100999}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={Younghyun},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{69047a92736c7f143445a5ed80da57b9}
+      \strng{fullhash}{2f5db74cfb43dcaf834c211ef0285c3a}
+      \strng{fullhashraw}{2f5db74cfb43dcaf834c211ef0285c3a}
+      \strng{bibnamehash}{69047a92736c7f143445a5ed80da57b9}
+      \strng{authorbibnamehash}{69047a92736c7f143445a5ed80da57b9}
+      \strng{authornamehash}{69047a92736c7f143445a5ed80da57b9}
+      \strng{authorfullhash}{2f5db74cfb43dcaf834c211ef0285c3a}
+      \strng{authorfullhashraw}{2f5db74cfb43dcaf834c211ef0285c3a}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Symposium on Circuits and Systems}
+      \field{title}{Fixed-point arithmetic for {3D} graphics on microcontrollers}
+      \field{year}{2006}
+    \endentry
+    \entry{sanglard2009}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=31d15117556a99b3a77b179bc6e5cdcb}{%
+           family={Sanglard},
+           familyi={S\bibinitperiod},
+           given={Fabien},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{31d15117556a99b3a77b179bc6e5cdcb}
+      \strng{fullhash}{31d15117556a99b3a77b179bc6e5cdcb}
+      \strng{fullhashraw}{31d15117556a99b3a77b179bc6e5cdcb}
+      \strng{bibnamehash}{31d15117556a99b3a77b179bc6e5cdcb}
+      \strng{authorbibnamehash}{31d15117556a99b3a77b179bc6e5cdcb}
+      \strng{authornamehash}{31d15117556a99b3a77b179bc6e5cdcb}
+      \strng{authorfullhash}{31d15117556a99b3a77b179bc6e5cdcb}
+      \strng{authorfullhashraw}{31d15117556a99b3a77b179bc6e5cdcb}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Game engine black book: {Wolfenstein 3D}}
+      \field{urlday}{1}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2009}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://fabiensanglard.net
+      \endverb
+      \verb{url}
+      \verb https://fabiensanglard.net
+      \endverb
+    \endentry
+    \entry{shirley2009}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=a5f91b214ec249b3087ff09da26168a4}{%
+           family={Shirley},
+           familyi={S\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0da3e81a99db5b11351a274c385d0250}{%
+           family={Marschner},
+           familyi={M\bibinitperiod},
+           given={Steve},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Natick}%
+      }
+      \list{publisher}{1}{%
+        {A K Peters}%
+      }
+      \strng{namehash}{e3ce1fd39318d25951e2bec0d5fe0a6d}
+      \strng{fullhash}{e3ce1fd39318d25951e2bec0d5fe0a6d}
+      \strng{fullhashraw}{e3ce1fd39318d25951e2bec0d5fe0a6d}
+      \strng{bibnamehash}{e3ce1fd39318d25951e2bec0d5fe0a6d}
+      \strng{authorbibnamehash}{e3ce1fd39318d25951e2bec0d5fe0a6d}
+      \strng{authornamehash}{e3ce1fd39318d25951e2bec0d5fe0a6d}
+      \strng{authorfullhash}{e3ce1fd39318d25951e2bec0d5fe0a6d}
+      \strng{authorfullhashraw}{e3ce1fd39318d25951e2bec0d5fe0a6d}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{3}
+      \field{title}{Fundamentals of computer graphics}
+      \field{year}{2009}
+    \endentry
+    \entry{wiggers2026}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=20475df032465504669fb8df09a3aaa5}{%
+           family={Wiggers},
+           familyi={W\bibinitperiod},
+           given={Vinicius\bibnamedelima Maestrelli},
+           giveni={V\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{20475df032465504669fb8df09a3aaa5}
+      \strng{fullhash}{20475df032465504669fb8df09a3aaa5}
+      \strng{fullhashraw}{20475df032465504669fb8df09a3aaa5}
+      \strng{bibnamehash}{20475df032465504669fb8df09a3aaa5}
+      \strng{authorbibnamehash}{20475df032465504669fb8df09a3aaa5}
+      \strng{authornamehash}{20475df032465504669fb8df09a3aaa5}
+      \strng{authorfullhash}{20475df032465504669fb8df09a3aaa5}
+      \strng{authorfullhashraw}{20475df032465504669fb8df09a3aaa5}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{[a completar]}
+      \field{title}{Impacto do backface culling sobre algoritmos de rasterização {3D}}
+      \field{year}{2026}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

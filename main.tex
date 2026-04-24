@@ -1,0 +1,549 @@
+% ============================================================
+% Trabalho de Conclusão de Curso I (PG I)
+% Universidade Tuiuti do Paraná
+% Autor: Vinicius Maestrelli Wiggers
+% Orientador: Prof. Chauã Queirolo
+% ============================================================
+\documentclass[
+    12pt,
+    a4paper,
+    oneside,
+    chapter=TITLE,
+    section=TITLE,
+    brazil
+]{abntex2}
+
+% ---- Codificação e idioma ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+
+% ---- Fontes ----
+\usepackage{times}          % Times New Roman
+
+% ---- Layout e margens (ABNT/UTP) ----
+\usepackage[
+    top=3cm,
+    bottom=2cm,
+    left=3cm,
+    right=2cm
+]{geometry}
+
+% ---- Espaçamento ----
+% O abntex2 (via memoir) já aplica espaçamento 1,5 por padrão.
+
+% ---- Referências ----
+\usepackage[
+    backend=biber,
+    style=abnt,
+    ittitles,
+    repeatfields=true
+]{biblatex}
+\addbibresource{referencias.bib}
+
+% ---- Figuras, tabelas e gráficos ----
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+% ---- Matemática ----
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ---- Código-fonte e pseudocódigo ----
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!60!black}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{red!70!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    tabsize=2,
+    captionpos=b,
+    inputencoding=utf8,
+    extendedchars=true,
+    literate=
+      {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'\i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+      {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+      {à}{{\`a}}1 {è}{{\`e}}1
+      {ã}{{\~a}}1 {õ}{{\~o}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1
+      {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^\i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+      {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+
+% ---- URL / hyperlinks ----
+\usepackage{url}
+
+% Links sem moldura/cor (UTP aceita links pretos; removemos as caixas coloridas)
+\hypersetup{hidelinks}
+
+% ---- Outros utilitários ----
+\usepackage{microtype}
+\usepackage{indentfirst}
+
+% Recuo de parágrafo 1,25cm (ABNT/UTP)
+\setlength{\parindent}{1.25cm}
+
+% ============================================================
+% Conformidade UTP — ajustes de tipografia e layout
+% ============================================================
+
+% --- Tamanho dos títulos: todos em 12pt (norma UTP, p.15) ---
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+
+% --- Peso dos títulos (UTP, p.16) ---
+% 1 TÍTULO (MAIÚSCULAS, negrito)        -> chapter
+% 1.1 SUBTÍTULO (MAIÚSCULAS, sem negrito) -> section
+% 1.1.1 Subtítulo (inicial maiúscula, sem negrito) -> subsection
+% 1.1.1.1 Subtítulo (inicial maiúscula, sem negrito) -> subsubsection
+\renewcommand{\ABNTEXchapterfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsubsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsubsubsectionfont}{\normalfont}
+
+% --- Sumário: mesmo padrão (chapter negrito, demais sem negrito) ---
+\renewcommand{\cftchapterfont}{\normalfont\bfseries}
+\renewcommand{\cftchapterpagefont}{\normalfont\bfseries}
+\renewcommand{\cftsectionfont}{\normalfont}
+\renewcommand{\cftsectionpagefont}{\normalfont}
+\renewcommand{\cftsubsectionfont}{\normalfont}
+\renewcommand{\cftsubsectionpagefont}{\normalfont}
+\renewcommand{\cftsubsubsectionfont}{\normalfont}
+\renewcommand{\cftsubsubsectionpagefont}{\normalfont}
+
+% --- Cabeçalho: apenas número da página no canto sup. direito, Times 10 (UTP, p.17) ---
+% Redefinimos "abntheadings" (páginas internas) e "plain" (primeira página de
+% cada capítulo, ativada por memoir) para exibir apenas o número da página.
+\makeevenhead{abntheadings}{\fontsize{10pt}{12pt}\selectfont\thepage}{}{}
+\makeoddhead{abntheadings}{}{}{\fontsize{10pt}{12pt}\selectfont\thepage}
+\makeevenfoot{abntheadings}{}{}{}
+\makeoddfoot{abntheadings}{}{}{}
+\makeevenhead{plain}{\fontsize{10pt}{12pt}\selectfont\thepage}{}{}
+\makeoddhead{plain}{}{}{\fontsize{10pt}{12pt}\selectfont\thepage}
+\makeevenfoot{plain}{}{}{}
+\makeoddfoot{plain}{}{}{}
+% Remove a régua horizontal do cabeçalho (herdada do memoir)
+\makeheadrule{abntheadings}{\textwidth}{0pt}
+\makeheadrule{plain}{\textwidth}{0pt}
+
+% --- Capa (UTP, p.29) ---
+% UNIVERSIDADE, AUTOR, TÍTULO, CIDADE e ANO em MAIÚSCULAS, negrito, Times 12.
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \centering
+    \normalsize
+    \textbf{\MakeUppercase{\imprimirinstituicao}}
+
+    \vspace*{2cm}
+    \textbf{\MakeUppercase{\imprimirautor}}
+
+    \vspace*{\fill}
+    \textbf{\MakeUppercase{\imprimirtitulo}}
+    \vspace*{\fill}
+
+    \textbf{\MakeUppercase{\imprimirlocal}}\\
+    \textbf{\imprimirdata}
+  \end{capa}%
+}
+
+% --- Folha de rosto (UTP, p.31) ---
+% AUTOR -> TÍTULO -> NOTA EXPLICATIVA (8 cm da margem esquerda, Times 10,
+% espaçamento simples, sem negrito, contendo o orientador) -> CIDADE -> ANO.
+\renewcommand{\folhaderostocontent}{%
+  \begin{center}%
+    \normalsize
+    \textbf{\MakeUppercase{\imprimirautor}}
+
+    \vspace*{\fill}\vspace*{\fill}
+    \textbf{\MakeUppercase{\imprimirtitulo}}
+    \vspace*{\fill}
+
+    \hspace*{.45\textwidth}%
+    \begin{minipage}{.5\textwidth}%
+      \SingleSpacing\fontsize{10pt}{12pt}\selectfont
+      \noindent\imprimirpreambulo\par
+      \vspace{0.8em}
+      \noindent Orientador: \imprimirorientador
+    \end{minipage}%
+
+    \vspace*{\fill}
+    \textbf{\MakeUppercase{\imprimirlocal}}
+
+    \vspace{\onelineskip}
+    \textbf{\imprimirdata}
+  \end{center}%
+}
+
+% ============================================================
+% Metadados do trabalho
+% ============================================================
+\titulo{Desenvolvimento de uma Engine 3D Baseada em Rasterização por Software para Sistemas Embarcados}
+\autor{Vinicius Maestrelli Wiggers}
+\data{2026}
+\orientador{Prof. Chauã Queirolo}
+\instituicao{Universidade Tuiuti do Paraná}
+\local{Curitiba}
+\tipotrabalho{Projeto de Graduação I}
+\preambulo{%
+    Documento apresentado ao Curso de Ciência da Computação da
+    Universidade Tuiuti do Paraná, como requisito parcial para
+    a disciplina de Projeto de Graduação I.%
+}
+
+% ============================================================
+\begin{document}
+
+% ============================================================
+% Elementos pré-textuais
+% ============================================================
+\pretextual
+
+\imprimircapa
+\imprimirfolhaderosto*
+
+% ---- Resumo em português ----
+\begin{resumo}
+    Este trabalho trata do desenvolvimento de uma \emph{engine} 3D baseada em rasterização por software, voltada a sistemas embarcados de recursos restritos, em especial ao microcontrolador ESP32. A motivação decorre do fato de que as \emph{engines} gráficas modernas dependem de unidades de processamento gráfico (GPU), dispositivo ausente na maior parte das plataformas embarcadas. Propõe-se, como alternativa, o retorno a técnicas históricas de rasterização em CPU, adaptadas às restrições de memória e desempenho desse tipo de hardware. Apresenta-se a fundamentação teórica necessária ao trabalho, abordando computação gráfica tridimensional, rasterização por software, matemática para computação gráfica, sistemas embarcados e técnicas de otimização para hardware limitado --- com destaque para o algoritmo do pintor (\emph{paint order}), a aritmética de ponto fixo e o \emph{backface culling}. Por fim, revisam-se os trabalhos relacionados que inspiram e delimitam a pesquisa. O resultado esperado, ao término do Projeto de Graduação II, é uma \emph{engine} 3D capaz de renderizar cenas tridimensionais simples em tempo interativo sobre o ESP32.
+
+    \vspace{\onelineskip}
+    \noindent\textbf{Palavras-chave:} computação gráfica; rasterização por software; sistemas embarcados; ESP32; \emph{engine} 3D.
+\end{resumo}
+
+% ---- Abstract ----
+\begin{resumo}[Abstract]
+    \begin{otherlanguage*}{english}
+        This work addresses the development of a 3D engine based on software rasterization, targeted at resource-constrained embedded systems, particularly the ESP32 microcontroller. The motivation arises from the fact that modern graphics engines rely on graphics processing units (GPUs), which are absent from most embedded platforms. As an alternative, we revisit historical CPU-based rasterization techniques, adapted to the memory and performance constraints of such hardware. This document presents the theoretical foundation required for the work, covering three-dimensional computer graphics, software rasterization, mathematics for computer graphics, embedded systems, and optimization techniques for limited hardware~--- with emphasis on the painter's algorithm (paint order), fixed-point arithmetic, and backface culling. It also reviews the related works that inspire and delimit this research. The expected outcome, at the end of the follow-up project, is a 3D engine capable of rendering simple three-dimensional scenes at interactive rates on the ESP32.
+
+        \vspace{\onelineskip}
+        \noindent\textbf{Keywords:} computer graphics; software rasterization; embedded systems; ESP32; 3D engine.
+    \end{otherlanguage*}
+\end{resumo}
+
+% ---- Lista de ilustrações ----
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+% ---- Sumário ----
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ============================================================
+% Elementos textuais
+% ============================================================
+\textual
+
+% ------------------------------------------------------------
+\chapter{Introdução}
+\label{ch:introducao}
+
+A computação gráfica tridimensional está presente em uma ampla gama de aplicações contemporâneas, que vão de jogos eletrônicos e simuladores a sistemas de visualização industrial, realidade virtual e interfaces de dispositivos da Internet das Coisas (IoT). Em boa parte dessas aplicações, a renderização em tempo real é viabilizada por unidades de processamento gráfico (GPU), que implementam em hardware todo o \emph{pipeline} gráfico.
+
+No contexto de sistemas embarcados, entretanto, esse cenário se inverte. Grande parte dos microcontroladores atualmente empregados em dispositivos IoT --- como as famílias Arduino e ESP32 --- não dispõe de GPU. As \emph{engines} 3D modernas, fortemente acopladas ao hardware gráfico dedicado, tornam-se assim inviáveis nessas plataformas. Ainda que tenham aumentado a frequência de operação e a quantidade de memória disponível nesses dispositivos, permanece a restrição arquitetural: não há \emph{hardware} gráfico especializado a que as bibliotecas tradicionais possam recorrer.
+
+Uma solução historicamente adotada para contornar essa limitação é a rasterização por \emph{software}, na qual todo o \emph{pipeline} gráfico --- da transformação de vértices à geração dos pixels finais --- é executado pela CPU. Essa abordagem foi a base dos primeiros jogos 3D em computadores pessoais, antes da popularização das GPUs, e vem sendo retomada em trabalhos voltados a \emph{hardware} limitado.
+
+O presente trabalho, desenvolvido ao longo das disciplinas de Projeto de Graduação I e II da Universidade Tuiuti do Paraná, propõe o desenvolvimento de uma \emph{engine} 3D baseada em rasterização por \emph{software} voltada a sistemas embarcados, tendo como plataforma de referência o microcontrolador ESP32. Este documento corresponde à etapa de Projeto de Graduação I e tem por objetivo apresentar a fundamentação teórica necessária ao projeto, bem como revisar os trabalhos relacionados que embasam as decisões de projeto a serem tomadas na etapa de implementação.
+
+O restante do documento está organizado como segue. O Capítulo~\ref{ch:fundamentacao} apresenta a fundamentação teórica, abordando computação gráfica tridimensional, rasterização por \emph{software}, matemática para computação gráfica, sistemas embarcados e otimização para \emph{hardware} limitado. O Capítulo~\ref{ch:relacionados} discute os trabalhos relacionados e apresenta um quadro comparativo que delimita a contribuição do presente trabalho em relação à literatura existente.
+
+% ------------------------------------------------------------
+\chapter{Fundamentação Teórica}
+\label{ch:fundamentacao}
+
+Este capítulo apresenta os conceitos fundamentais que embasam o trabalho. As Seções~\ref{sec:cg3d} e~\ref{sec:rasterizacao} discutem, respectivamente, o \emph{pipeline} gráfico tridimensional e a rasterização por \emph{software}. A Seção~\ref{sec:matematica} revisa os elementos matemáticos necessários. A Seção~\ref{sec:embarcados} caracteriza as plataformas embarcadas-alvo e a Seção~\ref{sec:otimizacao} descreve técnicas de otimização para \emph{hardware} limitado.
+
+% ---------------------------------------------
+\section{Computação Gráfica Tridimensional}
+\label{sec:cg3d}
+
+A computação gráfica tridimensional é o ramo da computação gráfica que se ocupa da representação, manipulação e exibição, em superfícies bidimensionais --- tipicamente telas ---, de objetos descritos em um espaço tridimensional \cite{shirley2009, foley1997}. Os objetos em uma cena 3D são, em geral, representados por \emph{malhas} de triângulos, cuja escolha se dá pela simplicidade geométrica do triângulo: três pontos sempre definem um plano, o que facilita os cálculos de iluminação, interpolação de atributos e interseção.
+
+A transformação dos objetos tridimensionais em uma imagem final é realizada por uma sequência de etapas conhecida como \emph{pipeline} gráfico. Os vértices dos modelos percorrem sucessivos sistemas de coordenadas: \emph{object space} (coordenadas locais do objeto), \emph{world space} (coordenadas da cena), \emph{camera space} (coordenadas relativas à câmera) e, finalmente, \emph{screen space} (coordenadas de tela, em pixels) \cite{gambetta2021}.
+
+A Figura~\ref{fig:pipeline} apresenta, de forma esquemática, as principais etapas do \emph{pipeline} gráfico adotado neste trabalho.
+
+\begin{figure}[H]
+    \centering
+    \caption{Pipeline gráfico de rasterização por software}
+    \label{fig:pipeline}
+    \begin{tikzpicture}[
+        node distance=2.5mm and 4mm,
+        box/.style={
+            draw, rectangle, rounded corners=1pt,
+            minimum height=1.2cm, minimum width=2.2cm,
+            align=center, font=\footnotesize
+        },
+        arrow/.style={-{Latex[length=2mm]}, thick}
+    ]
+        \node[box] (v)  {Vértices\\ 3D};
+        \node[box, right=of v]  (t) {Transfor-\\mações};
+        \node[box, right=of t]  (p) {Projeção\\perspectiva};
+        \node[box, below=6mm of p] (c) {Clipping};
+        \node[box, left=of c]   (o) {Ordenação\\ (paint order)};
+        \node[box, left=of o]   (r) {Rasteri-\\zação};
+        \node[box, below=6mm of r] (px) {Pixels\\ na tela};
+
+        \draw[arrow] (v)  -- (t);
+        \draw[arrow] (t)  -- (p);
+        \draw[arrow] (p)  -- (c);
+        \draw[arrow] (c)  -- (o);
+        \draw[arrow] (o)  -- (r);
+        \draw[arrow] (r)  -- (px);
+    \end{tikzpicture}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: adaptado de Gambetta (2021).}
+\end{figure}
+
+Cada etapa do \emph{pipeline} cumpre uma função específica. As \emph{transformações} levam os vértices do espaço do objeto até o espaço da câmera, aplicando translações, rotações e escalas. A \emph{projeção perspectiva} projeta os vértices do espaço 3D para o plano da imagem, simulando a perda de profundidade observada no mundo real. O \emph{clipping} descarta ou recorta primitivas que caem fora do volume visível. A \emph{ordenação} determina a ordem em que os triângulos serão desenhados, garantindo que os mais próximos sobrescrevam os mais distantes. Por fim, a \emph{rasterização} converte cada triângulo em um conjunto de pixels, preenchendo o \emph{framebuffer} --- a região de memória que representa a imagem a ser exibida.
+
+% ---------------------------------------------
+\section{Rasterização por Software}
+\label{sec:rasterizacao}
+
+Rasterização é o processo de conversão de primitivas vetoriais --- tipicamente triângulos --- em pixels de uma imagem raster \cite{foley1997}. Na rasterização por \emph{software}, todo esse processo é executado pela CPU, sem auxílio de \emph{hardware} gráfico dedicado.
+
+O algoritmo de rasterização mais comum é o de \emph{scanline}: a imagem é percorrida linha a linha e, para cada linha, o algoritmo determina os pontos de entrada e saída do triângulo, preenchendo os pixels entre eles \cite{abrash1997}. A Figura~\ref{fig:scanline} ilustra o preenchimento por \emph{scanline} de um triângulo.
+
+\begin{figure}[H]
+    \centering
+    \caption{Preenchimento de um triângulo por scanline}
+    \label{fig:scanline}
+    \begin{tikzpicture}[scale=0.9]
+        \draw[thick] (0,0) -- (3,4) -- (6,0) -- cycle;
+        \foreach \y in {0.5,1.0,1.5,2.0,2.5,3.0,3.5} {
+            \pgfmathsetmacro{\xl}{3 - (0.75 * (4-\y))}
+            \pgfmathsetmacro{\xr}{3 + (0.75 * (4-\y))}
+            \draw[blue!70, thin] (\xl,\y) -- (\xr,\y);
+        }
+        \node[right] at (6.2,2) {\footnotesize \emph{scanline}};
+        \draw[->, gray] (6.2,1.8) -- (5.2,1.5);
+    \end{tikzpicture}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor.}
+\end{figure}
+
+\subsection{Algoritmo do Pintor (Paint Order)}
+
+Para decidir quais triângulos ficam à frente de quais, duas abordagens são possíveis. A primeira é o algoritmo do \emph{z-buffer}, que mantém, para cada pixel do \emph{framebuffer}, o valor de profundidade do fragmento desenhado naquele pixel; a segunda é o chamado algoritmo do pintor (\emph{paint order}), no qual os triângulos são ordenados do mais distante ao mais próximo e desenhados nessa ordem, de modo que os da frente naturalmente sobrescrevem os de trás, como um pintor que pinta o fundo antes dos elementos em primeiro plano \cite{gambetta2021}.
+
+A principal vantagem do algoritmo do pintor para sistemas embarcados é dispensar o \emph{z-buffer}: em uma resolução de $320\times240$ pixels, um \emph{z-buffer} com 16~bits por pixel consumiria aproximadamente 150~KB de memória, valor significativo em relação aos 520~KB de SRAM disponíveis no ESP32. A ordenação, apresentada no Algoritmo~\ref{alg:paint-order}, usa o valor médio de profundidade (centróide) de cada triângulo como critério de comparação.
+
+\begin{figure}[H]
+    \centering
+    \caption{Pseudocódigo do algoritmo do pintor (paint order)}
+    \label{alg:paint-order}
+\begin{lstlisting}[mathescape=true]
+para cada triângulo T da cena:
+    T.z_medio $\leftarrow$ (T.v1.z + T.v2.z + T.v3.z) / 3
+
+ordenar lista de triângulos por z_medio decrescente
+    (maior z_medio primeiro = mais distante da câmera)
+
+para cada triângulo T na lista ordenada:
+    rasterizar(T, framebuffer)
+    # triângulos mais próximos sobrescrevem os mais distantes
+\end{lstlisting}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor, adaptado de Gambetta (2021).}
+\end{figure}
+
+É preciso reconhecer, contudo, que o algoritmo do pintor apresenta limitações conhecidas: ele falha em cenas com triângulos que se intersectam no espaço ou que formam ciclos de oclusão --- caso em que um triângulo A está à frente de B, B está à frente de C e C está à frente de A \cite{foley1997}. No contexto do presente trabalho, essa limitação é considerada aceitável, pois as cenas a serem renderizadas são simples, compostas por objetos convexos e sem interpenetrações significativas.
+
+% ---------------------------------------------
+\section{Matemática para Computação Gráfica}
+\label{sec:matematica}
+
+O \emph{pipeline} gráfico descrito na Seção~\ref{sec:cg3d} é essencialmente uma sequência de transformações lineares e projetivas aplicadas sobre vetores e matrizes. Esta seção revisa os elementos matemáticos utilizados ao longo do trabalho.
+
+\subsection{Vetores e Matrizes}
+
+Um ponto ou uma direção em um espaço tridimensional é representado por um vetor $\mathbf{v} = (x, y, z)$. Sobre vetores são definidas operações como soma, subtração, produto escalar e produto vetorial, que possuem interpretações geométricas úteis à computação gráfica: o produto escalar $\mathbf{a} \cdot \mathbf{b}$ indica a projeção de um vetor sobre o outro e é fundamental em testes de visibilidade, enquanto o produto vetorial $\mathbf{a} \times \mathbf{b}$ produz um vetor perpendicular aos dois operandos, usado, por exemplo, para calcular a normal de uma face \cite{shirley2009}.
+
+Transformações geométricas --- translação, rotação e escala --- são convenientemente expressas por matrizes quadradas. Em computação gráfica, adota-se o sistema de \emph{coordenadas homogêneas}, no qual um ponto $(x,y,z)$ é representado pelo vetor $(x,y,z,1)$ e as transformações por matrizes $4\times 4$. Esse artifício permite representar também translações --- que não são transformações lineares em $\mathbb{R}^3$ --- como multiplicações de matrizes, bem como projeções perspectivas \cite{foley1997}.
+
+A transformação composta aplicada a cada vértice é dada por
+\begin{equation}
+    M = M_{\text{projeção}} \cdot M_{\text{view}} \cdot M_{\text{model}},
+    \label{eq:composta}
+\end{equation}
+na qual $M_{\text{model}}$ transforma o vértice do espaço do objeto para o espaço do mundo, $M_{\text{view}}$ o leva ao espaço da câmera e $M_{\text{projeção}}$ o projeta no plano da imagem.
+
+A matriz de projeção perspectiva, adotada neste trabalho, é dada pela Equação~\ref{eq:projecao}, em que $f = 1 / \tan(\text{fov}/2)$, $\text{fov}$ é o ângulo de campo de visão, $\text{aspect}$ é a razão de aspecto da tela e $z_{\text{near}}$ e $z_{\text{far}}$ delimitam o volume visível em profundidade.
+
+\begin{equation}
+P =
+\begin{bmatrix}
+\dfrac{f}{\text{aspect}} & 0 & 0 & 0 \\[6pt]
+0 & f & 0 & 0 \\[6pt]
+0 & 0 & \dfrac{z_{\text{far}}+z_{\text{near}}}{z_{\text{near}}-z_{\text{far}}} & \dfrac{2\, z_{\text{far}}\, z_{\text{near}}}{z_{\text{near}}-z_{\text{far}}} \\[6pt]
+0 & 0 & -1 & 0
+\end{bmatrix}
+\label{eq:projecao}
+\end{equation}
+
+\subsection{Aritmética de Ponto Fixo}
+
+Em microcontroladores sem unidade de ponto flutuante (FPU), operações com tipos \texttt{float} são emuladas em \emph{software}, o que implica um custo de desempenho de uma a duas ordens de grandeza em relação às operações com inteiros \cite{kim2006}. Para contornar esse problema, é comum adotar aritmética de ponto fixo, na qual números reais são representados por inteiros escalados por uma potência de dois.
+
+No formato Q16.16, por exemplo, um número real $x$ é representado pelo inteiro $\lfloor x \cdot 2^{16} \rfloor$: o valor $3{,}14$ corresponde ao inteiro $3{,}14 \times 65536 = 205887$. A soma e a subtração são operações idênticas às de inteiros; a multiplicação $a \cdot b$ precisa ser seguida de um deslocamento à direita em 16 bits para manter a escala correta, como ilustra a Equação~\ref{eq:qmult}.
+
+\begin{equation}
+    (a \cdot b)_{\text{Q16.16}} = (a \cdot b) \gg 16
+    \label{eq:qmult}
+\end{equation}
+
+A adoção de ponto fixo compromete a faixa dinâmica dos números representáveis, mas, para o intervalo de valores típico de uma cena 3D de baixa complexidade, esse compromisso é aceitável \cite{kim2006}.
+
+% ---------------------------------------------
+\section{Sistemas Embarcados}
+\label{sec:embarcados}
+
+Sistemas embarcados são sistemas computacionais projetados para desempenhar uma ou poucas funções específicas, geralmente como parte de um sistema maior, e estão sujeitos a restrições de custo, consumo energético, desempenho e memória \cite{barr2006}. Microcontroladores são a tecnologia de \emph{hardware} mais comum nesses sistemas.
+
+A plataforma-alvo deste trabalho é o microcontrolador ESP32, fabricado pela Espressif Systems. Trata-se de um \emph{System-on-Chip} de baixo custo baseado em dois núcleos Xtensa LX6 de 32~bits, operando a até 240~MHz, com 520~KB de SRAM, unidade de ponto flutuante por núcleo e conectividade Wi-Fi e Bluetooth integradas \cite{espressif2023}. Essas características tornam o ESP32 uma plataforma interessante para o estudo de \emph{engines} 3D embarcadas, por representar um ponto intermediário entre \emph{hardware} gráfico dedicado e microcontroladores severamente restritos, como os da família Arduino.
+
+A Tabela~\ref{tab:plataformas} resume, de forma comparativa, as características das principais plataformas discutidas neste trabalho.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparativo entre plataformas embarcadas e um PC de referência}
+    \label{tab:plataformas}
+    \begin{tabular}{l c c c}
+        \toprule
+        \textbf{Característica} & \textbf{Arduino UNO} & \textbf{ESP32} & \textbf{PC (referência)} \\
+        \midrule
+        Clock       & 16 MHz  & 240 MHz  & 3+ GHz  \\
+        SRAM        & 2 KB    & 520 KB   & GBs     \\
+        FPU         & Não     & Sim      & Sim     \\
+        GPU         & Não     & Não      & Sim     \\
+        Linguagem   & C/C++   & C/C++    & Qualquer \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor, com base em Barr e Massa (2006) e Espressif Systems (2023).}
+\end{table}
+
+A programação para essas plataformas é, em geral, feita em C ou C++, com cuidados específicos: a alocação dinâmica de memória deve ser evitada ou fortemente restringida, de modo a evitar fragmentação do \emph{heap}, e os recursos de biblioteca padrão precisam ser usados com parcimônia \cite{barr2006}.
+
+% ---------------------------------------------
+\section{Otimização para Hardware Limitado}
+\label{sec:otimizacao}
+
+O desenvolvimento de aplicações gráficas sobre \emph{hardware} limitado exige um conjunto de técnicas de otimização que extrapolam aquelas comumente empregadas em ambientes de propósito geral. Esta seção discute as principais técnicas adotadas neste trabalho.
+
+\subsection{Aritmética de Ponto Fixo e Redução de Framebuffer}
+
+Como já discutido na Seção~\ref{sec:matematica}, a substituição de operações em ponto flutuante por aritmética de ponto fixo é uma das otimizações mais efetivas em microcontroladores sem FPU ou com FPU lenta. Além disso, a redução da resolução do \emph{framebuffer} --- por exemplo, de $320\times240$ para $160\times120$ pixels --- diminui drasticamente tanto o custo de rasterização quanto o consumo de memória, ainda que com impacto visual evidente.
+
+\subsection{Loop Unrolling e Eliminação de Divisões}
+
+O desdobramento de laços (\emph{loop unrolling}) e a substituição de divisões por deslocamentos de bits ou por multiplicações por recíprocos pré-computados são otimizações clássicas em códigos de baixo nível \cite{abrash1997}. Em CPUs sem unidade dedicada de divisão, como grande parte dos microcontroladores, a divisão é uma operação particularmente custosa, e sua eliminação dos laços internos da rasterização produz ganhos relevantes de desempenho.
+
+\subsection{Backface Culling}
+\label{sec:backface}
+
+O \emph{backface culling} consiste em descartar, antes da rasterização, os triângulos cuja face está voltada para o lado oposto ao do observador \cite{foley1997}. O critério adotado é o produto escalar entre a normal da face, $\mathbf{N}$, e o vetor de visão, $\mathbf{V}$: se $\mathbf{N} \cdot \mathbf{V} \leq 0$, a face é considerada traseira e pode ser descartada; caso contrário, a face é considerada visível e segue para a rasterização, conforme a Equação~\ref{eq:backface}.
+
+\begin{equation}
+    \text{face} =
+    \begin{cases}
+        \text{descartar}, & \text{se } \mathbf{N} \cdot \mathbf{V} \leq 0 \\
+        \text{rasterizar}, & \text{se } \mathbf{N} \cdot \mathbf{V} > 0
+    \end{cases}
+    \label{eq:backface}
+\end{equation}
+
+Conforme demonstrado em trabalho anterior deste autor \cite{wiggers2026}, essa técnica pode reduzir em até aproximadamente 50\% o número de triângulos submetidos às etapas subsequentes do \emph{pipeline}, sem impacto perceptível na qualidade visual final, uma vez que as faces descartadas jamais seriam visíveis sobre objetos fechados.
+
+\subsection{Acesso à Memória Cache-Friendly}
+
+Em microcontroladores modernos, incluindo o ESP32, o subsistema de memória apresenta diferentes níveis de latência (SRAM interna, cache de instruções, memória externa via SPI). Organizar os dados --- em especial vértices, índices e o próprio \emph{framebuffer} --- em \emph{arrays} contíguos, percorridos sequencialmente, favorece o prefetching do cache e reduz significativamente o número de ciclos gastos em acesso à memória \cite{abrash1997}.
+
+% ------------------------------------------------------------
+\chapter{Trabalhos Relacionados}
+\label{ch:relacionados}
+
+Este capítulo apresenta cinco trabalhos que se relacionam, em diferentes dimensões, com a presente pesquisa. Para cada um deles, discute-se brevemente o trabalho original, a solução adotada e a relação com o trabalho aqui proposto. Ao final, a Tabela~\ref{tab:comparativo} consolida a comparação entre os trabalhos revisados e o projeto em desenvolvimento.
+
+\section{Abrash (1997) --- Graphics Programming Black Book}
+
+\textcite{abrash1997} reúne, em um volume abrangente, as técnicas de programação gráfica empregadas nas décadas de 1980 e 1990 em computadores pessoais, em período anterior à popularização das GPUs. O trabalho detalha a implementação em \emph{software} de diversas primitivas de rasterização --- de linhas e polígonos a texturas perspectivamente corretas --- com ênfase em otimização de desempenho em CPUs x86.
+
+A relação com o presente trabalho é direta: ambas as pesquisas lidam com rasterização sem GPU e com a necessidade de extrair o máximo desempenho de um processador de propósito geral. A principal diferença está na plataforma-alvo: enquanto \textcite{abrash1997} aborda CPUs x86 em PCs, este trabalho aborda um microcontrolador de 32~bits com recursos significativamente mais restritos.
+
+\section{Bellard (1997) --- TinyGL}
+
+\textcite{bellard1997} apresenta a TinyGL, uma implementação reduzida da API OpenGL em \emph{software}, concebida como alternativa leve às implementações completas da biblioteca. Embora não seja compatível bit a bit com o padrão OpenGL, a TinyGL implementa o núcleo do \emph{pipeline} gráfico fixo, incluindo transformações, iluminação e rasterização, em tamanho de código reduzido.
+
+A relação com este trabalho reside na proposta de um \emph{pipeline} gráfico completo implementado inteiramente em \emph{software}. A diferença, novamente, é a plataforma: a TinyGL foi originalmente projetada para rodar em computadores Unix convencionais, sem preocupação com memória reduzida ou ausência de FPU --- restrições centrais no presente trabalho.
+
+\section{Kim et al.\ (2006) --- Fixed-Point Arithmetic for 3D Graphics on Microcontrollers}
+
+\textcite{kim2006} investigam especificamente o uso de aritmética de ponto fixo em \emph{pipelines} gráficos 3D executados em microcontroladores. Os autores analisam o impacto da escolha do formato Q-\emph{format} sobre precisão e desempenho, e propõem diretrizes para a implementação das transformações geométricas usuais em aritmética inteira.
+
+Esse trabalho é central para a presente pesquisa, pois fornece a base metodológica para o tratamento do problema da ausência (ou lentidão) da FPU em \emph{hardware} embarcado. A diferença está no escopo: \textcite{kim2006} focam na aritmética em si e não apresentam uma \emph{engine} completa, enquanto o presente trabalho propõe um \emph{pipeline} gráfico integral.
+
+\section{Gambetta (2021) --- Computer Graphics from Scratch}
+
+\textcite{gambetta2021} apresenta, de forma didática, todo o \emph{pipeline} gráfico de uma \emph{engine} de rasterização por \emph{software}, partindo do ponto mais elementar --- desenhar um pixel em uma tela --- até chegar a um rasterizador completo com iluminação, sombreamento e \emph{clipping}. A obra serve como referência direta para a organização do \emph{pipeline} adotado neste trabalho.
+
+Embora também trate de rasterização sem GPU, o trabalho de \textcite{gambetta2021} é voltado a ambientes computacionais convencionais, sem as restrições de memória e desempenho próprias dos sistemas embarcados. Neste sentido, o presente trabalho pode ser entendido como uma adaptação das ideias apresentadas em \textcite{gambetta2021} ao contexto embarcado.
+
+\section{Sanglard (2009) --- Code Reviews (Wolfenstein 3D)}
+
+\textcite{sanglard2009} publica uma série de análises detalhadas do código-fonte de \emph{engines} clássicas da indústria de jogos --- com destaque para \emph{Wolfenstein 3D} ---, documentando as decisões arquiteturais que viabilizaram o funcionamento desses sistemas em \emph{hardware} que, para os padrões atuais, era extremamente limitado.
+
+A relação com o presente trabalho é mais arquitetural do que algorítmica: as \emph{engines} analisadas por \textcite{sanglard2009} demonstram como organizar um sistema gráfico complexo sob severas restrições de memória e desempenho, oferecendo padrões de projeto diretamente relevantes para o \emph{hardware}-alvo deste trabalho.
+
+\section{Quadro Comparativo}
+
+A Tabela~\ref{tab:comparativo} apresenta, de forma consolidada, a relação entre os trabalhos revisados e o projeto em desenvolvimento, considerando quatro atributos: ausência de GPU, foco em \emph{hardware} embarcado, presença de rasterização por \emph{software} e disponibilidade de um \emph{pipeline} gráfico completo.
+
+\begin{table}[H]
+    \centering
+    \caption{Quadro comparativo entre os trabalhos relacionados e o presente trabalho}
+    \label{tab:comparativo}
+    \begin{tabular}{l c c c c}
+        \toprule
+        \textbf{Trabalho} & \textbf{Sem GPU} & \textbf{Embarcado} & \textbf{Rasterização} & \textbf{Pipeline completo} \\
+        \midrule
+        \textcite{abrash1997}      & Sim & Não & Sim & Não \\
+        \textcite{bellard1997}     & Sim & Não & Sim & Sim \\
+        \textcite{kim2006}         & Sim & Sim & Não & Não \\
+        \textcite{gambetta2021}    & Sim & Não & Sim & Sim \\
+        \textcite{sanglard2009}    & Sim & Não & Sim & Não \\
+        \textbf{Este trabalho}     & \textbf{Sim} & \textbf{Sim} & \textbf{Sim} & \textbf{Sim} \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor.}
+\end{table}
+
+Como se observa, nenhum dos trabalhos revisados cobre, simultaneamente, as quatro dimensões consideradas. Em particular, a interseção entre rasterização por \emph{software} em \emph{pipeline} completo e \emph{hardware} embarcado permanece pouco explorada na literatura consultada, e é nessa lacuna que o presente trabalho se insere.
+
+% ============================================================
+% Elementos pós-textuais
+% ============================================================
+\postextual
+
+\printbibliography[title={Referências}]
+
+\end{document}
