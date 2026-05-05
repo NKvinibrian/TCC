@@ -1,7 +1,9 @@
 \babel@toc {brazil}{}\relax 
 \contentsline {figure}{\numberline {1}{\ignorespaces Pipeline gráfico de rasterização por software}}{7}{figure.caption.6}%
 \contentsline {figure}{\numberline {2}{\ignorespaces Preenchimento de um triângulo por scanline}}{8}{figure.caption.7}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Pseudocódigo do algoritmo do pintor (paint order)}}{9}{figure.caption.8}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Função de aresta e triângulo como interseção de três meios-planos}}{9}{figure.caption.8}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Estratégias de travessia para a rasterização por função de aresta}}{10}{figure.caption.9}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Pseudocódigo do algoritmo do pintor (paint order)}}{11}{figure.caption.10}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 

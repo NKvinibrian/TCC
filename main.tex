@@ -337,6 +337,48 @@ O algoritmo de rasterização mais comum é o de \emph{scanline}: a imagem é pe
     {\footnotesize Fonte: o autor.}
 \end{figure}
 
+\subsection{Função de Aresta e Travessia}
+\label{sec:pineda}
+
+Uma abordagem alternativa à rasterização por \emph{scanline} é a proposta por \textcite{pineda1988}, baseada no conceito de \emph{função de aresta}. Para uma aresta orientada definida pelos pontos $(X, Y)$ e $(X+dX, Y+dY)$, define-se
+\begin{equation}
+    E(x, y) = (x - X)\, dY - (y - Y)\, dX,
+    \label{eq:edge}
+\end{equation}
+cujo sinal classifica o ponto $(x, y)$ em relação à reta de suporte: $E(x,y) > 0$ à direita, $E(x,y) < 0$ à esquerda e $E(x,y) = 0$ exatamente sobre a reta. A Figura~\ref{fig:pineda-edge} ilustra essa propriedade. Um triângulo é então caracterizado como a interseção dos lados positivos de suas três arestas: um \emph{pixel} pertence ao interior se, e somente se, as três funções de aresta avaliadas em seu centro tiverem o mesmo sinal.
+
+\begin{figure}[H]
+    \centering
+    \caption{Função de aresta e triângulo como interseção de três meios-planos}
+    \label{fig:pineda-edge}
+    \includegraphics[width=0.9\textwidth]{figuras/pineda_fig1}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: \textcite{pineda1988}.}
+\end{figure}
+
+A propriedade que torna a Equação~\ref{eq:edge} particularmente atrativa para \emph{hardware} restrito é seu cálculo incremental: avançar um \emph{pixel} em $x$ acresce $dY$ ao valor atual da função, e avançar em $y$ subtrai $dX$. O laço interno da rasterização envolve, portanto, apenas adições inteiras --- propriedade compartilhada com algoritmos clássicos como o de Bresenham, mas estendida a todo o espaço bidimensional, e não apenas a uma reta. A mesma propriedade torna o método inerentemente paralelizável: \emph{pixels} distintos podem ser classificados de forma independente, com defasagens constantes nos valores das funções de aresta \cite{pineda1988}.
+
+Definida a função de aresta, resta o problema de \emph{percorrer} a região da imagem onde se deseja avaliar a pertinência ao triângulo. Qualquer estratégia que visite todos os \emph{pixels} interiores ao menos uma vez produz o resultado correto, mas a eficiência varia substancialmente \cite{pineda1988}. A Figura~\ref{fig:pineda-traversal} apresenta duas estratégias representativas.
+
+\begin{figure}[H]
+    \centering
+    \caption{Estratégias de travessia para a rasterização por função de aresta}
+    \label{fig:pineda-traversal}
+    \includegraphics[width=0.9\textwidth]{figuras/pineda_fig3}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: \textcite{pineda1988}.}
+\end{figure}
+
+A travessia pelo \emph{bounding box} (Figura~\ref{fig:pineda-traversal}, à esquerda) é a mais simples de implementar: avalia-se cada \emph{pixel} do menor retângulo que contém o triângulo, descartando aqueles para os quais alguma função de aresta é negativa. A simplicidade tem como contrapartida o desperdício de avaliações: para um triângulo retângulo isósceles inscrito em seu \emph{bounding box}, aproximadamente metade dos \emph{pixels} testados está fora do triângulo; em triângulos finos e oblíquos, essa fração pode ultrapassar 80\%.
+
+Estratégias mais elaboradas (à direita) reduzem esse desperdício seguindo apenas o interior do triângulo --- por exemplo, partindo de uma linha-base interna e expandindo lateralmente até encontrar uma aresta \cite{pineda1988}. Em termos assintóticos, ambas têm complexidade proporcional à área do triângulo; em termos constantes, uma travessia inteligente aproxima-se do mínimo teórico --- avaliar apenas \emph{pixels} interiores --- ao custo de um controle de fluxo mais complexo.
+
+Para o \emph{hardware}-alvo deste trabalho há ainda um terceiro fator a considerar: o padrão de acesso à memória. \textcite{pineda1988} observa que o desempenho da rasterização em sistemas com \emph{framebuffer} em DRAM ou VRAM tende a ser limitado pela banda de memória, e não pelo cômputo das funções de aresta. Travessias que percorrem a imagem em blocos retangulares contíguos, alinhados ao tamanho da palavra de memória, favorecem o acesso por palavras inteiras e o reaproveitamento de linhas de \emph{cache}. Esse aspecto é particularmente relevante no ESP32, em que parte da memória encontra-se em SPI externo e está sujeita a latências significativamente maiores que as da SRAM interna \cite{espressif2023}.
+
+A escolha entre \emph{scanline} clássico e travessia por função de aresta é, portanto, um compromisso entre simplicidade de implementação, regularidade do laço interno e eficiência de acesso à memória. No contexto deste trabalho, a função de aresta é especialmente atrativa pela ausência de divisões e multiplicações no laço interno --- alinhada à decisão de adotar aritmética de ponto fixo (Seção~\ref{sec:matematica}) --- e pelo ganho potencial de localidade no acesso ao \emph{framebuffer}.
+
 \subsection{Algoritmo do Pintor (Paint Order)}
 
 Para decidir quais triângulos ficam à frente de quais, duas abordagens são possíveis. A primeira é o algoritmo do \emph{z-buffer}, que mantém, para cada pixel do \emph{framebuffer}, o valor de profundidade do fragmento desenhado naquele pixel; a segunda é o chamado algoritmo do pintor (\emph{paint order}), no qual os triângulos são ordenados do mais distante ao mais próximo e desenhados nessa ordem, de modo que os da frente naturalmente sobrescrevem os de trás, como um pintor que pinta o fundo antes dos elementos em primeiro plano \cite{gambetta2021}.

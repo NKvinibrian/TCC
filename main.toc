@@ -8,27 +8,28 @@
 \contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Fundamentação Teórica}}{7}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Computação Gráfica Tridimensional}{7}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Rasterização por Software}{8}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Algoritmo do Pintor (Paint Order)}{8}{subsection.2.2.1}%
-\contentsline {section}{\numberline {2.3}Matemática para Computação Gráfica}{9}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Vetores e Matrizes}{9}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Aritmética de Ponto Fixo}{10}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4}Sistemas Embarcados}{10}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Otimização para Hardware Limitado}{11}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Aritmética de Ponto Fixo e Redução de Framebuffer}{11}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Loop Unrolling e Eliminação de Divisões}{11}{subsection.2.5.2}%
-\contentsline {subsection}{\numberline {2.5.3}Backface Culling}{12}{subsection.2.5.3}%
-\contentsline {subsection}{\numberline {2.5.4}Acesso à Memória Cache-Friendly}{12}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.2.1}Função de Aresta e Travessia}{8}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Algoritmo do Pintor (Paint Order)}{11}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Matemática para Computação Gráfica}{11}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Vetores e Matrizes}{12}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Aritmética de Ponto Fixo}{12}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Sistemas Embarcados}{13}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Otimização para Hardware Limitado}{13}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Aritmética de Ponto Fixo e Redução de Framebuffer}{14}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Loop Unrolling e Eliminação de Divisões}{14}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Backface Culling}{14}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Acesso à Memória Cache-Friendly}{14}{subsection.2.5.4}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Trabalhos Relacionados}}{13}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Abrash (1997) --- Graphics Programming Black Book}{13}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Bellard (1997) --- TinyGL}{13}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Kim et al.\ (2006) --- Fixed-Point Arithmetic for 3D Graphics on Microcontrollers}{13}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Gambetta (2021) --- Computer Graphics from Scratch}{14}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Sanglard (2009) --- Code Reviews (Wolfenstein 3D)}{14}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Quadro Comparativo}{14}{section.3.6}%
+\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Trabalhos Relacionados}}{15}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Abrash (1997) --- Graphics Programming Black Book}{15}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Bellard (1997) --- TinyGL}{15}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Kim et al.\ (2006) --- Fixed-Point Arithmetic for 3D Graphics on Microcontrollers}{15}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Gambetta (2021) --- Computer Graphics from Scratch}{16}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Sanglard (2009) --- Code Reviews (Wolfenstein 3D)}{16}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Quadro Comparativo}{16}{section.3.6}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{Referências}{16}{section*.14}%
+\contentsline {chapter}{Referências}{18}{section*.15}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 

@@ -296,6 +296,38 @@
       \field{title}{Fixed-point arithmetic for {3D} graphics on microcontrollers}
       \field{year}{2006}
     \endentry
+    \entry{pineda1988}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=1bcfcbbb4e878adcd714bed4e594fe93}{%
+           family={Pineda},
+           familyi={P\bibinitperiod},
+           given={Juan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{1bcfcbbb4e878adcd714bed4e594fe93}
+      \strng{fullhash}{1bcfcbbb4e878adcd714bed4e594fe93}
+      \strng{fullhashraw}{1bcfcbbb4e878adcd714bed4e594fe93}
+      \strng{bibnamehash}{1bcfcbbb4e878adcd714bed4e594fe93}
+      \strng{authorbibnamehash}{1bcfcbbb4e878adcd714bed4e594fe93}
+      \strng{authornamehash}{1bcfcbbb4e878adcd714bed4e594fe93}
+      \strng{authorfullhash}{1bcfcbbb4e878adcd714bed4e594fe93}
+      \strng{authorfullhashraw}{1bcfcbbb4e878adcd714bed4e594fe93}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computer Graphics}
+      \field{note}{Proceedings of {SIGGRAPH '88}}
+      \field{number}{4}
+      \field{title}{A parallel algorithm for polygon rasterization}
+      \field{volume}{22}
+      \field{year}{1988}
+      \field{pages}{17\bibrangedash 20}
+      \range{pages}{4}
+    \endentry
     \entry{sanglard2009}{online}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=31d15117556a99b3a77b179bc6e5cdcb}{%
