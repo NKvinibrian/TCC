@@ -242,6 +242,37 @@
       \field{title}{Computer graphics from scratch}
       \field{year}{2021}
     \endentry
+    \entry{gouraud1971}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=6d9ffbf7450a90918105494af9c43341}{%
+           family={Gouraud},
+           familyi={G\bibinitperiod},
+           given={Henri},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{6d9ffbf7450a90918105494af9c43341}
+      \strng{fullhash}{6d9ffbf7450a90918105494af9c43341}
+      \strng{fullhashraw}{6d9ffbf7450a90918105494af9c43341}
+      \strng{bibnamehash}{6d9ffbf7450a90918105494af9c43341}
+      \strng{authorbibnamehash}{6d9ffbf7450a90918105494af9c43341}
+      \strng{authornamehash}{6d9ffbf7450a90918105494af9c43341}
+      \strng{authorfullhash}{6d9ffbf7450a90918105494af9c43341}
+      \strng{authorfullhashraw}{6d9ffbf7450a90918105494af9c43341}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{IEEE} Transactions on Computers}
+      \field{number}{6}
+      \field{title}{Continuous shading of curved surfaces}
+      \field{volume}{C-20}
+      \field{year}{1971}
+      \field{pages}{623\bibrangedash 629}
+      \range{pages}{7}
+    \endentry
     \entry{kim2006}{inproceedings}{}{}
       \name{author}{5}{}{%
         {{un=0,uniquepart=base,hash=151abaa53dfc23bf4a896d0e930b36b5}{%
@@ -295,6 +326,37 @@
       \field{booktitle}{International Symposium on Circuits and Systems}
       \field{title}{Fixed-point arithmetic for {3D} graphics on microcontrollers}
       \field{year}{2006}
+    \endentry
+    \entry{phong1975}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ad1ca902b14e36805e8a9ac4e0e12fe5}{%
+           family={Phong},
+           familyi={P\bibinitperiod},
+           given={Bui\bibnamedelima Tuong},
+           giveni={B\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ad1ca902b14e36805e8a9ac4e0e12fe5}
+      \strng{fullhash}{ad1ca902b14e36805e8a9ac4e0e12fe5}
+      \strng{fullhashraw}{ad1ca902b14e36805e8a9ac4e0e12fe5}
+      \strng{bibnamehash}{ad1ca902b14e36805e8a9ac4e0e12fe5}
+      \strng{authorbibnamehash}{ad1ca902b14e36805e8a9ac4e0e12fe5}
+      \strng{authornamehash}{ad1ca902b14e36805e8a9ac4e0e12fe5}
+      \strng{authorfullhash}{ad1ca902b14e36805e8a9ac4e0e12fe5}
+      \strng{authorfullhashraw}{ad1ca902b14e36805e8a9ac4e0e12fe5}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Communications of the {ACM}}
+      \field{number}{6}
+      \field{title}{Illumination for computer generated pictures}
+      \field{volume}{18}
+      \field{year}{1975}
+      \field{pages}{311\bibrangedash 317}
+      \range{pages}{7}
     \endentry
     \entry{pineda1988}{article}{}{}
       \name{author}{1}{}{%

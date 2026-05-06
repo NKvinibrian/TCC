@@ -263,7 +263,7 @@ O restante do documento está organizado como segue. O Capítulo~\ref{ch:fundame
 \chapter{Fundamentação Teórica}
 \label{ch:fundamentacao}
 
-Este capítulo apresenta os conceitos fundamentais que embasam o trabalho. As Seções~\ref{sec:cg3d} e~\ref{sec:rasterizacao} discutem, respectivamente, o \emph{pipeline} gráfico tridimensional e a rasterização por \emph{software}. A Seção~\ref{sec:matematica} revisa os elementos matemáticos necessários. A Seção~\ref{sec:embarcados} caracteriza as plataformas embarcadas-alvo e a Seção~\ref{sec:otimizacao} descreve técnicas de otimização para \emph{hardware} limitado.
+Este capítulo apresenta os conceitos fundamentais que embasam o trabalho. As Seções~\ref{sec:cg3d} e~\ref{sec:rasterizacao} discutem, respectivamente, o \emph{pipeline} gráfico tridimensional e a rasterização por \emph{software}. As Seções~\ref{sec:shading} e~\ref{sec:textures} fecham o pipeline de renderização tratando, respectivamente, da iluminação/sombreamento e da texturização. A Seção~\ref{sec:matematica} revisa os elementos matemáticos necessários. A Seção~\ref{sec:embarcados} caracteriza as plataformas embarcadas-alvo e a Seção~\ref{sec:otimizacao} descreve técnicas de otimização para \emph{hardware} limitado.
 
 % ---------------------------------------------
 \section{Computação Gráfica Tridimensional}
@@ -314,27 +314,78 @@ Cada etapa do \emph{pipeline} cumpre uma função específica. As \emph{transfor
 \section{Rasterização por Software}
 \label{sec:rasterizacao}
 
-Rasterização é o processo de conversão de primitivas vetoriais --- tipicamente triângulos --- em pixels de uma imagem raster \cite{foley1997}. Na rasterização por \emph{software}, todo esse processo é executado pela CPU, sem auxílio de \emph{hardware} gráfico dedicado.
+Rasterização é o processo de conversão de primitivas vetoriais --- tipicamente triângulos --- em pixels de uma imagem \emph{raster} \cite{foley1997}. Na rasterização por \emph{software}, todo esse processo é executado pela CPU, sem auxílio de \emph{hardware} gráfico dedicado.
 
-O algoritmo de rasterização mais comum é o de \emph{scanline}: a imagem é percorrida linha a linha e, para cada linha, o algoritmo determina os pontos de entrada e saída do triângulo, preenchendo os pixels entre eles \cite{abrash1997}. A Figura~\ref{fig:scanline} ilustra o preenchimento por \emph{scanline} de um triângulo.
+A abordagem clássica, descrita didaticamente por \textcite{gambetta2021}, consiste em tratar o triângulo como uma pilha de segmentos horizontais empilhados verticalmente \cite[p.~92]{gambetta2021}. Para cada coordenada $y$ inteira entre o vértice mais baixo e o mais alto do triângulo, determinam-se as coordenadas $x_{\text{esq}}(y)$ e $x_{\text{dir}}(y)$ que delimitam o segmento horizontal naquela linha; em seguida, preenchem-se os pixels entre essas duas coordenadas (Figura~\ref{fig:scanline}).
 
 \begin{figure}[H]
     \centering
-    \caption{Preenchimento de um triângulo por scanline}
+    \caption{Triângulo como pilha de segmentos horizontais}
     \label{fig:scanline}
-    \begin{tikzpicture}[scale=0.9]
-        \draw[thick] (0,0) -- (3,4) -- (6,0) -- cycle;
-        \foreach \y in {0.5,1.0,1.5,2.0,2.5,3.0,3.5} {
-            \pgfmathsetmacro{\xl}{3 - (0.75 * (4-\y))}
-            \pgfmathsetmacro{\xr}{3 + (0.75 * (4-\y))}
-            \draw[blue!70, thin] (\xl,\y) -- (\xr,\y);
+    \begin{tikzpicture}[scale=1.0]
+        \coordinate (P0) at (1, 0);
+        \coordinate (P1) at (5, 2);
+        \coordinate (P2) at (3, 4);
+        % Segmentos horizontais: metade inferior (y em [0,2])
+        \foreach \y in {0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8} {
+            \pgfmathsetmacro{\xl}{1 + 0.5*\y}
+            \pgfmathsetmacro{\xr}{1 + 2*\y}
+            \draw[blue!45, line width=0.55mm] (\xl, \y) -- (\xr, \y);
         }
-        \node[right] at (6.2,2) {\footnotesize \emph{scanline}};
-        \draw[->, gray] (6.2,1.8) -- (5.2,1.5);
+        % Segmentos horizontais: metade superior (y em [2,4])
+        \foreach \y in {2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8} {
+            \pgfmathsetmacro{\xl}{1 + 0.5*\y}
+            \pgfmathsetmacro{\xr}{7 - \y}
+            \draw[blue!45, line width=0.55mm] (\xl, \y) -- (\xr, \y);
+        }
+        % Contorno do triângulo
+        \draw[thick, black] (P0) -- (P1) -- (P2) -- cycle;
+        % Vértices
+        \node[below, font=\footnotesize] at (P0) {$P_0$};
+        \node[right, font=\footnotesize] at (P1) {$P_1$};
+        \node[above, font=\footnotesize] at (P2) {$P_2$};
+        % Linha em destaque em y = 2.6
+        \draw[red!80!black, line width=0.7mm] (2.3, 2.6) -- (4.4, 2.6);
+        \node[left=1pt, red!80!black, font=\scriptsize] at (2.3, 2.6) {$x_{\text{esq}}[y]$};
+        \node[right=1pt, red!80!black, font=\scriptsize] at (4.4, 2.6) {$x_{\text{dir}}[y]$};
+        % Eixo y de referência
+        \draw[->, gray!70] (-0.4, -0.1) -- (-0.4, 4.4) node[above, font=\scriptsize] {$y$};
+        \draw[gray!70, dashed] (-0.4, 2.6) -- (2.3, 2.6);
     \end{tikzpicture}
 
     \vspace{2pt}
-    {\footnotesize Fonte: o autor.}
+    {\footnotesize Fonte: o autor, inspirado em Gambetta (2021, p.~92).}
+\end{figure}
+
+A computação dos vetores $x_{\text{esq}}[\cdot]$ e $x_{\text{dir}}[\cdot]$ baseia-se em uma decomposição geométrica do triângulo. Ordenam-se os vértices $P_0, P_1, P_2$ por $y$ crescente, de modo que $y_0 \leq y_1 \leq y_2$ \cite[p.~93]{gambetta2021}. Em qualquer linha horizontal interna, um dos lados é sempre o \emph{lado longo} $P_0 P_2$, enquanto o outro é, dependendo de $y$, o lado curto $P_0 P_1$ (para $y \leq y_1$) ou o lado curto $P_1 P_2$ (para $y \geq y_1$), como mostra a Figura~\ref{fig:lados}. Os valores de $x$ ao longo de cada um desses três lados são obtidos por interpolação linear entre os $y$ dos vértices; comparando-os linha a linha, identificam-se os arrays $x_{\text{esq}}[\cdot]$ e $x_{\text{dir}}[\cdot]$ usados no preenchimento \cite[p.~94--95]{gambetta2021}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Decomposição do triângulo em lado longo e dois lados curtos}
+    \label{fig:lados}
+    \begin{tikzpicture}[scale=1.0]
+        \coordinate (P0) at (1, 0);
+        \coordinate (P1) at (5, 2);
+        \coordinate (P2) at (3, 4);
+        \draw[thick, blue!70!black, line width=0.7mm] (P0) -- (P2);
+        \draw[thick, red!70!black, line width=0.5mm] (P0) -- (P1);
+        \draw[thick, red!70!black, line width=0.5mm] (P1) -- (P2);
+        \fill (P0) circle (1.5pt);
+        \fill (P1) circle (1.5pt);
+        \fill (P2) circle (1.5pt);
+        \node[below left, font=\footnotesize] at (P0) {$P_0\;(y_0)$};
+        \node[right, font=\footnotesize] at (P1) {$P_1\;(y_1)$};
+        \node[above, font=\footnotesize] at (P2) {$P_2\;(y_2)$};
+        \node[blue!70!black, font=\scriptsize, rotate=63] at (1.55, 2.2) {lado longo $P_0 P_2$};
+        \node[red!70!black, font=\scriptsize, rotate=27] at (3.0, 0.7) {curto $P_0 P_1$};
+        \node[red!70!black, font=\scriptsize, rotate=-45] at (4.45, 3.15) {curto $P_1 P_2$};
+        \draw[gray!50, dashed] (-0.3, 0) -- (1, 0);
+        \draw[gray!50, dashed] (-0.3, 2) -- (5, 2);
+        \draw[gray!50, dashed] (-0.3, 4) -- (3, 4);
+    \end{tikzpicture}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor, inspirado em Gambetta (2021, p.~93).}
 \end{figure}
 
 \subsection{Função de Aresta e Travessia}
@@ -405,7 +456,234 @@ para cada triângulo T na lista ordenada:
     {\footnotesize Fonte: o autor, adaptado de Gambetta (2021).}
 \end{figure}
 
-É preciso reconhecer, contudo, que o algoritmo do pintor apresenta limitações conhecidas: ele falha em cenas com triângulos que se intersectam no espaço ou que formam ciclos de oclusão --- caso em que um triângulo A está à frente de B, B está à frente de C e C está à frente de A \cite{foley1997}. No contexto do presente trabalho, essa limitação é considerada aceitável, pois as cenas a serem renderizadas são simples, compostas por objetos convexos e sem interpenetrações significativas.
+\textcite[p.~150--151]{gambetta2021} aponta três limitações do algoritmo do pintor que devem ser consideradas:
+\begin{enumerate}
+    \item \textbf{Custo de ordenação:} a ordenação tem complexidade $\mathcal{O}(n \log n)$ no número de triângulos; em cenas com muitos polígonos, esse custo torna-se um gargalo de desempenho.
+    \item \textbf{Ausência de \emph{streaming}:} o algoritmo exige conhecer todos os triângulos da cena antes de iniciar a rasterização, impedindo um \emph{pipeline} no qual triângulos entram em uma ponta e pixels saem na outra.
+    \item \textbf{Casos sem ordenação válida:} para certas configurações de triângulos --- particularmente ciclos de oclusão, em que $A$ está à frente de $B$, $B$ à frente de $C$ e $C$ à frente de $A$ (Figura~\ref{fig:ciclo}) --- não existe ordem \emph{back-to-front} que produza o resultado correto.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \caption{Ciclo de oclusão: configuração sem ordenação \emph{back-to-front} válida}
+    \label{fig:ciclo}
+    \begin{tikzpicture}[scale=1.0, >=Latex]
+        \node[draw, regular polygon, regular polygon sides=3, fill=blue!20,
+              minimum size=12mm, inner sep=0pt, font=\small] (A) at (-1.8, 0.6) {$A$};
+        \node[draw, regular polygon, regular polygon sides=3, fill=red!20,
+              minimum size=12mm, inner sep=0pt, font=\small] (B) at (1.8, 0.6) {$B$};
+        \node[draw, regular polygon, regular polygon sides=3, fill=green!40!black!25,
+              minimum size=12mm, inner sep=0pt, font=\small] (C) at (0, -1.8) {$C$};
+        \draw[->, thick] (A) -- (B) node[midway, above, font=\scriptsize] {à frente de};
+        \draw[->, thick] (B) -- (C) node[midway, right=2pt, font=\scriptsize] {à frente de};
+        \draw[->, thick] (C) -- (A) node[midway, left=2pt, font=\scriptsize] {à frente de};
+    \end{tikzpicture}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor, inspirado em Gambetta (2021, p.~151).}
+\end{figure}
+
+No contexto do presente trabalho, essas limitações são consideradas aceitáveis: as cenas-alvo são compostas por poucos objetos convexos, sem interpenetrações nem ciclos de oclusão, e o número total de triângulos é mantido baixo pelas restrições do próprio \emph{hardware}.
+
+% ---------------------------------------------
+\section{Iluminação e Sombreamento}
+\label{sec:shading}
+
+A renderização de cenas tridimensionais realistas exige não apenas determinar quais pixels pertencem a cada triângulo, mas também atribuir-lhes a cor adequada em função das fontes de luz. \textcite[p.~163]{gambetta2021} distingue dois conceitos relacionados: \emph{iluminação} é o cálculo do efeito da luz sobre um único ponto da cena; \emph{sombreamento} é o conjunto de técnicas que estendem esse cálculo a todos os pontos visíveis de uma superfície. Esta seção apresenta o modelo de iluminação adotado e três abordagens clássicas de sombreamento, ordenadas por custo computacional crescente.
+
+\subsection{Modelo de Iluminação}
+
+O modelo de iluminação utilizado neste trabalho combina três componentes \cite{foley1997, shirley2009}: a iluminação \emph{ambiente}, que representa, de forma simplificada, a luz indireta do ambiente; a componente \emph{difusa}, proporcional ao cosseno do ângulo entre a normal da superfície $\mathbf{N}$ e o vetor que aponta para a fonte de luz $\mathbf{L}$; e a componente \emph{especular}, que modela reflexos brilhantes em função do ângulo entre a direção de reflexão $\mathbf{R}$ e o vetor de visão $\mathbf{V}$. A intensidade total $I_P$ em um ponto $P$ é dada pela Equação~\ref{eq:illum}, em que $I_A$ é a intensidade da iluminação ambiente, $I_i$ é a intensidade da $i$-ésima fonte de luz, e $s$ é o expoente de \emph{shininess} que controla a estreiteza do reflexo especular.
+
+\begin{equation}
+I_P = I_A + \sum_{i=1}^{n} I_i \left[ \frac{\mathbf{N} \cdot \mathbf{L}_i}{|\mathbf{N}|\,|\mathbf{L}_i|} + \left( \frac{\mathbf{R}_i \cdot \mathbf{V}}{|\mathbf{R}_i|\,|\mathbf{V}|} \right)^{\!s} \right]
+\label{eq:illum}
+\end{equation}
+
+A diferença entre as três técnicas de sombreamento descritas a seguir está em \emph{onde} a Equação~\ref{eq:illum} é avaliada e em \emph{como} o resultado é propagado para o restante do triângulo, conforme ilustra a Figura~\ref{fig:shading}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Pontos em que a iluminação é avaliada nas três técnicas de sombreamento}
+    \label{fig:shading}
+    \begin{tikzpicture}[scale=0.85]
+        % Flat shading
+        \draw[thick] (0,0) -- (2.4,0) -- (1.2,2.2) -- cycle;
+        \fill[red!80!black] (1.2, 0.73) circle (2.5pt);
+        \node[font=\footnotesize, align=center] at (1.2, -0.45) {Plano\\(\emph{flat})};
+        \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {1 cálculo\\por triângulo};
+        % Gouraud
+        \begin{scope}[shift={(4.2,0)}]
+            \draw[thick] (0,0) -- (2.4,0) -- (1.2,2.2) -- cycle;
+            \fill[red!80!black] (0,0) circle (2.5pt);
+            \fill[red!80!black] (2.4,0) circle (2.5pt);
+            \fill[red!80!black] (1.2,2.2) circle (2.5pt);
+            \node[font=\footnotesize, align=center] at (1.2, -0.45) {Gouraud};
+            \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {3 cálculos\\+ interpolação};
+        \end{scope}
+        % Phong
+        \begin{scope}[shift={(8.4,0)}]
+            \draw[thick] (0,0) -- (2.4,0) -- (1.2,2.2) -- cycle;
+            \foreach \x/\y in {%
+                0.4/0.15, 0.8/0.15, 1.2/0.15, 1.6/0.15, 2.0/0.15,
+                0.6/0.5, 1.0/0.5, 1.4/0.5, 1.8/0.5,
+                0.8/0.85, 1.2/0.85, 1.6/0.85,
+                0.95/1.2, 1.25/1.2, 1.55/1.2,
+                1.05/1.55, 1.35/1.55,
+                1.2/1.9}
+                \fill[red!80!black] (\x, \y) circle (1pt);
+            \node[font=\footnotesize, align=center] at (1.2, -0.45) {Phong};
+            \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {1 cálculo\\por pixel};
+        \end{scope}
+    \end{tikzpicture}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor, com base em Gambetta (2021, cap.~13).}
+\end{figure}
+
+\subsection{Sombreamento Plano (Flat Shading)}
+
+A técnica mais simples consiste em avaliar a iluminação uma única vez por triângulo --- por exemplo, no centróide --- e usar o valor resultante para colorir todos os pixels do triângulo \cite[p.~163--164]{gambetta2021}. O custo é mínimo: uma avaliação da Equação~\ref{eq:illum} por triângulo, sem interpolação adicional. O resultado, contudo, é visualmente facetado --- cada triângulo aparece como uma região de cor uniforme, com descontinuidades evidentes nas arestas. Para superfícies que devem aparentar curvatura, como uma esfera aproximada por triângulos, o efeito é especialmente prejudicial à qualidade visual.
+
+\subsection{Sombreamento de Gouraud}
+
+\textcite{gouraud1971} propôs uma melhoria substancial: avaliar a Equação~\ref{eq:illum} apenas nos três vértices do triângulo e interpolar linearmente os três valores ao longo da superfície, atribuindo a cada pixel a iluminação resultante. O custo passa a ser três avaliações por triângulo, mais a interpolação --- equivalente à interpolação de um atributo escalar adicional em cada pixel \cite[p.~165--168]{gambetta2021}.
+
+Para que essa interpolação produza superfícies aparentemente curvas, é necessário associar a cada vértice uma normal que represente a curvatura da superfície subjacente, e não a normal do triângulo plano em que ele se encontra \cite[p.~167]{gambetta2021}. Em modelos cujas faces devem permanecer planas, como cubos, mantém-se a normal por triângulo.
+
+A técnica produz resultados significativamente melhores que o sombreamento plano para objetos curvos, mas apresenta uma limitação característica: como a iluminação é calculada apenas nos vértices, um reflexo especular pequeno localizado no interior de um triângulo é completamente perdido na interpolação, e fontes pontuais próximas a uma face produzem o efeito oposto ao esperado --- o centro da face fica mais escuro que as bordas \cite[p.~168--169]{gambetta2021}.
+
+\subsection{Sombreamento de Phong}
+
+\textcite{phong1975} resolveu essa limitação propondo interpolar não a iluminação resultante, mas as próprias \emph{normais} ao longo da superfície do triângulo, e avaliar a Equação~\ref{eq:illum} a cada pixel \cite[p.~169--173]{gambetta2021}. O custo cresce drasticamente: uma avaliação completa da equação de iluminação por pixel renderizado, em vez de por vértice. Em compensação, reflexos especulares pequenos e variações sutis de iluminação são preservados em todo o interior do triângulo, e a aparência aproxima-se daquela produzida por traçadores de raios.
+
+A Tabela~\ref{tab:shading} resume o compromisso entre custo e qualidade das três abordagens.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparativo entre as técnicas de sombreamento}
+    \label{tab:shading}
+    \begin{tabular}{l c c}
+        \toprule
+        \textbf{Técnica}      & \textbf{Avaliações de iluminação}          & \textbf{Qualidade visual} \\
+        \midrule
+        Plano (\emph{flat})   & 1 por triângulo                            & baixa \\
+        Gouraud (1971)        & 3 por triângulo + interpolação por pixel   & média \\
+        Phong (1975)          & 1 por pixel                                & alta \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor, com base em Gambetta (2021, p.~163--173).}
+\end{table}
+
+No contexto do ESP32, o sombreamento plano é factível mesmo sem otimizações agressivas; o sombreamento de Gouraud é viável quando combinado com aritmética de ponto fixo (Seção~\ref{sec:matematica}); o sombreamento de Phong, por exigir, em cada pixel, normalização vetorial (raiz quadrada) e exponenciação para a componente especular, tende a inviabilizar a renderização em tempo interativo no \emph{hardware}-alvo deste trabalho.
+
+% ---------------------------------------------
+\section{Texturização}
+\label{sec:textures}
+
+A texturização permite adicionar detalhes visuais à superfície dos objetos sem aumentar a complexidade geométrica \cite[p.~175]{gambetta2021}. Em vez de modelar individualmente os grãos de uma madeira ou os caracteres impressos em uma placa, uma imagem pré-existente --- a \emph{textura} --- é aplicada à superfície dos triângulos durante a rasterização. Os elementos da textura são chamados de \emph{texels} (\emph{texture elements}), por analogia direta com o termo \emph{pixel}.
+
+\subsection{Coordenadas UV e Mapeamento}
+
+Para mapear pontos da textura sobre os triângulos da cena, associa-se a cada vértice um par de coordenadas $(u, v) \in [0, 1]^2$, em que $(0,0)$ corresponde ao canto superior esquerdo da textura e $(1,1)$ ao canto inferior direito \cite[p.~177]{gambetta2021}. A Figura~\ref{fig:uv} ilustra essa associação. Para um pixel interno do triângulo, as coordenadas $(u, v)$ correspondentes são obtidas por interpolação a partir dos valores nos vértices, e o \emph{texel} associado é então usado para colorir o pixel --- isolada ou conjuntamente com o resultado do sombreamento.
+
+\begin{figure}[H]
+    \centering
+    \caption{Mapeamento de coordenadas UV de um triângulo para uma textura}
+    \label{fig:uv}
+    \begin{tikzpicture}[scale=1.0]
+        % Textura (à esquerda)
+        \draw[thick] (0,0) rectangle (3,3);
+        \node[font=\scriptsize, gray, anchor=south east] at (0,3) {$(0,0)$};
+        \node[font=\scriptsize, gray, anchor=north west] at (3,0) {$(1,1)$};
+        \node[font=\footnotesize] at (1.5, -0.55) {textura ($u, v$)};
+        % Pontos UV correspondentes
+        \fill[blue!60!black] (0.7, 2.4) circle (2pt);
+        \fill[blue!60!black] (2.5, 1.7) circle (2pt);
+        \fill[blue!60!black] (1.1, 0.5) circle (2pt);
+        \node[font=\scriptsize, anchor=west] at (0.85, 2.4) {$(u_0, v_0)$};
+        \node[font=\scriptsize, anchor=east] at (2.35, 1.7) {$(u_1, v_1)$};
+        \node[font=\scriptsize, anchor=west] at (1.25, 0.5) {$(u_2, v_2)$};
+        % Triângulo (à direita)
+        \begin{scope}[shift={(6,0)}]
+            \draw[thick, fill=blue!10] (0.3, 2.7) -- (2.7, 1.6) -- (1.2, 0.4) -- cycle;
+            \fill[blue!60!black] (0.3, 2.7) circle (2pt);
+            \fill[blue!60!black] (2.7, 1.6) circle (2pt);
+            \fill[blue!60!black] (1.2, 0.4) circle (2pt);
+            \node[font=\scriptsize, anchor=south east] at (0.3, 2.7) {$P_0$};
+            \node[font=\scriptsize, anchor=west] at (2.85, 1.6) {$P_1$};
+            \node[font=\scriptsize, anchor=north] at (1.2, 0.3) {$P_2$};
+            \node[font=\footnotesize] at (1.4, -0.55) {triângulo no espaço 3D};
+        \end{scope}
+        % Setas de mapeamento
+        \draw[->, red!70!black, thick, bend left=15] (0.7, 2.4) to (6.3, 2.7);
+        \draw[->, red!70!black, thick, bend left=15] (2.5, 1.7) to (8.7, 1.6);
+        \draw[->, red!70!black, thick, bend left=15] (1.1, 0.5) to (7.2, 0.4);
+    \end{tikzpicture}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor, inspirado em Gambetta (2021, p.~177).}
+\end{figure}
+
+\subsection{Correção Perspectiva}
+
+Embora seja tentador interpolar $u$ e $v$ diretamente em coordenadas de tela, esse procedimento produz resultados incorretos sempre que a superfície texturizada não estiver paralela ao plano da câmera \cite[p.~178--179]{gambetta2021}. Faixas regularmente espaçadas no espaço 3D devem aparecer com espaçamento decrescente à medida que a superfície se afasta da câmera, mas a interpolação linear de $u$ no espaço de tela produz faixas uniformes (Figura~\ref{fig:persp}, à esquerda).
+
+\begin{figure}[H]
+    \centering
+    \caption{Texturização afim (esquerda) versus correção perspectiva (direita)}
+    \label{fig:persp}
+    \begin{tikzpicture}[scale=0.85]
+        % LADO ESQUERDO: linear u (afim, errado)
+        \draw[thick] (0,0) -- (4,0.5) -- (4,2.5) -- (0,3) -- cycle;
+        % Stripes evenly spaced in screen space
+        \foreach \t in {0.2, 0.4, 0.6, 0.8} {
+            \pgfmathsetmacro{\x}{4*\t}
+            \pgfmathsetmacro{\ybot}{0 + 0.5*\t}
+            \pgfmathsetmacro{\ytop}{3 - 0.5*\t}
+            \draw[thick, black] (\x, \ybot) -- (\x, \ytop);
+        }
+        \node[font=\footnotesize, align=center] at (2, -0.6) {Interpolação linear de $u$\\(afim)};
+        % LADO DIREITO: u/z (correção perspectiva)
+        \begin{scope}[shift={(6,0)}]
+            \draw[thick] (0,0) -- (4,0.5) -- (4,2.5) -- (0,3) -- cycle;
+            % Stripes spaced as 1/(1-0.125x) -- closer near the right (far) edge
+            \foreach \x in {1.6, 2.67, 3.43, 3.8} {
+                \pgfmathsetmacro{\ybot}{0 + 0.125*\x}
+                \pgfmathsetmacro{\ytop}{3 - 0.125*\x}
+                \draw[thick, black] (\x, \ybot) -- (\x, \ytop);
+            }
+            \node[font=\footnotesize, align=center] at (2, -0.6) {Interpolação de $u/z$\\(perspectiva-correta)};
+        \end{scope}
+    \end{tikzpicture}
+
+    \vspace{2pt}
+    {\footnotesize Fonte: o autor, inspirado em Gambetta (2021, p.~179).}
+\end{figure}
+
+A correção, demonstrada por \textcite[p.~179]{gambetta2021}, baseia-se na observação de que, embora $u$ e $v$ não variem linearmente em coordenadas de tela, $u/z$ e $v/z$ variam. Interpolam-se, portanto, esses dois valores por pixel; recuperam-se as coordenadas finais por divisão (Equação~\ref{eq:persp-uv}), em que $1/z$ é o mesmo valor já interpolado para fins de \emph{depth buffering} (quando aplicável).
+
+\begin{equation}
+u = \frac{u/z}{1/z}, \qquad v = \frac{v/z}{1/z}
+\label{eq:persp-uv}
+\end{equation}
+
+A correção perspectiva implica uma divisão por pixel, operação custosa em microcontroladores sem unidade dedicada de divisão. Implementações em \emph{hardware} restrito frequentemente abrem mão da correção (texturização \emph{afim}) em troca de desempenho, aceitando a distorção visível em planos próximos à câmera --- compromisso adotado em diversos consoles de gerações anteriores.
+
+\subsection{Filtragem}
+
+Quando a relação entre o tamanho do triângulo na tela e o tamanho da textura é desfavorável, o mapeamento direto produz artefatos visuais \cite[p.~181]{gambetta2021}. Três técnicas, com custos crescentes, mitigam essas situações:
+\begin{itemize}
+    \item \textbf{Vizinho mais próximo (\emph{nearest neighbor}):} cada pixel recebe a cor do \emph{texel} cujas coordenadas inteiras mais se aproximam do par $(u, v)$ interpolado. Custo mínimo --- uma única busca por pixel ---, mas o resultado é visualmente quadriculado quando o triângulo é maior que a textura.
+    \item \textbf{Filtragem bilinear:} os quatro \emph{texels} ao redor da posição interpolada são combinados por uma interpolação linear bidimensional \cite[p.~181--183]{gambetta2021}. Custo: quatro buscas e três interpolações por pixel; resultado visualmente suave mesmo em \emph{close-ups}.
+    \item \textbf{Mipmapping:} armazenam-se versões pré-reduzidas da textura ($w \times h$, $w/2 \times h/2$, $w/4 \times h/4$, $\ldots$), e seleciona-se a versão cujo nível de detalhe mais se aproxima do tamanho real do triângulo na tela \cite[p.~183--186]{gambetta2021}. O custo extra de memória é limitado a $\frac{4}{3}$ do tamanho da textura original, conforme a soma da série geométrica $\sum_{n=0}^{\infty} A/4^n = 4A/3$.
+\end{itemize}
+
+A combinação de filtragem bilinear com mipmapping --- conhecida como \emph{filtragem trilinear} \cite[p.~187]{gambetta2021} --- é o padrão em GPUs modernas, mas seu custo é frequentemente proibitivo em \emph{hardware} embarcado.
+
+No contexto deste trabalho, a texturização representa um custo significativo em três frentes: armazenamento (uma textura $64 \times 64$ a 16~bits por \emph{texel} ocupa 8~KB de memória, e mipmaps adicionam outros $\sim$33\%); divisão por pixel para correção perspectiva; e busca aleatória em memória para cada \emph{texel}, que prejudica o aproveitamento de \emph{cache}. A decisão entre suportar texturas, em que nível de qualidade e com qual estratégia de armazenamento (SRAM interna, PSRAM externa via SPI ou \emph{flash} ROM) é, portanto, um dos principais compromissos de projeto a serem definidos na fase de implementação.
 
 % ---------------------------------------------
 \section{Matemática para Computação Gráfica}
