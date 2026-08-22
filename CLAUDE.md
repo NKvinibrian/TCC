@@ -107,12 +107,12 @@ Qualquer mudança nessa região precisa ser checada contra o PDF renderizado (e,
 
 - **Algoritmo do Pintor (Paint Order) em vez de z-buffer:** escolhido para economizar ~150 KB de SRAM no ESP32 (resolução 320×240, 16 bits/pixel). Limitação conhecida — falha em triângulos que se intersectam ou formam ciclos de oclusão — é aceita e declarada no texto; cenas-alvo são objetos convexos simples.
 - **Aritmética de ponto fixo Q16.16:** adotada para permitir operação em MCUs sem FPU ou com FPU lenta.
-- **Backface culling:** citado a partir do artigo próprio do autor (`wiggers2026` em referencias.bib).
+- **Backface culling:** apresentado como técnica e descrito como expectativa a ser **medida experimentalmente** em PG II. A autocitação `wiggers2026` (artigo não publicado) foi **removida** por correção da banca (Prof. Angela) — não usar trabalho do próprio autor não publicado como evidência consolidada.
 - **Plataforma-alvo:** ESP32. Arduino UNO é mencionado apenas como contraste (limite inferior de restrição).
 
 ## Pendências
 
-- `referencias.bib`: entrada `wiggers2026` tem `journal = {[a completar]}` — preencher com o nome do evento/revista quando definido.
+- `referencias.bib`: a entrada `wiggers2026` foi **removida** (autocitação não publicada, vetada pela banca). Resolvido.
 - Conteúdo do Capítulo 1 (Introdução) e demais capítulos podem ser expandidos — a versão atual cumpre o mínimo exigido pelo guia para o checkpoint, mas não há limite superior.
 - Elementos opcionais **não** incluídos (a norma os permite, não exige): dedicatória, agradecimentos, epígrafe.
 

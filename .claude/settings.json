@@ -9,7 +9,10 @@
       "Bash(pdftoppm -r 300 -f 1 -l 2 -png \"../Documentos/comp175-06-pineda.pdf\" pineda_pg)",
       "Bash(sips -g pixelWidth -g pixelHeight figuras/pineda_pg-1.png figuras/pineda_pg-2.png)",
       "Bash(python3 -c \"from PIL import Image; print\\('OK'\\)\")",
-      "Bash(python3 /tmp/crop_pineda.py)"
+      "Bash(python3 /tmp/crop_pineda.py)",
+      "Bash(which latexmk *)",
+      "Read(//Users/viniciuswiggers/Library/TinyTeX/**)",
+      "Bash(latexmk -pdf -g -interaction=nonstopmode main.tex)"
     ],
     "additionalDirectories": [
       "/tmp",

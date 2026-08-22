@@ -51,6 +51,69 @@
       \field{title}{Michael Abrash's graphics programming black book}
       \field{year}{1997}
     \endentry
+    \entry{akenine2018}{book}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=f6061b73d9bdb8fceb556ed41cd144a6}{%
+           family={Akenine-Möller},
+           familyi={A\bibinithyphendelim M\bibinitperiod},
+           given={Tomas},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f2cd5883c9757f88d9a81f92ee663907}{%
+           family={Haines},
+           familyi={H\bibinitperiod},
+           given={Eric},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=eed616961e0274036a96489be8cd147e}{%
+           family={Hoffman},
+           familyi={H\bibinitperiod},
+           given={Naty},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ab7988f252cfc51abc9cd5566fd600e5}{%
+           family={Pesce},
+           familyi={P\bibinitperiod},
+           given={Angelo},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7b3325fe376584a35183d56d80f19663}{%
+           family={Iwanicki},
+           familyi={I\bibinitperiod},
+           given={Micha{ł}},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a37eb0629ae081d1dab037319d4bf54d}{%
+           family={Hillaire},
+           familyi={H\bibinitperiod},
+           given={Sébastien},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Boca Raton}%
+      }
+      \list{publisher}{1}{%
+        {{CRC} Press}%
+      }
+      \strng{namehash}{6af483c98f5e495047f6b57fcbd95609}
+      \strng{fullhash}{a6be71334b66bcd1d990a810cfaaa313}
+      \strng{fullhashraw}{a6be71334b66bcd1d990a810cfaaa313}
+      \strng{bibnamehash}{6af483c98f5e495047f6b57fcbd95609}
+      \strng{authorbibnamehash}{6af483c98f5e495047f6b57fcbd95609}
+      \strng{authornamehash}{6af483c98f5e495047f6b57fcbd95609}
+      \strng{authorfullhash}{a6be71334b66bcd1d990a810cfaaa313}
+      \strng{authorfullhashraw}{a6be71334b66bcd1d990a810cfaaa313}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{4}
+      \field{title}{Real-time rendering}
+      \field{year}{2018}
+    \endentry
     \entry{barr2006}{book}{}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=1f590f436d602e75c03b0fa9947edc3c}{%
@@ -242,6 +305,39 @@
       \field{title}{Computer graphics from scratch}
       \field{year}{2021}
     \endentry
+    \entry{gil2008}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ba72912539d99c3978f563bf5f56760e}{%
+           family={Gil},
+           familyi={G\bibinitperiod},
+           given={Antonio\bibnamedelima Carlos},
+           giveni={A\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {São Paulo}%
+      }
+      \list{publisher}{1}{%
+        {Atlas}%
+      }
+      \strng{namehash}{ba72912539d99c3978f563bf5f56760e}
+      \strng{fullhash}{ba72912539d99c3978f563bf5f56760e}
+      \strng{fullhashraw}{ba72912539d99c3978f563bf5f56760e}
+      \strng{bibnamehash}{ba72912539d99c3978f563bf5f56760e}
+      \strng{authorbibnamehash}{ba72912539d99c3978f563bf5f56760e}
+      \strng{authornamehash}{ba72912539d99c3978f563bf5f56760e}
+      \strng{authorfullhash}{ba72912539d99c3978f563bf5f56760e}
+      \strng{authorfullhashraw}{ba72912539d99c3978f563bf5f56760e}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{6}
+      \field{title}{Métodos e técnicas de pesquisa social}
+      \field{year}{2008}
+    \endentry
     \entry{gouraud1971}{article}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=6d9ffbf7450a90918105494af9c43341}{%
@@ -272,6 +368,55 @@
       \field{year}{1971}
       \field{pages}{623\bibrangedash 629}
       \range{pages}{7}
+    \endentry
+    \entry{hevner2004}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=e054261c7f1739e1ba1db0a45e385c1b}{%
+           family={Hevner},
+           familyi={H\bibinitperiod},
+           given={Alan\bibnamedelima R.},
+           giveni={A\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5aec260b5b1381edc4b8ff6755f2d543}{%
+           family={March},
+           familyi={M\bibinitperiod},
+           given={Salvatore\bibnamedelima T.},
+           giveni={S\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c518c214dc9e77148493e9ea47f505ab}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={Jinsoo},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=65565df90d4793da7a2f20e5e1b07345}{%
+           family={Ram},
+           familyi={R\bibinitperiod},
+           given={Sudha},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{fullhash}{b163bef761d9a2c79a3d232595321775}
+      \strng{fullhashraw}{b163bef761d9a2c79a3d232595321775}
+      \strng{bibnamehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{authorbibnamehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{authornamehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{authorfullhash}{b163bef761d9a2c79a3d232595321775}
+      \strng{authorfullhashraw}{b163bef761d9a2c79a3d232595321775}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{MIS} Quarterly}
+      \field{number}{1}
+      \field{title}{Design science in information systems research}
+      \field{volume}{28}
+      \field{year}{2004}
+      \field{pages}{75\bibrangedash 105}
+      \range{pages}{31}
     \endentry
     \entry{kim2006}{inproceedings}{}{}
       \name{author}{5}{}{%
@@ -390,7 +535,7 @@
       \field{pages}{17\bibrangedash 20}
       \range{pages}{4}
     \endentry
-    \entry{sanglard2009}{online}{}{}
+    \entry{sanglard2017}{book}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=31d15117556a99b3a77b179bc6e5cdcb}{%
            family={Sanglard},
@@ -398,6 +543,12 @@
            given={Fabien},
            giveni={F\bibinitperiod},
            givenun=0}}%
+      }
+      \list{location}{1}{%
+        {[S.~l.]}%
+      }
+      \list{publisher}{1}{%
+        {Self-published}%
       }
       \strng{namehash}{31d15117556a99b3a77b179bc6e5cdcb}
       \strng{fullhash}{31d15117556a99b3a77b179bc6e5cdcb}
@@ -414,17 +565,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Game engine black book: {Wolfenstein 3D}}
-      \field{urlday}{1}
-      \field{urlmonth}{3}
-      \field{urlyear}{2026}
-      \field{year}{2009}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://fabiensanglard.net
-      \endverb
-      \verb{url}
-      \verb https://fabiensanglard.net
-      \endverb
+      \field{year}{2017}
     \endentry
     \entry{shirley2009}{book}{}{}
       \name{author}{2}{}{%
@@ -465,32 +606,99 @@
       \field{title}{Fundamentals of computer graphics}
       \field{year}{2009}
     \endentry
-    \entry{wiggers2026}{article}{}{}
+    \entry{wieringa2014}{book}{}{}
       \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=20475df032465504669fb8df09a3aaa5}{%
-           family={Wiggers},
+        {{un=0,uniquepart=base,hash=01bb6d836903bfca764966753bb21d3a}{%
+           family={Wieringa},
            familyi={W\bibinitperiod},
-           given={Vinicius\bibnamedelima Maestrelli},
-           giveni={V\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Roel\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{20475df032465504669fb8df09a3aaa5}
-      \strng{fullhash}{20475df032465504669fb8df09a3aaa5}
-      \strng{fullhashraw}{20475df032465504669fb8df09a3aaa5}
-      \strng{bibnamehash}{20475df032465504669fb8df09a3aaa5}
-      \strng{authorbibnamehash}{20475df032465504669fb8df09a3aaa5}
-      \strng{authornamehash}{20475df032465504669fb8df09a3aaa5}
-      \strng{authorfullhash}{20475df032465504669fb8df09a3aaa5}
-      \strng{authorfullhashraw}{20475df032465504669fb8df09a3aaa5}
+      \list{location}{1}{%
+        {Berlin}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{01bb6d836903bfca764966753bb21d3a}
+      \strng{fullhash}{01bb6d836903bfca764966753bb21d3a}
+      \strng{fullhashraw}{01bb6d836903bfca764966753bb21d3a}
+      \strng{bibnamehash}{01bb6d836903bfca764966753bb21d3a}
+      \strng{authorbibnamehash}{01bb6d836903bfca764966753bb21d3a}
+      \strng{authornamehash}{01bb6d836903bfca764966753bb21d3a}
+      \strng{authorfullhash}{01bb6d836903bfca764966753bb21d3a}
+      \strng{authorfullhashraw}{01bb6d836903bfca764966753bb21d3a}
       \field{sortinit}{W}
       \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{[a completar]}
-      \field{title}{Impacto do backface culling sobre algoritmos de rasterização {3D}}
-      \field{year}{2026}
+      \field{title}{Design science methodology for information systems and software engineering}
+      \field{year}{2014}
+    \endentry
+    \entry{wohlin2012}{book}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=e1ce15e2eeb53e3fc8c6035fd761594b}{%
+           family={Wohlin},
+           familyi={W\bibinitperiod},
+           given={Claes},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=306f73791e107dd9b83d45ee22e6b523}{%
+           family={Runeson},
+           familyi={R\bibinitperiod},
+           given={Per},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d1752e9463ffc1043c0939de72a9097}{%
+           family={Höst},
+           familyi={H\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5dad21e576e61668b8797b95088d02dd}{%
+           family={Ohlsson},
+           familyi={O\bibinitperiod},
+           given={Magnus\bibnamedelima C.},
+           giveni={M\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8eecf1f137629fc30fb7258aa4b03ffc}{%
+           family={Regnell},
+           familyi={R\bibinitperiod},
+           given={Björn},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7eba9f830d70baeeae41735c97bbd8b2}{%
+           family={Wesslén},
+           familyi={W\bibinitperiod},
+           given={Anders},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Berlin}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{55ccf4d2f8f1d35fa125fcc569510989}
+      \strng{fullhash}{01ecfd973289c2623ca22a0b0b032dcf}
+      \strng{fullhashraw}{01ecfd973289c2623ca22a0b0b032dcf}
+      \strng{bibnamehash}{55ccf4d2f8f1d35fa125fcc569510989}
+      \strng{authorbibnamehash}{55ccf4d2f8f1d35fa125fcc569510989}
+      \strng{authornamehash}{55ccf4d2f8f1d35fa125fcc569510989}
+      \strng{authorfullhash}{01ecfd973289c2623ca22a0b0b032dcf}
+      \strng{authorfullhashraw}{01ecfd973289c2623ca22a0b0b032dcf}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Experimentation in software engineering}
+      \field{year}{2012}
     \endentry
   \enddatalist
 \endrefsection

@@ -1,18 +1,14 @@
 \babel@toc {brazil}{}\relax 
-\contentsline {figure}{\numberline {1}{\ignorespaces Pipeline gráfico de rasterização por software}}{7}{figure.caption.6}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Triângulo como pilha de segmentos horizontais}}{8}{figure.caption.7}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Decomposição do triângulo em lado longo e dois lados curtos}}{9}{figure.caption.8}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Função de aresta e triângulo como interseção de três meios-planos}}{10}{figure.caption.9}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Estratégias de travessia para a rasterização por função de aresta}}{11}{figure.caption.10}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Pseudocódigo do algoritmo do pintor (paint order)}}{12}{figure.caption.11}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Ciclo de oclusão: configuração sem ordenação \emph {back-to-front} válida}}{13}{figure.caption.12}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Pontos em que a iluminação é avaliada nas três técnicas de sombreamento}}{14}{figure.caption.13}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Mapeamento de coordenadas UV de um triângulo para uma textura}}{16}{figure.caption.15}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Texturização afim (esquerda) versus correção perspectiva (direita)}}{16}{figure.caption.16}%
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces \emph {Pipeline} gráfico de rasterização por \emph {software}}}{10}{figure.caption.7}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Triângulo como pilha de segmentos horizontais}}{11}{figure.caption.8}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Decomposição do triângulo em lado longo e dois lados curtos}}{12}{figure.caption.9}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Função de aresta e triângulo como interseção de três meios-planos}}{13}{figure.caption.10}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Estratégias de travessia para a rasterização por função de aresta}}{14}{figure.caption.11}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Pseudocódigo do algoritmo do pintor (\emph {paint order})}}{15}{figure.caption.12}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Ciclo de oclusão: configuração sem ordenação \emph {back-to-front} válida}}{16}{figure.caption.13}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Pontos em que a iluminação é avaliada nas três técnicas de sombreamento}}{17}{figure.caption.14}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Mapeamento de coordenadas UV de um triângulo para uma textura}}{19}{figure.caption.16}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Texturização afim (esquerda) versus correção perspectiva (direita)}}{19}{figure.caption.17}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
