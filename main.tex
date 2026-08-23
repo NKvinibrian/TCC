@@ -84,9 +84,21 @@
 % Links sem moldura/cor (UTP aceita links pretos; removemos as caixas coloridas)
 \hypersetup{hidelinks}
 
+% Norma UTP (p.64): nas referências, "a fonte e o seu tamanho devem ser os
+% mesmos usados no texto" — o padrão do biblatex renderiza URL e DOI em
+% monoespaçada, o que destoa. Força a fonte do texto.
+\urlstyle{same}
+
 % ---- Outros utilitários ----
 \usepackage{microtype}
 \usepackage{indentfirst}
+\usepackage[section]{placeins}  % barreira automática de float a cada seção
+
+% Combate a linhas órfãs e viúvas (correção do orientador, PG I)
+\clubpenalty=10000         % impede 1a linha de parágrafo sozinha no fim da página
+\widowpenalty=10000        % impede última linha de parágrafo sozinha no topo
+\displaywidowpenalty=10000 % idem, antes de equação destacada
+\brokenpenalty=10000       % evita hifenização quebrando entre páginas
 
 % Recuo de parágrafo 1,25cm (ABNT/UTP)
 \setlength{\parindent}{1.25cm}
@@ -132,6 +144,11 @@
 \renewcommand{\cftsubsectionpagefont}{\normalfont}
 \renewcommand{\cftsubsubsectionfont}{\normalfont}
 \renewcommand{\cftsubsubsectionpagefont}{\normalfont}
+
+% Rótulo das listas dimensionado para dois dígitos ("FIGURA 10"), que
+% estourava a caixa e gerava Overfull \hbox na Lista de Figuras.
+\setlength{\cftfigurenumwidth}{2.9cm}
+\setlength{\cfttablenumwidth}{2.9cm}
 
 % --- Cabeçalho: apenas número da página no canto sup. direito, Times 10 (UTP, p.17) ---
 % Redefinimos "abntheadings" (páginas internas) e "plain" (primeira página de
@@ -216,8 +233,8 @@
     \textbf{\MakeUppercase{\imprimirtitulo}}
     \vspace*{\fill}
 
-    \hspace*{.45\textwidth}%
-    \begin{minipage}{.5\textwidth}%
+    \hspace*{8cm}%
+    \begin{minipage}{\dimexpr\textwidth-8cm\relax}%
       \SingleSpacing\fontsize{10pt}{12pt}\selectfont
       \noindent\imprimirpreambulo\par
       \vspace{0.8em}
@@ -262,7 +279,7 @@
 % ---- Resumo em português ----
 \begin{resumo}
     \setlength{\parindent}{0pt}
-    \noindent Este trabalho trata do desenvolvimento de uma \emph{engine} 3D baseada em rasterização por \emph{software}, voltada a sistemas embarcados de recursos restritos, em especial ao microcontrolador ESP32. A motivação decorre do fato de que as \emph{engines} gráficas modernas dependem de unidades de processamento gráfico (GPUs), recursos ausentes na maior parte das plataformas embarcadas. Propõe-se, como alternativa, a adoção de técnicas clássicas de rasterização em CPU, adaptadas às restrições de memória e desempenho desse tipo de \emph{hardware}. Apresenta-se a fundamentação teórica necessária ao trabalho, abordando computação gráfica tridimensional, rasterização por \emph{software}, matemática para computação gráfica, sistemas embarcados e técnicas de otimização para \emph{hardware} limitado --- com destaque para o algoritmo do pintor (\emph{paint order}), a aritmética de ponto fixo e o \emph{backface culling}. Por fim, revisam-se os trabalhos relacionados que inspiram e delimitam a pesquisa. O resultado esperado, ao término do Projeto de Graduação II, é uma \emph{engine} 3D capaz de renderizar cenas tridimensionais simples em tempo interativo sobre o ESP32.
+    \noindent Este trabalho investiga quais combinações de algoritmos clássicos de rasterização são mais adequadas ao microcontrolador ESP32. Para viabilizar essa comparação, desenvolve-se uma \emph{engine} 3D modular, baseada em rasterização por \emph{software}, na qual cada etapa do \emph{pipeline} admite variantes intercambiáveis. A motivação decorre do fato de que as \emph{engines} gráficas modernas dependem de unidades de processamento gráfico (GPUs), recursos ausentes na maior parte das plataformas embarcadas. Propõe-se, como alternativa, a adoção de técnicas clássicas de rasterização na unidade central de processamento (CPU), adaptadas às restrições de memória e desempenho desse tipo de \emph{hardware}. Apresenta-se a fundamentação teórica necessária ao trabalho, abordando computação gráfica tridimensional, rasterização por \emph{software}, matemática para computação gráfica, sistemas embarcados e técnicas de otimização para \emph{hardware} limitado~--- com destaque para o algoritmo do pintor (\emph{paint order}), a aritmética de ponto fixo e o \emph{backface culling}. Por fim, revisam-se os trabalhos relacionados que inspiram e delimitam a pesquisa. O resultado esperado, ao término do Projeto de Graduação II, é uma \emph{engine} 3D capaz de renderizar cenas tridimensionais simples em tempo interativo sobre o ESP32.
 
     \vspace{\onelineskip}
     \noindent\textbf{Palavras-chave:} computação gráfica; rasterização por \emph{software}; sistemas embarcados; ESP32; \emph{engine} 3D.
@@ -272,7 +289,7 @@
 \begin{resumo}[Abstract]
     \begin{otherlanguage*}{english}
         \setlength{\parindent}{0pt}
-        \noindent This work addresses the development of a 3D engine based on software rasterization, targeted at resource-constrained embedded systems, particularly the ESP32 microcontroller. The motivation arises from the fact that modern graphics engines rely on graphics processing units (GPUs), which are absent from most embedded platforms. As an alternative, we revisit historical CPU-based rasterization techniques, adapted to the memory and performance constraints of such hardware. This document presents the theoretical foundation required for the work, covering three-dimensional computer graphics, software rasterization, mathematics for computer graphics, embedded systems, and optimization techniques for limited hardware~--- with emphasis on the painter's algorithm (paint order), fixed-point arithmetic, and backface culling. It also reviews the related works that inspire and delimit this research. The expected outcome, at the end of the follow-up project, is a 3D engine capable of rendering simple three-dimensional scenes at interactive rates on the ESP32.
+        \noindent This work investigates which combinations of classical rasterization algorithms are best suited to the ESP32 microcontroller. To enable this comparison, a modular 3D engine based on software rasterization is developed, in which each stage of the pipeline admits interchangeable variants. The motivation arises from the fact that modern graphics engines rely on graphics processing units (GPUs), which are absent from most embedded platforms. As an alternative, we revisit historical CPU-based rasterization techniques, adapted to the memory and performance constraints of such hardware. This document presents the theoretical foundation required for the work, covering three-dimensional computer graphics, software rasterization, mathematics for computer graphics, embedded systems, and optimization techniques for limited hardware~--- with emphasis on the painter's algorithm (paint order), fixed-point arithmetic, and backface culling. It also reviews the related works that inspire and delimit this research. The expected outcome, at the end of the follow-up project, is a 3D engine capable of rendering simple three-dimensional scenes at interactive rates on the ESP32.
 
         \vspace{\onelineskip}
         \noindent\textbf{Keywords:} computer graphics; software rasterization; embedded systems; ESP32; 3D engine.
@@ -303,13 +320,13 @@
 \chapter{Introdução}
 \label{ch:introducao}
 
-A computação gráfica tridimensional está presente em uma ampla gama de aplicações contemporâneas, que vão de jogos eletrônicos e simuladores a sistemas de visualização industrial, realidade virtual e interfaces de dispositivos da Internet das Coisas (IoT). Em boa parte dessas aplicações, a renderização em tempo real é viabilizada por unidades de processamento gráfico (GPUs), que implementam em \emph{hardware} todo o \emph{pipeline} gráfico. No contexto de sistemas embarcados, entretanto, esse cenário se inverte. Grande parte dos microcontroladores atualmente empregados em dispositivos IoT --- como as famílias Arduino e ESP32 --- não dispõe de GPU. As \emph{engines} 3D modernas, fortemente acopladas ao \emph{hardware} gráfico dedicado, tornam-se assim inviáveis nessas plataformas. Ainda que tenham aumentado a frequência de operação e a quantidade de memória disponível nesses dispositivos, permanece a restrição arquitetural: não há \emph{hardware} gráfico especializado a que as bibliotecas tradicionais possam recorrer.
+A computação gráfica tridimensional está presente em uma ampla gama de aplicações contemporâneas, que vão de jogos eletrônicos e simuladores a sistemas de visualização industrial, realidade virtual e interfaces de dispositivos da Internet das Coisas (IoT). Em boa parte dessas aplicações, a renderização em tempo real é viabilizada por unidades de processamento gráfico~(GPUs), que implementam em \emph{hardware} todo o \emph{pipeline} gráfico. No contexto de sistemas embarcados, entretanto, esse cenário se inverte. Grande parte dos microcontroladores atualmente empregados em dispositivos IoT --- como as famílias Arduino e ESP32 --- não dispõe de GPU. As \emph{engines} 3D modernas, fortemente acopladas ao \emph{hardware} gráfico dedicado, tornam-se assim inviáveis nessas plataformas. Ainda que tenham aumentado a frequência de operação e a quantidade de memória disponível nesses dispositivos, permanece a restrição arquitetural: não há \emph{hardware} gráfico especializado a que as bibliotecas tradicionais possam recorrer.
 
 Uma solução historicamente adotada para contornar essa limitação é a rasterização por \emph{software}, na qual todo o \emph{pipeline} gráfico --- da transformação de vértices à geração dos pixels finais --- é executado pela CPU. Essa abordagem foi a base dos primeiros jogos 3D em computadores pessoais, antes da popularização das GPUs, e vem sendo retomada em trabalhos voltados a \emph{hardware} limitado. A literatura sobre o tema é ampla e oferece múltiplas alternativas para cada etapa do \emph{pipeline}: para a determinação de visibilidade, há o \emph{z-buffer} e o algoritmo do pintor; para o preenchimento de triângulos, o \emph{scanline} clássico e a abordagem por função de aresta; para o sombreamento, as técnicas plana, de Gouraud e de Phong; para a aritmética, os formatos de ponto flutuante e de ponto fixo. Cada combinação dessas escolhas implica diferentes trocas entre tempo de execução, ocupação de memória e qualidade visual.
 
-Para plataformas convencionais, com GPU dedicada, essas trocas estão amplamente estudadas \cite{akenine2018}. Para microcontroladores modernos como o ESP32, contudo, a literatura é fragmentária: cada trabalho concentra-se em um aspecto isolado --- a aritmética de ponto fixo \cite{kim2006}, a arquitetura de uma \emph{engine} específica \cite{sanglard2017}, ou as técnicas de otimização para CPU \cite{abrash1997} ---, sem oferecer uma comparação sistemática entre alternativas no mesmo \emph{hardware}-alvo. Daí a pergunta de pesquisa que orienta o presente trabalho: dadas as restrições de recursos do microcontrolador ESP32, qual combinação de algoritmos de visibilidade, rasterização e sombreamento maximiza o desempenho de uma \emph{engine} 3D, sob restrições aceitáveis de uso de memória e qualidade visual? Entendem-se como aceitáveis, neste trabalho, três limites operacionais, detalhados no protocolo experimental (Capítulo~\ref{ch:proposta}): um tempo médio de renderização compatível com a interatividade, fixado em um orçamento de 33~ms por quadro --- equivalente a 30~quadros por segundo; um pico de uso de memória que caiba na SRAM interna do ESP32, de 520~KB, incluindo o \emph{framebuffer} e as estruturas auxiliares; e a preservação da qualidade visual, entendida como a ausência de artefatos que descaracterizem as formas tridimensionais renderizadas.
+Para plataformas convencionais, com GPU dedicada, essas trocas estão amplamente estudadas \cite{akenine2018}. Para microcontroladores modernos como o ESP32, contudo, a literatura é fragmentária: cada trabalho concentra-se em um aspecto isolado --- a aritmética de ponto fixo \cite{pulli2007}, a arquitetura de uma \emph{engine} específica~\mbox{\cite{sanglard2017}}, ou as técnicas de otimização para CPU \cite{abrash1997} ---, sem oferecer uma comparação sistemática entre alternativas no mesmo \emph{hardware}-alvo. Daí a pergunta de pesquisa que orienta o presente trabalho: dadas as restrições de recursos do microcontrolador ESP32, qual combinação de algoritmos de visibilidade, rasterização e sombreamento maximiza o desempenho de uma \emph{engine} 3D, sob restrições aceitáveis de uso de memória e qualidade visual? Entendem-se como aceitáveis, neste trabalho, três limites operacionais, detalhados no protocolo experimental~(Capítulo~\ref{ch:proposta}): um tempo médio de renderização compatível com a interatividade, fixado em um orçamento de~33~ms por quadro --- equivalente a 30~quadros por segundo; um pico de uso de memória que caiba na memória estática de acesso aleatório (SRAM) interna do ESP32, de 520~KB, incluindo o \emph{framebuffer} e as estruturas auxiliares; e a preservação da qualidade visual, entendida como a ausência de artefatos que descaracterizem as formas tridimensionais renderizadas.
 
-A partir dessa pergunta, o objetivo geral do trabalho é desenvolver uma \emph{engine} 3D modular baseada em rasterização por \emph{software} para o microcontrolador ESP32, capaz de operar com diferentes algoritmos intercambiáveis em cada etapa do \emph{pipeline}, e avaliar experimentalmente o desempenho dessas variantes para identificar a combinação mais adequada à plataforma-alvo. Para alcançá-lo, parte-se de uma revisão da literatura sobre rasterização por \emph{software}, sombreamento, aritmética de ponto fixo e otimização para \emph{hardware} limitado, que fundamenta o projeto de uma arquitetura modular na qual cada etapa do \emph{pipeline} --- visibilidade, rasterização e sombreamento --- admita variantes intercambiáveis. Sobre essa arquitetura, a \emph{engine} será implementada em C/C++ no ESP32, contemplando ao menos duas variantes para cada módulo. Em seguida, definem-se um conjunto de cenas-teste e métricas objetivas --- tempo por quadro, uso de SRAM e tamanho do binário --- que sustentam experimentos comparativos entre as variantes implementadas, cujos resultados são analisados estatisticamente, de modo a documentar as combinações de algoritmos mais adequadas ao ESP32 sob diferentes perfis de cena.
+A partir dessa pergunta, o objetivo geral do trabalho é produzir evidência experimental sobre quais escolhas algorítmicas de visibilidade, rasterização e sombreamento oferecem o melhor compromisso entre desempenho, uso de memória e qualidade visual no ESP32. O instrumento dessa investigação é uma \emph{engine} 3D modular baseada em rasterização por \emph{software}, capaz de operar com diferentes algoritmos intercambiáveis em cada etapa do \emph{pipeline}, de modo que as variantes possam ser confrontadas sob condições controladas. Para alcançá-lo, parte-se de uma revisão da literatura sobre rasterização por \emph{software}, sombreamento, aritmética de ponto fixo e otimização para \emph{hardware} limitado, que fundamenta o projeto de uma arquitetura modular na qual cada etapa do \emph{pipeline} --- visibilidade, rasterização e sombreamento --- admita variantes intercambiáveis. Sobre essa arquitetura, a \emph{engine} será implementada em C/C++ no ESP32, contemplando ao menos duas variantes para cada um dos módulos comparados. Em seguida, definem-se um conjunto de cenas-teste e métricas objetivas --- tempo por quadro, uso de SRAM e tamanho do binário --- que sustentam experimentos comparativos entre as variantes implementadas, cujos resultados são analisados estatisticamente, de modo a documentar as combinações de algoritmos mais adequadas ao ESP32 sob diferentes perfis de cena.
 
 A justificativa para o presente trabalho desdobra-se em três eixos. Do ponto de vista prático, o crescimento de aplicações IoT com interfaces visuais --- painéis de controle industrial, dispositivos vestíveis, instrumentação embarcada --- amplia a demanda por renderização tridimensional sobre \emph{hardware} sem GPU; uma \emph{engine} adaptada a essa classe de plataformas pode ser reaproveitada em diversos contextos. Do ponto de vista acadêmico, a comparação experimental sistemática entre algoritmos clássicos de rasterização sobre um microcontrolador moderno representa uma lacuna na literatura consultada (Capítulo~\ref{ch:relacionados}). Do ponto de vista didático, a construção de uma \emph{engine} integral, sem o auxílio de bibliotecas gráficas, exercita o domínio integrado de tópicos como álgebra linear, organização de \emph{hardware}, estruturas de dados e otimização de baixo nível, alinhando-se aos objetivos formativos do curso de Ciência da Computação. Como contribuição esperada, projeta-se, ao final, uma \emph{engine} 3D modular para ESP32 acompanhada de um conjunto de medições experimentais que comparem variantes algorítmicas em condições controladas; como subprodutos, esperam-se ainda um conjunto de cenas-teste padronizadas, replicáveis em outros estudos, e um corpo de evidências quantitativas capaz de orientar decisões de projeto em trabalhos futuros sobre renderização em \emph{hardware} embarcado restrito.
 
@@ -325,9 +342,9 @@ Este capítulo apresenta os conceitos fundamentais que embasam o trabalho. As Se
 \section{Computação Gráfica Tridimensional}
 \label{sec:cg3d}
 
-A computação gráfica tridimensional é o ramo da computação gráfica que se ocupa da representação, manipulação e exibição, em superfícies bidimensionais --- tipicamente telas ---, de objetos descritos em um espaço tridimensional \cite{shirley2009, foley1997}. Os objetos em uma cena 3D são, em geral, representados por \emph{malhas} de triângulos, cuja escolha se dá pela simplicidade geométrica do triângulo: três pontos sempre definem um plano, o que facilita os cálculos de iluminação, interpolação de atributos e interseção.
+A computação gráfica tridimensional é o ramo da computação gráfica que se ocupa da representação, manipulação e exibição, em superfícies bidimensionais --- tipicamente telas ---, de objetos descritos em um espaço tridimensional \cite{shirley2009, foley1990}. Os objetos em uma cena 3D são, em geral, representados por \emph{malhas} de triângulos, cuja escolha se dá pela simplicidade geométrica do triângulo: três pontos sempre definem um plano, o que facilita os cálculos de iluminação, interpolação de atributos e interseção.
 
-A transformação dos objetos tridimensionais em uma imagem final é realizada por uma sequência de etapas conhecida como \emph{pipeline} gráfico. Os vértices dos modelos percorrem sucessivos sistemas de coordenadas: \emph{object space} (coordenadas locais do objeto), \emph{world space} (coordenadas da cena), \emph{camera space} (coordenadas relativas à câmera) e, finalmente, \emph{screen space} (coordenadas de tela, em pixels) \cite{gambetta2021}.
+A transformação dos objetos tridimensionais em uma imagem final é realizada por uma sequência de etapas conhecida como \emph{pipeline} gráfico. Os vértices dos modelos percorrem sucessivos sistemas de coordenadas: \emph{object space} (coordenadas locais do objeto), \emph{world space}~(coordenadas da cena), \emph{camera space} (coordenadas relativas à câmera) e, finalmente, \emph{screen space} (coordenadas de tela, em pixels) \cite{gambetta2021}.
 
 A Figura~\ref{fig:pipeline} apresenta, de forma esquemática, as principais etapas do \emph{pipeline} gráfico adotado neste trabalho.
 
@@ -366,13 +383,13 @@ A Figura~\ref{fig:pipeline} apresenta, de forma esquemática, as principais etap
     {\footnotesize FONTE: Gambetta, 2021 (Adaptado).}
 \end{figure}
 
-Cada etapa do \emph{pipeline} cumpre uma função específica. As \emph{transformações} levam os vértices do espaço do objeto até o espaço da câmera, aplicando translações, rotações e escalas. A \emph{projeção perspectiva} projeta os vértices do espaço 3D para o plano da imagem, simulando a perda de profundidade observada no mundo real. O \emph{clipping} é executado após a projeção, em coordenadas homogêneas no espaço de \emph{clip}, no qual o volume visível assume a forma canônica de um cubo unitário e os testes de pertencimento podem ser realizados por simples comparações sobre cada componente \cite{foley1997}. A \emph{ordenação} determina a ordem em que os triângulos serão desenhados, garantindo que os mais próximos sobrescrevam os mais distantes. A \emph{rasterização} converte cada triângulo em um conjunto de pixels, e a etapa de \emph{sombreamento e textura}, conduzida em conjunto com a rasterização, atribui a cada pixel a cor final --- combinando o resultado do modelo de iluminação adotado e, quando aplicável, a leitura de uma textura ---, preenchendo o \emph{framebuffer} (a região de memória que representa a imagem a ser exibida).
+Cada etapa do \emph{pipeline} cumpre uma função específica. As \emph{transformações} levam os vértices do espaço do objeto até o espaço da câmera, aplicando translações, rotações e escalas. A \emph{projeção perspectiva} projeta os vértices do espaço 3D para o plano da imagem, simulando a perda de profundidade observada no mundo real. O \emph{clipping} é executado após a projeção, em coordenadas homogêneas no espaço de \emph{clip}, no qual o volume visível assume a forma canônica de um cubo unitário e os testes de pertencimento podem ser realizados por simples comparações sobre cada componente \cite{foley1990}. A \emph{ordenação} determina a ordem em que os triângulos serão desenhados, garantindo que os mais próximos sobrescrevam os mais distantes. A \emph{rasterização} converte cada triângulo em um conjunto de pixels, e a etapa de \emph{sombreamento e textura}, conduzida em conjunto com a rasterização, atribui a cada pixel a cor final --- combinando o resultado do modelo de iluminação adotado e, quando aplicável, a leitura de uma textura ---, preenchendo o \emph{framebuffer} (a região de memória que representa a imagem a ser exibida).
 
 % ---------------------------------------------
 \section{Rasterização por \estr{Software}}
 \label{sec:rasterizacao}
 
-Rasterização é o processo de conversão de primitivas vetoriais --- tipicamente triângulos --- em pixels de uma imagem \emph{raster} \cite{foley1997}. Na rasterização por \emph{software}, todo esse processo é executado pela CPU, sem auxílio de \emph{hardware} gráfico dedicado.
+Rasterização é o processo de conversão de primitivas vetoriais --- tipicamente triângulos~--- em pixels de uma imagem \emph{raster} \cite{foley1990}. Na rasterização por \emph{software}, todo esse processo é executado pela CPU, sem auxílio de \emph{hardware} gráfico dedicado.
 
 A abordagem clássica, descrita didaticamente por \textcite{gambetta2021}, consiste em tratar o triângulo como uma pilha de segmentos horizontais empilhados verticalmente \cite[p.~92]{gambetta2021}. Para cada coordenada $y$ inteira entre o vértice mais baixo e o mais alto do triângulo, determinam-se as coordenadas $x_{\text{esq}}(y)$ e $x_{\text{dir}}(y)$ que delimitam o segmento horizontal naquela linha; em seguida, preenchem-se os pixels entre essas duas coordenadas (Figura~\ref{fig:scanline}).
 
@@ -415,7 +432,7 @@ A abordagem clássica, descrita didaticamente por \textcite{gambetta2021}, consi
     {\footnotesize FONTE: Gambetta, 2021, p.~92 (Adaptado).}
 \end{figure}
 
-A computação dos vetores $x_{\text{esq}}[\cdot]$ e $x_{\text{dir}}[\cdot]$ baseia-se em uma decomposição geométrica do triângulo. Ordenam-se os vértices $P_0, P_1, P_2$ por $y$ crescente, de modo que $y_0 \leq y_1 \leq y_2$ \cite[p.~93]{gambetta2021}. Em qualquer linha horizontal interna, um dos lados é sempre o \emph{lado longo} $P_0 P_2$, enquanto o outro é, dependendo de $y$, o lado curto $P_0 P_1$ (para $y \leq y_1$) ou o lado curto $P_1 P_2$ (para $y \geq y_1$), como mostra a Figura~\ref{fig:lados}. Os valores de $x$ ao longo de cada um desses três lados são obtidos por interpolação linear entre os $y$ dos vértices; comparando-os linha a linha, identificam-se os \emph{arrays} $x_{\text{esq}}[\cdot]$ e $x_{\text{dir}}[\cdot]$ usados no preenchimento \cite[p.~94--95]{gambetta2021}.
+A computação dos vetores $x_{\text{esq}}[\cdot]$ e $x_{\text{dir}}[\cdot]$ baseia-se em uma decomposição geométrica do triângulo. Ordenam-se os vértices $P_0, P_1, P_2$ por $y$ crescente, de modo que $y_0 \leq y_1 \leq y_2$~\cite[p.~93]{gambetta2021}. Em qualquer linha horizontal interna, um dos lados é sempre o \emph{lado longo} $P_0 P_2$, enquanto o outro é, dependendo de $y$, o lado curto $P_0 P_1$ (para $y \leq y_1$) ou o lado curto $P_1 P_2$ (para $y \geq y_1$), como mostra a Figura~\ref{fig:lados}. Os valores de $x$ ao longo de cada um desses três lados são obtidos por interpolação linear entre os $y$ dos vértices; comparando-os linha a linha, identificam-se os \emph{arrays} $x_{\text{esq}}[\cdot]$ e $x_{\text{dir}}[\cdot]$ usados no preenchimento \cite[p.~94--95]{gambetta2021}.
 
 \begin{figure}[H]
     \centering
@@ -455,45 +472,71 @@ Uma abordagem alternativa à rasterização por \emph{scanline} é a proposta po
     E(x, y) = (x - X)\, dY - (y - Y)\, dX,
     \label{eq:edge}
 \end{equation}
-cujo sinal classifica o ponto $(x, y)$ em relação à reta de suporte: $E(x,y) > 0$ à direita, $E(x,y) < 0$ à esquerda e $E(x,y) = 0$ exatamente sobre a reta. A Figura~\ref{fig:pineda-edge} ilustra essa propriedade. Um triângulo é então caracterizado como a interseção dos lados positivos de suas três arestas: um \emph{pixel} pertence ao interior se, e somente se, as três funções de aresta avaliadas em seu centro tiverem o mesmo sinal.
+cujo sinal classifica o ponto $(x, y)$ em relação à reta de suporte: $E(x,y) > 0$ à direita, \mbox{$E(x,y) < 0$} à esquerda e $E(x,y) = 0$ exatamente sobre a reta. A Figura~\ref{fig:pineda-edge} ilustra essa propriedade. Um triângulo é então caracterizado como a interseção dos lados positivos de suas três arestas: um \emph{pixel} pertence ao interior se, e somente se, as três funções de aresta avaliadas em seu centro tiverem o mesmo sinal.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Função de aresta e triângulo como interseção de três meios-planos}
     \label{fig:pineda-edge}
     \includegraphics[width=0.9\textwidth]{figuras/pineda_fig1}
 
-    \vspace{2pt}
-    {\footnotesize FONTE: Pineda, 1988.}
+    \vspace{4pt}
+    % rótulos alinhados ao centro medido de cada painel da imagem
+    \begin{minipage}{\textwidth}\footnotesize
+        \hspace*{0.030\textwidth}%
+        \begin{minipage}[t]{0.42\textwidth}\centering
+            Subdivisão do plano por linha através dos pontos $A$ e $B$
+        \end{minipage}%
+        \hspace{0.063\textwidth}%
+        \begin{minipage}[t]{0.42\textwidth}\centering
+            Triângulo formado pela união dos lados direitos de $AB$, $BC$ e $CA$
+        \end{minipage}
+    \end{minipage}
+
+    \vspace{4pt}
+    {\footnotesize FONTE: Pineda, 1988 (Adaptado).}
 \end{figure}
 
 A propriedade que torna a Equação~\ref{eq:edge} particularmente atrativa para \emph{hardware} restrito é seu cálculo incremental: avançar um \emph{pixel} em $x$ acresce $dY$ ao valor atual da função, e avançar em $y$ subtrai $dX$. O laço interno da rasterização envolve, portanto, apenas adições inteiras --- propriedade compartilhada com algoritmos clássicos como o de Bresenham, mas estendida a todo o espaço bidimensional, e não apenas a uma reta. A mesma propriedade torna o método inerentemente paralelizável: \emph{pixels} distintos podem ser classificados de forma independente, com defasagens constantes nos valores das funções de aresta \cite{pineda1988}.
 
-Definida a função de aresta, resta o problema de \emph{percorrer} a região da imagem onde se deseja avaliar a pertinência ao triângulo. Qualquer estratégia que visite todos os \emph{pixels} interiores ao menos uma vez produz o resultado correto, mas a eficiência varia substancialmente \cite{pineda1988}. A Figura~\ref{fig:pineda-traversal} apresenta duas estratégias representativas.
+Definida a função de aresta, resta o problema de \emph{percorrer} a região da imagem onde se deseja avaliar a pertinência ao triângulo. Qualquer estratégia que visite todos os \emph{pixels} interiores ao menos uma vez produz o resultado correto, mas a eficiência varia substancialmente~\mbox{\cite{pineda1988}}. A Figura~\ref{fig:pineda-traversal} apresenta duas estratégias representativas.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Estratégias de travessia para a rasterização por função de aresta}
     \label{fig:pineda-traversal}
     \includegraphics[width=0.9\textwidth]{figuras/pineda_fig3}
 
-    \vspace{2pt}
-    {\footnotesize FONTE: Pineda, 1988.}
+    \vspace{4pt}
+    % rótulos alinhados ao centro medido de cada painel da imagem
+    \begin{minipage}{\textwidth}\footnotesize
+        \hspace*{0.066\textwidth}%
+        \begin{minipage}[t]{0.42\textwidth}\centering
+            Travessia pelo \emph{bounding box}
+        \end{minipage}%
+        \hspace{0.013\textwidth}%
+        \begin{minipage}[t]{0.42\textwidth}\centering
+            Travessia mais eficiente, restrita ao interior
+        \end{minipage}
+    \end{minipage}
+
+    \vspace{4pt}
+    {\footnotesize FONTE: Pineda, 1988 (Adaptado).}
 \end{figure}
 
 A travessia pelo \emph{bounding box} (Figura~\ref{fig:pineda-traversal}, à esquerda) é a mais simples de implementar: avalia-se cada \emph{pixel} do menor retângulo que contém o triângulo, descartando aqueles para os quais alguma função de aresta é negativa. A simplicidade tem como contrapartida o desperdício de avaliações: para um triângulo retângulo isósceles inscrito em seu \emph{bounding box}, aproximadamente metade dos \emph{pixels} testados está fora do triângulo; em triângulos finos e oblíquos, essa fração pode ultrapassar 80\%.
 
-Estratégias mais elaboradas (à direita) reduzem esse desperdício seguindo apenas o interior do triângulo --- por exemplo, partindo de uma linha-base interna e expandindo lateralmente até encontrar uma aresta \cite{pineda1988}. Em termos assintóticos, ambas têm complexidade proporcional à área do triângulo; em termos constantes, uma travessia inteligente aproxima-se do mínimo teórico --- avaliar apenas \emph{pixels} interiores --- ao custo de um controle de fluxo mais complexo.
+Estratégias mais elaboradas (à direita) reduzem esse desperdício seguindo apenas o interior do triângulo --- por exemplo, partindo de uma linha-base interna e expandindo até encontrar uma aresta \cite{pineda1988}. Em termos assintóticos, ambas têm complexidade proporcional à área do triângulo; em termos constantes, uma travessia inteligente aproxima-se do mínimo teórico --- avaliar apenas \emph{pixels} interiores --- ao custo de um controle de fluxo mais complexo.
 
-Para o \emph{hardware}-alvo deste trabalho há ainda um terceiro fator a considerar: o padrão de acesso à memória. \textcite{pineda1988} observa que o desempenho da rasterização em sistemas com \emph{framebuffer} em DRAM ou VRAM tende a ser limitado pela banda de memória, e não pelo cômputo das funções de aresta. Travessias que percorrem a imagem em blocos retangulares contíguos, alinhados ao tamanho da palavra de memória, favorecem o acesso por palavras inteiras e o reaproveitamento de linhas de \emph{cache}. Esse aspecto é particularmente relevante no ESP32, em que parte da memória encontra-se em SPI externo e está sujeita a latências significativamente maiores que as da SRAM interna \cite{espressif2023}.
+Para o \emph{hardware}-alvo deste trabalho há ainda um terceiro fator a considerar: o padrão de acesso à memória. \textcite{pineda1988} observa que o desempenho da rasterização em sistemas com \emph{framebuffer} em memória dinâmica (DRAM) ou memória de vídeo (VRAM) tende a ser limitado pela banda de memória, e não pelo cômputo das funções de aresta. Travessias que percorrem a imagem em blocos retangulares contíguos, alinhados ao tamanho da palavra de memória, favorecem o acesso por palavras inteiras e o reaproveitamento de linhas de \emph{cache}. Esse aspecto é particularmente relevante no ESP32, em que parte da memória encontra-se em barramento serial de periféricos (SPI) externo e está sujeita a latências significativamente maiores que as da SRAM interna \cite{espressif2023}.
 
 A escolha entre \emph{scanline} clássico e travessia por função de aresta é, portanto, um compromisso entre simplicidade de implementação, regularidade do laço interno e eficiência de acesso à memória. No contexto deste trabalho, a função de aresta é especialmente atrativa pela ausência de divisões e multiplicações no laço interno --- alinhada à decisão de adotar aritmética de ponto fixo (Seção~\ref{sec:matematica}) --- e pelo ganho potencial de localidade no acesso ao \emph{framebuffer}.
 
 \subsection{Algoritmo do pintor (\estr{paint order})}
 
-Para decidir quais triângulos ficam à frente de quais, duas abordagens são possíveis. A primeira é o algoritmo do \emph{z-buffer}, que mantém, para cada pixel do \emph{framebuffer}, o valor de profundidade do fragmento desenhado naquele pixel; a segunda é o chamado algoritmo do pintor (\emph{paint order}), no qual os triângulos são ordenados do mais distante ao mais próximo e desenhados nessa ordem, de modo que os da frente naturalmente sobrescrevem os de trás, como um pintor que pinta o fundo antes dos elementos em primeiro plano \cite{gambetta2021}.
+Para decidir quais triângulos ficam à frente de quais, duas abordagens são possíveis. A primeira é o algoritmo do \emph{z-buffer}, que mantém, para cada pixel do \emph{framebuffer}, o valor de profundidade do fragmento desenhado naquele pixel; a segunda é o chamado algoritmo do pintor (\emph{paint order}), no qual os triângulos são ordenados do mais distante ao mais próximo e desenhados nessa ordem, de modo que os da frente naturalmente sobrescrevem os de trás, como um pintor que pinta o fundo antes dos elementos em primeiro plano \cite{gambetta2021}. A formulação original do método deve-se a \textcite{newell1972}, que o propuseram como solução para o problema da superfície visível.
 
-A principal vantagem do algoritmo do pintor para sistemas embarcados é dispensar o \emph{z-buffer}: em uma resolução de $320\times240$ pixels, um \emph{z-buffer} com 16~bits por pixel consumiria aproximadamente 150~KB de memória, valor significativo em relação aos 520~KB de SRAM disponíveis no ESP32. A ordenação, apresentada na Figura~\ref{alg:paint-order}, usa o valor médio de profundidade (centróide) de cada triângulo como critério de comparação.
+A principal vantagem do algoritmo do pintor para sistemas embarcados é dispensar o \emph{z-buffer}: em uma resolução de $320\times240$ pixels, um \emph{z-buffer} com 16~bits por pixel consumiria aproximadamente 150~KB de memória, valor significativo em relação aos 520~KB de SRAM disponíveis no ESP32. A ordenação, apresentada na Figura~\ref{alg:paint-order}, usa o valor médio de profundidade~(centróide) de cada triângulo como critério de comparação.
 
 \begin{figure}[H]
     \centering
@@ -519,7 +562,7 @@ para cada triângulo T na lista ordenada:
 \begin{enumerate}
     \item Custo de ordenação: a ordenação tem complexidade $\mathcal{O}(n \log n)$ no número de triângulos; em cenas com muitos polígonos, esse custo torna-se um gargalo de desempenho.
     \item Ausência de \emph{streaming}: o algoritmo exige conhecer todos os triângulos da cena antes de iniciar a rasterização, impedindo um \emph{pipeline} no qual triângulos entram em uma ponta e pixels saem na outra.
-    \item Casos sem ordenação válida: para certas configurações de triângulos --- particularmente ciclos de oclusão, em que $A$ está à frente de $B$, $B$ à frente de $C$ e $C$ à frente de $A$ (Figura~\ref{fig:ciclo}) --- não existe ordem \emph{back-to-front} que produza o resultado correto.
+    \item Casos sem ordenação válida: para certas configurações de triângulos --- particularmente ciclos de oclusão, em que $A$ está à frente de $B$, $B$ à frente de $C$ e $C$ à frente de $A$~(Figura~\ref{fig:ciclo})~--- não existe ordem \emph{back-to-front} que produza o resultado correto.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -552,7 +595,7 @@ A renderização de cenas tridimensionais realistas exige não apenas determinar
 
 \subsection{Modelo de iluminação}
 
-O modelo de iluminação utilizado neste trabalho combina três componentes \cite{foley1997, shirley2009}: a iluminação \emph{ambiente}, que representa, de forma simplificada, a luz indireta do ambiente; a componente \emph{difusa}, proporcional ao cosseno do ângulo entre a normal da superfície $\mathbf{N}$ e o vetor que aponta para a fonte de luz $\mathbf{L}$; e a componente \emph{especular}, que modela reflexos brilhantes em função do ângulo entre a direção de reflexão $\mathbf{R}$ e o vetor de visão $\mathbf{V}$. Assume-se, ao longo desta seção, que os vetores $\mathbf{N}$, $\mathbf{L}_i$, $\mathbf{R}_i$ e $\mathbf{V}$ estão previamente normalizados, de modo que os produtos escalares correspondem diretamente aos cossenos dos ângulos envolvidos. A intensidade total $I_P$ em um ponto $P$ é dada pela Equação~\ref{eq:illum}, em que $I_A$ é a intensidade da iluminação ambiente, $I_i$ é a intensidade da $i$-ésima fonte de luz, e $s$ é o expoente de \emph{shininess} que controla a estreiteza do reflexo especular.
+Conforme \textcite{foley1990} e \textcite{shirley2009}, o modelo de iluminação utilizado neste trabalho combina três componentes: a iluminação \emph{ambiente}, que representa, de forma simplificada, a luz indireta do ambiente; a componente \emph{difusa}, proporcional ao cosseno do ângulo entre a normal da superfície $\mathbf{N}$ e o vetor que aponta para a fonte de luz $\mathbf{L}$; e a componente \emph{especular}, que modela reflexos brilhantes em função do ângulo entre a direção de reflexão $\mathbf{R}$ e o vetor de visão $\mathbf{V}$. Assume-se, ao longo desta seção, que os vetores $\mathbf{N}$, $\mathbf{L}_i$, $\mathbf{R}_i$ e $\mathbf{V}$ estão previamente normalizados, de modo que os produtos escalares correspondem diretamente aos cossenos dos ângulos envolvidos. A intensidade total $I_P$ em um ponto $P$ é dada pela Equação~\ref{eq:illum}, em que $I_A$ é a intensidade da iluminação ambiente, $I_i$ é a intensidade da $i$-ésima fonte de luz, e $s$ é o expoente de \emph{shininess} que controla a estreiteza do reflexo especular.
 
 \begin{equation}
 I_P = I_A + \sum_{i=1}^{n} I_i \left[ \max(0,\, \mathbf{N} \cdot \mathbf{L}_i) + \max(0,\, \mathbf{R}_i \cdot \mathbf{V})^{s} \right]
@@ -571,8 +614,8 @@ A diferença entre as três técnicas de sombreamento descritas a seguir está e
         % Flat shading
         \draw[thick] (0,0) -- (2.4,0) -- (1.2,2.2) -- cycle;
         \fill[red!80!black] (1.2, 0.73) circle (2.5pt);
-        \node[font=\footnotesize, align=center] at (1.2, -0.45) {Plano\\(\emph{flat})};
-        \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {1 cálculo\\por triângulo};
+        \node[font=\footnotesize, align=center] at (1.2, -0.45) {Plano (\emph{flat})};
+        \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {um cálculo\\por triângulo};
         % Gouraud
         \begin{scope}[shift={(4.2,0)}]
             \draw[thick] (0,0) -- (2.4,0) -- (1.2,2.2) -- cycle;
@@ -580,7 +623,7 @@ A diferença entre as três técnicas de sombreamento descritas a seguir está e
             \fill[red!80!black] (2.4,0) circle (2.5pt);
             \fill[red!80!black] (1.2,2.2) circle (2.5pt);
             \node[font=\footnotesize, align=center] at (1.2, -0.45) {Gouraud};
-            \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {3 cálculos\\+ interpolação};
+            \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {três cálculos\\e interpolação};
         \end{scope}
         % Phong
         \begin{scope}[shift={(8.4,0)}]
@@ -594,7 +637,7 @@ A diferença entre as três técnicas de sombreamento descritas a seguir está e
                 1.2/1.9}
                 \fill[red!80!black] (\x, \y) circle (1pt);
             \node[font=\footnotesize, align=center] at (1.2, -0.45) {Phong};
-            \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {1 cálculo\\por pixel};
+            \node[font=\scriptsize, gray, align=center] at (1.2, -1.15) {um cálculo\\por pixel};
         \end{scope}
     \end{tikzpicture}
 
@@ -604,7 +647,7 @@ A diferença entre as três técnicas de sombreamento descritas a seguir está e
 
 \subsection{Sombreamento plano (\estr{flat shading})}
 
-A técnica mais simples consiste em avaliar a iluminação uma única vez por triângulo --- por exemplo, no centróide --- e usar o valor resultante para colorir todos os pixels do triângulo \cite[p.~163--164]{gambetta2021}. O custo é mínimo: uma avaliação da Equação~\ref{eq:illum} por triângulo, sem interpolação adicional. O resultado, contudo, é visualmente facetado --- cada triângulo aparece como uma região de cor uniforme, com descontinuidades evidentes nas arestas. Para superfícies que devem aparentar curvatura, como uma esfera aproximada por triângulos, o efeito é especialmente prejudicial à qualidade visual.
+A técnica mais simples consiste em avaliar a iluminação uma única vez por triângulo~--- por exemplo, no centróide --- e usar o valor resultante para colorir todos os pixels do triângulo~\cite[p.~163--164]{gambetta2021}. O custo é mínimo: uma avaliação da Equação~\ref{eq:illum} por triângulo, sem interpolação adicional. O resultado, contudo, é visualmente facetado --- cada triângulo aparece como uma região de cor uniforme, com descontinuidades evidentes nas arestas. Para superfícies que devem aparentar curvatura, como uma esfera aproximada por triângulos, o efeito é especialmente prejudicial à qualidade visual.
 
 \subsection{Sombreamento de Gouraud}
 
@@ -637,13 +680,13 @@ O Quadro~\ref{tab:shading} resume o compromisso entre custo e qualidade das trê
     {\footnotesize FONTE: Gambetta, 2021, p.~163--173 (Adaptado).}
 \end{table}
 
-No contexto do ESP32, o sombreamento plano é factível mesmo sem otimizações agressivas; o sombreamento de Gouraud é viável quando combinado com aritmética de ponto fixo (Seção~\ref{sec:matematica}); o sombreamento de Phong, por exigir, em cada pixel, normalização vetorial (raiz quadrada) e exponenciação para a componente especular, tende a inviabilizar a renderização em tempo interativo no \emph{hardware}-alvo deste trabalho.
+No contexto do ESP32, o sombreamento plano é factível mesmo sem otimizações agressivas; o sombreamento de Gouraud é viável quando combinado com aritmética de ponto fixo~(Seção~\ref{sec:matematica}); o sombreamento de Phong, por exigir, em cada pixel, normalização vetorial (raiz quadrada) e exponenciação para a componente especular, tende a inviabilizar a renderização em tempo interativo no \emph{hardware}-alvo deste trabalho.
 
 % ---------------------------------------------
 \section{Texturização}
 \label{sec:textures}
 
-A texturização permite adicionar detalhes visuais à superfície dos objetos sem aumentar a complexidade geométrica \cite[p.~175]{gambetta2021}. Em vez de modelar individualmente os grãos de uma madeira ou os caracteres impressos em uma placa, uma imagem pré-existente --- a \emph{textura} --- é aplicada à superfície dos triângulos durante a rasterização. Os elementos da textura são chamados de \emph{texels} (\emph{texture elements}), por analogia direta com o termo \emph{pixel}.
+A texturização permite adicionar detalhes visuais à superfície dos objetos sem aumentar a complexidade geométrica \cite[p.~175]{gambetta2021}; \textcite{heckbert1986} oferece um levantamento clássico das técnicas envolvidas. Em vez de modelar individualmente os grãos de uma madeira ou os caracteres impressos em uma placa, uma imagem pré-existente --- a \emph{textura} --- é aplicada à superfície dos triângulos durante a rasterização. Os elementos da textura são chamados de \emph{texels}~(\emph{texture elements}), por analogia direta com o termo \emph{pixel}.
 
 \subsection{Coordenadas UV e mapeamento}
 
@@ -730,7 +773,7 @@ u = \frac{u/z}{1/z}, \qquad v = \frac{v/z}{1/z}
 \label{eq:persp-uv}
 \end{equation}
 
-A correção perspectiva implica uma divisão por pixel, operação custosa em microcontroladores sem unidade dedicada de divisão. Implementações em \emph{hardware} restrito frequentemente abrem mão da correção (texturização \emph{afim}) em troca de desempenho, aceitando a distorção visível em planos próximos à câmera --- compromisso adotado em diversos consoles de gerações anteriores.
+A correção perspectiva implica uma divisão por pixel, operação custosa em microcontroladores sem unidade dedicada de divisão. Implementações em \emph{hardware} restrito frequentemente abrem mão da correção (texturização \emph{afim}) em troca de desempenho, aceitando a distorção visível em planos próximos à câmera --- compromisso adotado em consoles de gerações anteriores.
 
 \subsection{Filtragem}
 
@@ -738,7 +781,7 @@ Quando a relação entre o tamanho do triângulo na tela e o tamanho da textura 
 \begin{itemize}
     \item Vizinho mais próximo (\emph{nearest neighbor}): cada pixel recebe a cor do \emph{texel} cujas coordenadas inteiras mais se aproximam do par $(u, v)$ interpolado. Custo mínimo --- uma única busca por pixel ---, mas o resultado é visualmente quadriculado quando o triângulo é maior que a textura.
     \item Filtragem bilinear: os quatro \emph{texels} ao redor da posição interpolada são combinados por uma interpolação linear bidimensional \cite[p.~181--183]{gambetta2021}. Custo: quatro buscas e três interpolações por pixel; resultado visualmente suave mesmo em \emph{close-ups}.
-    \item \emph{Mipmapping}: armazenam-se versões pré-reduzidas da textura ($w \times h$, $w/2 \times h/2$, $w/4 \times h/4$, $\ldots$), e seleciona-se a versão cujo nível de detalhe mais se aproxima do tamanho real do triângulo na tela \cite[p.~183--186]{gambetta2021}. O custo extra de memória é limitado a $\frac{4}{3}$ do tamanho da textura original, conforme a soma da série geométrica $\sum_{n=0}^{\infty} A/4^n = 4A/3$.
+    \item \emph{Mipmapping}: armazenam-se versões pré-reduzidas da textura ($w \times h$, $w/2 \times h/2$, $w/4 \times h/4$,~$\ldots$), e seleciona-se a versão cujo nível de detalhe mais se aproxima do tamanho real do triângulo na tela \cite[p.~183--186]{gambetta2021}. O custo extra de memória é limitado a $\frac{4}{3}$ do tamanho da textura original, conforme a soma da série geométrica $\sum_{n=0}^{\infty} A/4^n = 4A/3$.
 \end{itemize}
 
 A combinação de filtragem bilinear com \emph{mipmapping} --- conhecida como \emph{filtragem trilinear} \cite[p.~187]{gambetta2021} --- é o padrão em GPUs modernas, mas seu custo é frequentemente proibitivo em \emph{hardware} embarcado.
@@ -760,7 +803,7 @@ A norma de um vetor, $\|\mathbf{v}\| = \sqrt{x^2 + y^2 + z^2}$, representa o seu
 \subsection{Transformações afins}
 \label{sec:transformacoes}
 
-Transformações geométricas --- translação, rotação e escala --- são convenientemente expressas por matrizes quadradas. Em computação gráfica, adota-se o sistema de \emph{coordenadas homogêneas}, no qual um ponto $(x,y,z)$ é representado pelo vetor $(x,y,z,1)$ e as transformações por matrizes $4\times 4$. Esse artifício permite representar também translações --- que não são transformações lineares em $\mathbb{R}^3$ --- como multiplicações de matrizes, bem como projeções perspectivas \cite{foley1997}.
+Transformações geométricas --- translação, rotação e escala --- são convenientemente expressas por matrizes quadradas. Em computação gráfica, adota-se o sistema de \emph{coordenadas homogêneas}, no qual um ponto $(x,y,z)$ é representado pelo vetor $(x,y,z,1)$ e as transformações por matrizes $4\times 4$. Esse artifício permite representar também translações --- que não são transformações lineares em $\mathbb{R}^3$ --- como multiplicações de matrizes, bem como projeções perspectivas \cite{foley1990}.
 
 A translação por um vetor $(t_x, t_y, t_z)$ e a escala por fatores $(s_x, s_y, s_z)$ ao longo dos três eixos são representadas, respectivamente, pelas Equações~\ref{eq:translacao} e~\ref{eq:escala}.
 
@@ -821,7 +864,7 @@ R_z(\theta) =
 \label{eq:rotz}
 \end{equation}
 
-A composição de transformações é obtida pela multiplicação das matrizes correspondentes. A matriz de modelo $M_{\text{model}}$, que posiciona um objeto no espaço do mundo, é tipicamente construída pela combinação de uma escala, seguida de rotações e, por fim, uma translação, conforme a Equação~\ref{eq:model}. A ordem das multiplicações é relevante: como matrizes não são comutativas, alterá-la produz resultados geometricamente distintos \cite{foley1997}.
+A composição de transformações é obtida pela multiplicação das matrizes correspondentes. A matriz de modelo $M_{\text{model}}$, que posiciona um objeto no espaço do mundo, é tipicamente construída pela combinação de uma escala, seguida de rotações e, por fim, uma translação, conforme a Equação~\ref{eq:model}. A ordem das multiplicações é relevante: como matrizes não são comutativas, alterá-la produz resultados geometricamente distintos \cite{foley1990}.
 
 \begin{equation}
 M_{\text{model}} = T \cdot R_z \cdot R_y \cdot R_x \cdot S
@@ -831,9 +874,9 @@ M_{\text{model}} = T \cdot R_z \cdot R_y \cdot R_x \cdot S
 \subsection{Câmera e matriz de visão}
 \label{sec:camera}
 
-A matriz de visão $M_{\text{view}}$ transforma os vértices do espaço do mundo para o espaço da câmera, no qual a câmera está fixa na origem, olhando ao longo do eixo $-Z$ em um sistema de coordenadas destro. Conceitualmente, $M_{\text{view}}$ é a transformação inversa daquela que posicionaria a câmera no mundo: deslocar a câmera para a direita equivale a deslocar toda a cena para a esquerda \cite{foley1997}.
+A matriz de visão $M_{\text{view}}$ transforma os vértices do espaço do mundo para o espaço da câmera, no qual a câmera está fixa na origem, olhando ao longo do eixo $-Z$ em um sistema de coordenadas destro. Conceitualmente, $M_{\text{view}}$ é a transformação inversa daquela que posicionaria a câmera no mundo: deslocar a câmera para a direita equivale a deslocar toda a cena para a esquerda \cite{foley1990}.
 
-A formulação mais comum é a chamada \emph{look-at}, na qual o usuário especifica a posição da câmera $\mathbf{e}$ (\emph{eye}), o ponto observado $\mathbf{c}$ (\emph{center}) e um vetor de orientação vertical $\mathbf{up}$ (tipicamente $(0,1,0)$). A partir desses parâmetros, constrói-se uma base ortonormal $(\mathbf{u}, \mathbf{v}, \mathbf{w})$ alinhada com a câmera, conforme a Equação~\ref{eq:lookat-base}; o vetor $\mathbf{w}$ aponta da cena para a câmera (oposto à direção de visada), de modo que a câmera continue olhando ao longo do eixo $-\mathbf{w}$ no novo referencial.
+A formulação mais comum é a chamada \emph{look-at}, na qual o usuário especifica a posição da câmera $\mathbf{e}$ (\emph{eye}), o ponto observado $\mathbf{c}$ (\emph{center}) e um vetor de orientação vertical $\mathbf{up}$ (tipicamente~$(0,1,0)$). A partir desses parâmetros, constrói-se uma base ortonormal $(\mathbf{u}, \mathbf{v}, \mathbf{w})$ alinhada com a câmera, conforme a Equação~\ref{eq:lookat-base}; o vetor $\mathbf{w}$ aponta da cena para a câmera (oposto à direção de visada), de modo que a câmera continue olhando ao longo do eixo $-\mathbf{w}$ no novo referencial.
 
 \begin{equation}
 \mathbf{w} = \frac{\mathbf{e} - \mathbf{c}}{\|\mathbf{e} - \mathbf{c}\|}, \qquad
@@ -880,11 +923,11 @@ M = M_{\text{projeção}} \cdot M_{\text{view}} \cdot M_{\text{model}}
 \label{eq:composta}
 \end{equation}
 
-Após a multiplicação por $M$, o vértice resultante encontra-se em coordenadas homogêneas $(x', y', z', w')$ no espaço de \emph{clip}. A divisão por $w'$ --- conhecida como \emph{divisão perspectiva} --- produz as coordenadas normalizadas de dispositivo, que são, finalmente, mapeadas para a resolução em pixels do \emph{framebuffer}.
+Após a multiplicação por $M$, o vértice resultante encontra-se em coordenadas homogêneas $(x', y', z', w')$ no espaço de \emph{clip}. A divisão por $w'$ --- conhecida como \emph{divisão perspectiva}~--- produz as coordenadas normalizadas de dispositivo, que são, finalmente, mapeadas para a resolução em pixels do \emph{framebuffer}.
 
 \subsection{Aritmética de ponto fixo}
 
-Em microcontroladores sem unidade de ponto flutuante (FPU), operações com tipos \texttt{float} são emuladas em \emph{software}, o que implica um custo de desempenho de uma a duas ordens de grandeza em relação às operações com inteiros \cite{kim2006}. Para contornar esse problema, é comum adotar aritmética de ponto fixo, na qual números reais são representados por inteiros escalados por uma potência de dois.
+Em microcontroladores sem unidade de ponto flutuante (FPU), operações com tipos \texttt{float} são emuladas em \emph{software}, o que implica um custo de desempenho substancialmente maior que o das operações com inteiros \cite{pulli2007}. A ordem de grandeza dessa penalidade pode ser estimada a partir de medições da própria Espressif, que confrontam o ESP32-S3, dotado de FPU, ao ESP32-C3, que não a possui: executar as mesmas operações em precisão simples por \emph{hardware} reduz a contagem de ciclos entre 32\% e 95\%, conforme a operação --- a menor diferença na divisão e a maior no cálculo de cosseno \cite{spagnolo2025}. Para contornar esse problema, é comum adotar aritmética de ponto fixo, na qual números reais são representados por inteiros escalados por uma potência de dois.
 
 No formato Q16.16, por exemplo, um número real $x$ é representado pelo inteiro $\lfloor x \cdot 2^{16} \rfloor$: o valor $3{,}14$ corresponde ao inteiro $3{,}14 \times 65536 = 205887$. A soma e a subtração são operações idênticas às de inteiros; a multiplicação $a \cdot b$ precisa ser seguida de um deslocamento à direita em 16 bits para manter a escala correta, como ilustra a Equação~\ref{eq:qmult}.
 
@@ -893,7 +936,7 @@ No formato Q16.16, por exemplo, um número real $x$ é representado pelo inteiro
     \label{eq:qmult}
 \end{equation}
 
-A adoção de ponto fixo compromete a faixa dinâmica dos números representáveis, mas, para o intervalo de valores típico de uma cena 3D de baixa complexidade, esse compromisso é aceitável \cite{kim2006}.
+A adoção de ponto fixo compromete a faixa dinâmica dos números representáveis, mas, para o intervalo de valores típico de uma cena 3D de baixa complexidade, esse compromisso é aceitável \cite{pulli2007}.
 
 % ---------------------------------------------
 \section{Sistemas Embarcados}
@@ -901,7 +944,7 @@ A adoção de ponto fixo compromete a faixa dinâmica dos números representáve
 
 Sistemas embarcados são sistemas computacionais projetados para desempenhar uma ou poucas funções específicas, geralmente como parte de um sistema maior, e estão sujeitos a restrições de custo, consumo energético, desempenho e memória \cite{barr2006}. Microcontroladores são a tecnologia de \emph{hardware} mais comum nesses sistemas.
 
-A plataforma-alvo deste trabalho é o microcontrolador ESP32, fabricado pela Espressif Systems. Trata-se de um \emph{System-on-Chip} de baixo custo baseado em dois núcleos Xtensa LX6 de 32~bits, operando a até 240~MHz, com 520~KB de SRAM, unidade de ponto flutuante por núcleo e conectividade Wi-Fi e Bluetooth integradas \cite{espressif2023}. Essas características tornam o ESP32 uma plataforma interessante para o estudo de \emph{engines} 3D embarcadas, por representar um ponto intermediário entre \emph{hardware} gráfico dedicado e microcontroladores severamente restritos, como os da família Arduino.
+A plataforma-alvo deste trabalho é o microcontrolador ESP32, fabricado pela Espressif Systems. Trata-se de um \emph{System-on-Chip} de baixo custo baseado em dois núcleos Xtensa LX6 de~32~bits, operando a até 240~MHz, com 520~KB de SRAM, unidade de ponto flutuante por núcleo e conectividade Wi-Fi e Bluetooth integradas \cite{espressif2023}. Essas características tornam o ESP32 uma plataforma interessante para o estudo de \emph{engines} 3D embarcadas, por representar um ponto intermediário entre \emph{hardware} gráfico dedicado e microcontroladores severamente restritos, como os da família Arduino.
 
 O Quadro~\ref{tab:plataformas} resume, de forma comparativa, as características das principais plataformas discutidas neste trabalho.
 
@@ -933,7 +976,7 @@ O desenvolvimento de aplicações gráficas sobre \emph{hardware} limitado exige
 
 \subsection{Aritmética de ponto fixo e redução de \estr{framebuffer}}
 
-Como já discutido na Seção~\ref{sec:matematica}, a substituição de operações em ponto flutuante por aritmética de ponto fixo é uma das otimizações mais efetivas em microcontroladores sem FPU ou com FPU lenta. Além disso, a redução da resolução do \emph{framebuffer} --- por exemplo, de $320\times240$ para $160\times120$ pixels --- diminui drasticamente tanto o custo de rasterização quanto o consumo de memória, ainda que com impacto visual evidente.
+Como já discutido na Seção~\ref{sec:matematica}, a substituição de operações em ponto flutuante por aritmética de ponto fixo é uma das otimizações mais efetivas em microcontroladores sem FPU ou com FPU lenta. Além disso, a redução da resolução do \emph{framebuffer} --- por exemplo, de~$320\times240$ para~$160\times120$ pixels --- diminui drasticamente tanto o custo de rasterização quanto o consumo de memória, ainda que com impacto visual evidente.
 
 \subsection{\estr{Loop unrolling} e eliminação de divisões}
 
@@ -942,7 +985,7 @@ O desdobramento de laços (\emph{loop unrolling}) e a substituição de divisõe
 \subsection{\estr{Backface culling}}
 \label{sec:backface}
 
-O \emph{backface culling} consiste em descartar, antes da rasterização, os triângulos cuja face está voltada para o lado oposto ao do observador \cite{foley1997}. O critério adotado é o produto escalar entre a normal da face, $\mathbf{N}$, e o vetor de visão, $\mathbf{V}$: se $\mathbf{N} \cdot \mathbf{V} \leq 0$, a face é considerada traseira e pode ser descartada; caso contrário, a face é considerada visível e segue para a rasterização, conforme a Equação~\ref{eq:backface}.
+O \emph{backface culling} consiste em descartar, antes da rasterização, os triângulos cuja face está voltada para o lado oposto ao do observador \cite{foley1990}. O critério adotado é o produto escalar entre a normal da face, $\mathbf{N}$, e o vetor de visão, $\mathbf{V}$: se $\mathbf{N} \cdot \mathbf{V} \leq 0$, a face é considerada traseira e pode ser descartada; caso contrário, a face é considerada visível e segue para a rasterização, conforme a Equação~\ref{eq:backface}.
 
 \begin{equation}
     \text{face} =
@@ -973,15 +1016,15 @@ A relação com o presente trabalho é direta: ambas as pesquisas lidam com rast
 
 \section{Bellard (1997) --- \estr{TinyGL}}
 
-\textcite{bellard1997} apresenta a TinyGL, uma implementação reduzida da API OpenGL em \emph{software}, concebida como alternativa leve às implementações completas da biblioteca. Embora não seja compatível bit a bit com o padrão OpenGL, a TinyGL implementa o núcleo do \emph{pipeline} gráfico fixo, incluindo transformações, iluminação e rasterização, em tamanho de código reduzido.
+\textcite{bellard1997} apresenta a TinyGL, uma implementação reduzida da interface de programação de aplicações (API) OpenGL em \emph{software}, concebida como alternativa leve às implementações completas da biblioteca. Embora não seja compatível bit a bit com o padrão OpenGL, a TinyGL implementa o núcleo do \emph{pipeline} gráfico fixo, incluindo transformações, iluminação e rasterização, em tamanho de código reduzido.
 
 A relação com este trabalho reside na proposta de um \emph{pipeline} gráfico completo implementado inteiramente em \emph{software}. A diferença, novamente, é a plataforma: a TinyGL foi originalmente projetada para rodar em computadores Unix convencionais, sem preocupação com memória reduzida ou ausência de FPU --- restrições centrais no presente trabalho.
 
-\section{Kim \estr{et al.}\ (2006) --- \estr{Fixed-Point Arithmetic for 3D Graphics on Microcontrollers}}
+\section{Pulli \estr{et al.}\ (2007) --- \estr{Mobile 3D Graphics with OpenGL ES and M3G}}
 
-\textcite{kim2006} investigam especificamente o uso de aritmética de ponto fixo em \emph{pipelines} gráficos 3D executados em microcontroladores. Os autores analisam o impacto da escolha do formato Q-\emph{format} sobre precisão e desempenho, e propõem diretrizes para a implementação das transformações geométricas usuais em aritmética inteira.
+\textcite{pulli2007} documentam o projeto do \emph{pipeline} gráfico 3D dos padrões OpenGL~ES e M3G, concebidos para dispositivos móveis sem unidade de ponto flutuante. Escritos por participantes da elaboração desses padrões, os autores detalham a adoção de aritmética de ponto fixo ao longo de todo o \emph{pipeline} --- transformações, projeção, interpolação e texturização ---, discutindo a escolha do formato Q, as faixas dinâmicas exigidas por cada etapa e os pontos em que a precisão limitada produz artefatos visuais.
 
-Esse trabalho é central para a presente pesquisa, pois fornece a base metodológica para o tratamento do problema da ausência (ou lentidão) da FPU em \emph{hardware} embarcado. A diferença está no escopo: \textcite{kim2006} focam na aritmética em si e não apresentam uma \emph{engine} completa, enquanto o presente trabalho propõe um \emph{pipeline} gráfico integral.
+Esse trabalho é central para a presente pesquisa, pois fornece a base metodológica para o tratamento do problema da ausência (ou lentidão) da FPU em \emph{hardware} embarcado. A diferença está na plataforma e no método: \textcite{pulli2007} descrevem padrões destinados a aparelhos móveis que, em geral, dispõem de aceleração gráfica dedicada, e apresentam as decisões de projeto como recomendações consolidadas, sem confrontá-las experimentalmente entre si. Este trabalho transpõe essas decisões para um microcontrolador sem GPU e submete-as a medição.
 
 \section{Gambetta (2021) --- \estr{Computer Graphics from Scratch}}
 
@@ -991,24 +1034,25 @@ Embora também trate de rasterização sem GPU, o trabalho de \textcite{gambetta
 
 \section{Sanglard (2017) --- \estr{Game Engine Black Book: Wolfenstein 3D}}
 
-\textcite{sanglard2017} publica uma análise detalhada do código-fonte de \emph{engines} clássicas da indústria de jogos --- com destaque para \emph{Wolfenstein 3D} ---, documentando as decisões arquiteturais que viabilizaram o funcionamento desses sistemas em \emph{hardware} que, para os padrões atuais, era extremamente limitado (computadores 80286 e 80386, com clock de 6 a 25~MHz e memória RAM da ordem de 640~KB).
+\textcite{sanglard2017} publica uma análise detalhada do código-fonte de \emph{engines} clássicas da indústria de jogos --- com destaque para \emph{Wolfenstein 3D} ---, documentando as decisões arquiteturais que viabilizaram o funcionamento desses sistemas em \emph{hardware} que, para os padrões atuais, era extremamente limitado (computadores 80286 e 80386, com clock de 6 a~25~MHz e memória RAM da ordem de 640~KB).
 
 A relação com o presente trabalho é mais arquitetural do que algorítmica: as \emph{engines} analisadas por \textcite{sanglard2017} demonstram como organizar um sistema gráfico complexo sob severas restrições de memória e desempenho, oferecendo padrões de projeto diretamente relevantes para o \emph{hardware}-alvo deste trabalho.
 
 \section{Quadro Comparativo}
 
-O Quadro~\ref{tab:comparativo} consolida a relação entre os trabalhos revisados e o projeto proposto, considerando quatro dimensões: a plataforma-alvo, a cobertura do \emph{pipeline} gráfico (parcial ou completo), a presença de avaliação experimental comparativa entre variantes algorítmicas e o foco em microcontroladores modernos com restrição severa de memória (na ordem de centenas de KB de SRAM).
+O Quadro~\ref{tab:comparativo} consolida a relação entre os trabalhos revisados e o projeto proposto, considerando quatro dimensões: a plataforma-alvo, a cobertura do \emph{pipeline} gráfico (parcial ou completo), a presença de avaliação experimental comparativa entre variantes algorítmicas e o foco em microcontroladores (MCU) modernos com restrição severa de memória (centenas de KB de SRAM).
 
 \begin{table}[H]
     \centering
     \caption{Quadro comparativo entre os trabalhos relacionados e o presente trabalho}
     \label{tab:comparativo}
+    \footnotesize
     \begin{tabular}{|l|c|c|c|c|}
         \hline
         \textbf{Trabalho} & \textbf{Plataforma-alvo} & \textbf{\emph{Pipeline}} & \textbf{Avaliação comparativa} & \textbf{Foco em MCU} \\ \hline
         \textcite{abrash1997}    & PC x86            & Completo & Pontual          & Não \\ \hline
         \textcite{bellard1997}   & Unix              & Completo & Não              & Não \\ \hline
-        \textcite{kim2006}       & MCU genérico      & Parcial  & Sim (formato Q)  & Sim \\ \hline
+        \textcite{pulli2007}     & Dispositivos móveis & Completo & Não              & Não \\ \hline
         \textcite{gambetta2021}  & PC convencional   & Completo & Não              & Não \\ \hline
         \textcite{sanglard2017}  & PC 80286/80386    & Completo & Não              & Não \\ \hline
         \textbf{Este trabalho}   & \textbf{ESP32}    & \textbf{Completo} & \textbf{Sim (modular)} & \textbf{Sim} \\ \hline
@@ -1018,13 +1062,13 @@ O Quadro~\ref{tab:comparativo} consolida a relação entre os trabalhos revisado
     {\footnotesize FONTE: O autor.}
 \end{table}
 
-Observa-se que nenhum dos trabalhos revisados combina, simultaneamente, um \emph{pipeline} completo, avaliação experimental comparativa entre variantes algorítmicas e foco em microcontroladores modernos. \textcite{kim2006} é o que mais se aproxima dessa interseção, mas restringe-se ao impacto da aritmética de ponto fixo, sem cobrir o \emph{pipeline} integral. É nessa lacuna --- a comparação sistemática de algoritmos clássicos de rasterização sobre uma plataforma embarcada moderna como o ESP32 --- que o presente trabalho se insere.
+Observa-se que nenhum dos trabalhos revisados combina, simultaneamente, um \emph{pipeline} completo, avaliação experimental comparativa entre variantes algorítmicas e foco em microcontroladores modernos. \textcite{pulli2007} é o que mais se aproxima dessa interseção --- cobre o \emph{pipeline} completo em ponto fixo ---, mas dirige-se a dispositivos móveis com aceleração dedicada e não confronta experimentalmente as alternativas de cada etapa. É nessa lacuna --- a comparação sistemática de algoritmos clássicos de rasterização sobre uma plataforma embarcada moderna como o ESP32 --- que este trabalho se insere.
 
 % ------------------------------------------------------------
 \chapter{Proposta e Metodologia}
 \label{ch:proposta}
 
-Este capítulo apresenta a proposta de \emph{engine} 3D modular a ser desenvolvida no Projeto de Graduação II, classifica metodologicamente o trabalho e define o protocolo experimental que servirá para responder à pergunta de pesquisa formulada na Introdução (Capítulo~\ref{ch:introducao}). A Seção~\ref{sec:visao-geral} descreve a visão geral do artefato; a Seção~\ref{sec:arquitetura} detalha a arquitetura modular; a Seção~\ref{sec:ferramentas} relaciona as ferramentas e tecnologias de implementação; a Seção~\ref{sec:metodologia} classifica metodologicamente a pesquisa; as Seções~\ref{sec:variaveis} e~\ref{sec:cenas} definem variáveis, métricas e cenas-teste; a Seção~\ref{sec:protocolo} descreve o protocolo experimental; e a Seção~\ref{sec:cronograma} apresenta o cronograma de PG II.
+Este capítulo define o protocolo experimental que servirá para responder à pergunta de pesquisa formulada na Introdução (Capítulo~\ref{ch:introducao}) e apresenta a \emph{engine} 3D modular que, no Projeto de Graduação II, funcionará como instrumento dessa investigação. A ênfase recai sobre as condições que tornam a comparação entre variantes válida --- e não sobre a \emph{engine} como produto final. A Seção~\ref{sec:visao-geral} descreve a visão geral do artefato; a Seção~\ref{sec:arquitetura} detalha a arquitetura modular; a Seção~\ref{sec:ferramentas} relaciona as ferramentas e tecnologias de implementação; a Seção~\ref{sec:metodologia} classifica metodologicamente a pesquisa; as Seções~\ref{sec:variaveis} e~\ref{sec:cenas} definem variáveis, métricas e cenas-teste; a Seção~\ref{sec:protocolo} descreve o protocolo experimental; e a Seção~\ref{sec:cronograma} apresenta o cronograma de PG II.
 
 \section{Visão Geral do Artefato}
 \label{sec:visao-geral}
@@ -1036,11 +1080,11 @@ Essa modularidade é a condição necessária para a comparação experimental: 
 \section{Arquitetura Modular}
 \label{sec:arquitetura}
 
-A \emph{engine} é dividida em quatro módulos principais --- visibilidade, rasterização, sombreamento e aritmética ---, definidos por interfaces explícitas. Cada interface admite múltiplas implementações, e a substituição de uma por outra é feita por troca de \emph{header} ou por configuração condicional, sem alterar o restante do código. A essa decomposição somam-se componentes invariáveis, comuns a todas as configurações, descritos ao final desta seção.
+A \emph{engine} é dividida em três módulos variantes --- visibilidade, rasterização e sombreamento ---, definidos por interfaces explícitas. Cada interface admite múltiplas implementações, e a substituição de uma por outra é feita por troca de \emph{header} ou por configuração condicional, sem alterar o restante do código. A essa decomposição somam-se componentes invariáveis, comuns a todas as configurações, descritos ao final desta seção.
 
-O módulo de visibilidade decide quais triângulos são desenhados e em que ordem, e prevê duas variantes. A primeira é o \emph{z-buffer}, em que cada pixel armazena, além da cor, a profundidade do fragmento atualmente desenhado, de modo que um novo fragmento só o sobrescreve se estiver mais próximo da câmera --- ao custo de aproximadamente 150~KB de memória para a resolução $320\times240$ a 16~bits. A segunda é o algoritmo do pintor (\emph{paint order}), em que os triângulos são ordenados por profundidade de centróide e desenhados do mais distante ao mais próximo, sem custo adicional de memória, mas com o custo computacional da ordenação, $\mathcal{O}(n \log n)$ no número de triângulos.
+O módulo de visibilidade decide quais triângulos são desenhados e em que ordem, e prevê duas variantes. A primeira é o \emph{z-buffer}, em que cada pixel armazena, além da cor, a profundidade do fragmento atualmente desenhado, de modo que um novo fragmento só o sobrescreve se estiver mais próximo da câmera --- ao custo de aproximadamente 150~KB de memória para a resolução~$320\times240$ a 16~bits. A segunda é o algoritmo do pintor (\emph{paint order}), em que os triângulos são ordenados por profundidade de centróide e desenhados do mais distante ao mais próximo, sem custo adicional de memória, mas com o custo computacional da ordenação, $\mathcal{O}(n \log n)$ no número de triângulos.
 
-O módulo de rasterização determina os pixels cobertos por cada triângulo e contrapõe o \emph{scanline} clássico (Seção~\ref{sec:rasterizacao}) à rasterização por função de aresta de Pineda (Seção~\ref{sec:funcao-aresta}), esta última com cálculo incremental no laço interno. O módulo de sombreamento atribui a cor final a cada pixel rasterizado e compara o sombreamento plano (\emph{flat shading}) ao de Gouraud, baseado na interpolação de cores nos vértices; o sombreamento de Phong, embora apresentado na Seção~\ref{sec:phong}, fica fora do escopo da implementação pelas restrições de desempenho ali discutidas, podendo ser incluído como terceira variante caso o tempo do projeto permita. Por fim, o módulo de aritmética define o tipo numérico e as primitivas matemáticas --- vetores, matrizes, transformações e projeção --- e confronta o ponto flutuante de precisão simples (\texttt{float}) ao ponto fixo Q16.16 descrito na Seção~\ref{sec:matematica}.
+O módulo de rasterização determina os pixels cobertos por cada triângulo e contrapõe o \emph{scanline} clássico (Seção~\ref{sec:rasterizacao}) à rasterização por função de aresta de Pineda (Seção~\ref{sec:funcao-aresta}), esta última com cálculo incremental no laço interno. O módulo de sombreamento atribui a cor final a cada pixel rasterizado e compara o sombreamento plano (\emph{flat shading}) ao de Gouraud, baseado na interpolação de cores nos vértices; o sombreamento de Phong, embora apresentado na Seção~\ref{sec:phong}, fica fora do escopo da implementação pelas restrições de desempenho ali discutidas, podendo ser incluído como terceira variante caso o tempo do projeto permita. O módulo de aritmética, que define o tipo numérico e as primitivas matemáticas --- vetores, matrizes, transformações e projeção ---, não constitui um fator do experimento: adota-se o ponto fixo Q16.16 descrito na Seção~\ref{sec:matematica} em todas as configurações. A decisão preserva a propriedade explorada na Seção~\ref{sec:pineda} --- um laço interno de rasterização composto apenas por operações inteiras --- e mantém a \emph{engine} portável para microcontroladores sem unidade de ponto flutuante. O confronto entre ponto fixo e \texttt{float} no ESP32, que dispõe de FPU por núcleo, permanece como investigação possível em trabalhos futuros.
 
 Além dos quatro módulos principais, a \emph{engine} contém componentes invariáveis: o sistema de coordenadas e câmera (Seção~\ref{sec:camera}), o subsistema de \emph{clipping}, o gerenciador de \emph{framebuffer} e o \emph{driver} de saída para o \emph{display}. O \emph{backface culling}, descrito na Seção~\ref{sec:backface}, é habilitado por padrão, e sua desativação é tratada como uma variante adicional na avaliação experimental. A texturização (Seção~\ref{sec:textures}), por sua vez, é apresentada na fundamentação apenas como contextualização teórica do \emph{pipeline} e fica fora do escopo de implementação de PG II: seu custo de armazenamento, a divisão por pixel exigida pela correção perspectiva e o padrão de acesso aleatório à memória a tornam incompatível com o orçamento de recursos assumido para as cenas-alvo deste trabalho.
 
@@ -1077,7 +1121,7 @@ A DSR estrutura-se em seis fases que, neste trabalho, mapeiam-se conforme aprese
     {\footnotesize FONTE: Hevner \emph{et al.}, 2004; Wieringa, 2014 (Adaptado).}
 \end{table}
 
-A fase de avaliação é estruturada como um experimento controlado em desenho fatorial \cite{wohlin2012}: combinações das variantes de cada módulo são executadas sobre um conjunto fixo de cenas-teste, e medições objetivas são coletadas e analisadas estatisticamente.
+A fase de avaliação é estruturada como um experimento controlado em desenho fatorial~\cite{wohlin2012}: combinações das variantes de cada módulo são executadas sobre um conjunto fixo de cenas-teste, e medições objetivas são coletadas e analisadas estatisticamente.
 
 \section{Variáveis e Métricas}
 \label{sec:variaveis}
@@ -1096,7 +1140,6 @@ Cada módulo definido na Seção~\ref{sec:arquitetura} corresponde a um fator do
         Visibilidade        & \emph{z-buffer}; \emph{paint order} \\ \hline
         Rasterização        & \emph{scanline}; função de aresta \\ \hline
         Sombreamento        & \emph{flat}; Gouraud \\ \hline
-        Aritmética          & \texttt{float}; Q16.16 \\ \hline
         \emph{Backface culling}    & ligado; desligado \\ \hline
     \end{tabular}
 
@@ -1104,7 +1147,7 @@ Cada módulo definido na Seção~\ref{sec:arquitetura} corresponde a um fator do
     {\footnotesize FONTE: O autor.}
 \end{table}
 
-O desenho fatorial completo combinaria $2^5 = 32$ configurações por cena-teste. Caso o tempo de execução total dos experimentos se mostre proibitivo, será adotado um desenho fatorial fracionado com seleção das combinações mais informativas, conforme orientações de \textcite{wohlin2012}.
+O desenho fatorial completo combina $2^4 = 16$ configurações por cena-teste. O número de fatores foi deliberadamente contido: a aritmética é mantida fixa (Seção~\ref{sec:arquitetura}), de modo que o esforço experimental se concentre nas escolhas de \emph{pipeline} que a literatura consultada deixa em aberto para microcontroladores. Caso ainda assim o tempo de execução total se mostre proibitivo, será adotado um desenho fatorial fracionado com seleção das combinações mais informativas, conforme orientações de \textcite{wohlin2012}.
 
 \subsection{Variáveis dependentes (métricas)}
 
@@ -1122,7 +1165,7 @@ Em conjunto, essas métricas permitem não apenas ordenar as variantes por desem
 
 \subsection{Variáveis de controle}
 
-São mantidas constantes ao longo dos experimentos: o modelo do ESP32 (DevKitC v4 com módulo ESP-WROOM-32), a frequência de operação (240~MHz), a resolução do \emph{framebuffer} (320$\times$240 a 16~bits), a temperatura ambiente, a versão do \emph{toolchain} --- uma versão específica do ESP-IDF, fixada no início da etapa experimental e registrada no relatório de PG II --- e os \emph{flags} de otimização (\texttt{-O2}). Apenas o fator manipulado em cada execução é alterado.
+São mantidas constantes ao longo dos experimentos: o modelo do ESP32 (DevKitC v4 com módulo ESP-WROOM-32), a frequência de operação (240~MHz), a resolução do \emph{framebuffer}~(320$\times$240 a 16~bits), a temperatura ambiente, a versão do \emph{toolchain} --- uma versão específica do ESP-IDF, fixada no início da etapa experimental e registrada no relatório de PG II~--- os \emph{flags} de otimização (\texttt{-O2}) e o tipo numérico (ponto fixo Q16.16). Apenas o fator manipulado em cada execução é alterado.
 
 \section{Cenas-Teste}
 \label{sec:cenas}
@@ -1130,10 +1173,10 @@ São mantidas constantes ao longo dos experimentos: o modelo do ESP32 (DevKitC v
 A escolha das cenas-teste busca cobrir um espectro de complexidades representativo das aplicações-alvo. Quatro cenas são previstas:
 
 \begin{enumerate}
-    \item \textsc{Cubo}: 12 triângulos, sem texturas, \emph{baseline} mínimo.
-    \item \textsc{Esfera}: aproximadamente 400 triângulos (icosaedro subdividido), avalia o impacto do número de triângulos sobre a ordenação.
-    \item \textsc{Modelo} (\emph{teapot} de Newell ou similar): aproximadamente 1.000 triângulos, cena de referência tradicional em CG.
-    \item \textsc{Cena composta}: múltiplos objetos com sobreposição parcial, avalia o comportamento sob oclusão. Esta cena permite verificar, em particular, se o algoritmo do pintor produz artefatos quando não há ordenação \emph{back-to-front} válida; caso ocorram, tais artefatos são documentados e quantificados como parte da análise experimental, e não tratados como condição previamente descartada.
+    \item Cubo: 12 triângulos, sem texturas, \emph{baseline} mínimo.
+    \item Esfera: aproximadamente 400 triângulos (icosaedro subdividido), avalia o impacto do número de triângulos sobre a ordenação.
+    \item Modelo (\emph{teapot} de Newell ou similar): aproximadamente 1.000 triângulos, cena de referência tradicional em CG.
+    \item Cena composta: múltiplos objetos com sobreposição parcial, avalia o comportamento sob oclusão. Esta cena permite verificar, em particular, se o algoritmo do pintor produz artefatos quando não há ordenação \emph{back-to-front} válida; caso ocorram, tais artefatos são documentados e quantificados como parte da análise experimental, e não tratados como condição previamente descartada.
 \end{enumerate}
 
 As cenas são definidas em formato OBJ ASCII, embarcadas no binário (sem leitura de arquivo em tempo de execução), e a câmera percorre uma trajetória pré-definida idêntica em todas as combinações de fatores, eliminando variabilidade entre execuções.
@@ -1148,16 +1191,16 @@ Para cada combinação de fatores e cada cena-teste:
     \item Carregar o binário no ESP32 via \texttt{esptool}.
     \item Executar a cena pelo intervalo de aquecimento de 5~s, descartado.
     \item Coletar medições durante 30~s; cada quadro produz uma amostra de tempo.
-    \item Registrar pico de SRAM e tamanho do binário (estes últimos não dependem do tempo de execução).
+    \item Registrar pico de SRAM e tamanho do binário (ambos independem do tempo de execução).
     \item Repetir o ciclo de medição $N \geq 3$ vezes para estimar a variabilidade entre execuções. Entre repetições de uma mesma configuração, basta reinicializar o dispositivo (\emph{reset}) para zerar o estado de execução; uma nova gravação (\emph{flash}) só é necessária ao trocar a combinação de fatores, pois cada combinação corresponde a um binário distinto.
 \end{enumerate}
 
-A análise estatística incluirá: estatísticas descritivas (média, desvio padrão, mediana) por combinação; teste de normalidade (Shapiro-Wilk); ANOVA fatorial ou teste não-paramétrico equivalente para identificar efeitos significativos; e gráficos de interação para fatores com efeito conjunto. Todos os scripts de análise serão versionados junto ao código da \emph{engine}.
+A análise estatística incluirá: estatísticas descritivas (média, desvio padrão, mediana) por combinação; teste de normalidade (Shapiro-Wilk); análise de variância (ANOVA) fatorial ou teste não-paramétrico equivalente para identificar efeitos significativos; e gráficos de interação para fatores com efeito conjunto. Todos os scripts de análise serão versionados junto ao código da \emph{engine}.
 
 \section{Cronograma}
 \label{sec:cronograma}
 
-O Projeto de Graduação II ocorre no semestre subsequente e organiza-se, conforme o calendário institucional do curso, em dezesseis semanas, com um \emph{checkpoint} intermediário (em torno da semana~11, para entrega da metodologia e da implementação) e a entrega final para banca (semana~16, com resultados, discussões e conclusões). O Quadro~\ref{tab:cronograma} apresenta o cronograma previsto, em uma granularidade de duas semanas, alinhado a esses marcos.
+O Projeto de Graduação II ocorre no semestre subsequente e organiza-se, conforme o calendário institucional do curso, em dezesseis semanas, com um \emph{checkpoint} intermediário~(em torno da semana~11, para entrega da metodologia e da implementação) e a entrega final para banca (semana~16, com resultados, discussões e conclusões). O Quadro~\ref{tab:cronograma} apresenta o cronograma previsto, em uma granularidade de duas semanas, alinhado a esses marcos.
 
 \begin{table}[H]
     \centering
@@ -1167,7 +1210,7 @@ O Projeto de Graduação II ocorre no semestre subsequente e organiza-se, confor
         \hline
         \textbf{Quinzena} & \textbf{Período (previsto)} & \textbf{Atividade} \\ \hline
         1--2   & ago./2026 & Setup do ambiente; \emph{driver} de \emph{display}; \emph{framebuffer} \\ \hline
-        3--4   & ago./2026 & Módulo de aritmética (\texttt{float} e Q16.16); transformações, câmera, projeção e \emph{clipping} \\ \hline
+        3--4   & ago./2026 & Módulo de aritmética em Q16.16; transformações, câmera, projeção e \emph{clipping} \\ \hline
         5--6   & set./2026 & Módulo de rasterização (\emph{scanline} e função de aresta) \\ \hline
         7--8   & set./2026 & Módulo de visibilidade (\emph{z-buffer} e \emph{paint order}) e de sombreamento (\emph{flat} e Gouraud); \emph{backface culling} \\ \hline
         9--10  & out./2026 & Cenas-teste; instrumentação e \emph{harness} de medição; validação mínima do artefato \\ \hline
@@ -1180,17 +1223,17 @@ O Projeto de Graduação II ocorre no semestre subsequente e organiza-se, confor
     {\footnotesize FONTE: O autor.}
 \end{table}
 
-O cronograma alinha-se aos marcos institucionais do Projeto de Graduação II: a implementação e a documentação da metodologia concluem-se a tempo do \emph{checkpoint} intermediário (em torno da semana~11), e os resultados, as discussões e as conclusões ficam prontos para a entrega à banca (semana~16). As datas indicadas são estimativas, ancoradas no início do semestre letivo subsequente, e servem de referência para o acompanhamento. A execução das atividades em paralelo, sempre que possível, é assumida; o cronograma indica apenas a quinzena em que cada atividade se torna foco principal. A execução dos experimentos (quinzena 11--12) só se inicia após a validação mínima do artefato prevista para a quinzena 9--10 --- isto é, após verificar que a \emph{engine} renderiza corretamente uma cena simples ---, reduzindo o risco de coletar medições sobre uma implementação ainda incorreta. Riscos previstos --- como dificuldade de aquisição do \emph{display}, problemas de \emph{toolchain} ou cenas que excedam a memória disponível --- são mitigados pela adoção de uma \emph{engine} modular: caso uma variante específica apresente problemas, a análise prossegue com as demais.
+O cronograma alinha-se aos marcos institucionais do Projeto de Graduação II: a implementação e a documentação da metodologia concluem-se a tempo do \emph{checkpoint} intermediário~(em torno da semana~11), e os resultados, as discussões e as conclusões ficam prontos para a entrega à banca (semana~16). As datas são estimativas ancoradas no início do semestre letivo subsequente e servem de referência para o acompanhamento. Assume-se execução em paralelo sempre que possível; o cronograma indica apenas a quinzena em que cada atividade se torna foco principal. Os experimentos (quinzena 11--12) só começam após a validação mínima do artefato na quinzena 9--10 --- isto é, após verificar que a \emph{engine} renderiza corretamente uma cena simples ---, o que reduz o risco de medir sobre implementação incorreta. Riscos previstos --- aquisição do \emph{display}, problemas de \emph{toolchain} ou cenas que excedam a memória --- são mitigados pela modularidade: se uma variante falhar, a análise prossegue com as demais.
 
 % ------------------------------------------------------------
 \chapter{Considerações Finais}
 \label{ch:consideracoes}
 
-Este documento corresponde à etapa de Projeto de Graduação I e teve por finalidade fundamentar e planejar o desenvolvimento de uma \emph{engine} 3D baseada em rasterização por \emph{software} para o microcontrolador ESP32. Partindo da constatação de que as \emph{engines} gráficas modernas dependem de \emph{hardware} gráfico dedicado, ausente na maior parte das plataformas embarcadas, delimitou-se a pergunta de pesquisa que orienta o trabalho --- qual combinação de algoritmos de visibilidade, rasterização e sombreamento maximiza o desempenho sobre o ESP32, sob limites aceitáveis de uso de memória e qualidade visual --- e estabeleceram-se os objetivos e as métricas que permitirão respondê-la.
+Este documento corresponde à etapa de Projeto de Graduação I e teve por finalidade fundamentar e planejar uma investigação experimental sobre quais algoritmos clássicos de rasterização por \emph{software} melhor se adaptam ao microcontrolador ESP32. Partindo da constatação de que as \emph{engines} gráficas modernas dependem de \emph{hardware} gráfico dedicado, ausente na maior parte das plataformas embarcadas, delimitou-se a pergunta de pesquisa que orienta o trabalho~--- qual combinação de algoritmos de visibilidade, rasterização e sombreamento maximiza o desempenho sobre o ESP32, sob limites aceitáveis de uso de memória e qualidade visual --- e estabeleceram-se os objetivos e as métricas que permitirão respondê-la.
 
-A fundamentação teórica reuniu os elementos necessários a essa investigação: o \emph{pipeline} gráfico e suas etapas, as abordagens clássicas de rasterização --- o \emph{scanline} e a função de aresta ---, os modelos de iluminação e as técnicas de sombreamento, a texturização, a matemática de transformações e projeção e, por fim, as técnicas de otimização para \emph{hardware} limitado, com destaque para a aritmética de ponto fixo e o \emph{backface culling}. A revisão dos trabalhos relacionados evidenciou a lacuna que o presente trabalho pretende ocupar: nenhum dos estudos analisados combina, simultaneamente, um \emph{pipeline} completo, avaliação experimental comparativa entre variantes algorítmicas e foco em microcontroladores modernos severamente restritos.
+A fundamentação teórica reuniu os elementos necessários a essa investigação: o \emph{pipeline} gráfico e suas etapas, as abordagens clássicas de rasterização --- o \emph{scanline} e a função de aresta~\mbox{---,} os modelos de iluminação e as técnicas de sombreamento, a texturização, a matemática de transformações e projeção e, por fim, as técnicas de otimização para \emph{hardware} limitado, com destaque para a aritmética de ponto fixo e o \emph{backface culling}. A revisão dos trabalhos relacionados evidenciou a lacuna que o presente trabalho pretende ocupar: nenhum dos estudos analisados combina, simultaneamente, um \emph{pipeline} completo, avaliação experimental comparativa entre variantes algorítmicas e foco em microcontroladores modernos severamente restritos.
 
-Sobre essa base, propôs-se uma arquitetura modular na qual cada etapa do \emph{pipeline} admite variantes intercambiáveis, acompanhada de um protocolo experimental fundamentado na \emph{Design Science Research} e em um desenho fatorial. Definiram-se as variáveis, as métricas objetivas, as cenas-teste e o cronograma alinhado aos marcos institucionais do Projeto de Graduação II. O cumprimento desses elementos atende ao escopo previsto para esta etapa: o problema está caracterizado, a contribuição está delimitada e o caminho metodológico para validá-la está definido.
+Sobre essa base, propôs-se uma arquitetura modular na qual cada etapa do \emph{pipeline} admite variantes intercambiáveis, acompanhada de um protocolo experimental fundamentado na \emph{Design Science Research} e em um desenho fatorial. Definiram-se as variáveis, as métricas objetivas, as cenas-teste e o cronograma alinhado aos marcos institucionais do Projeto de Graduação II. O cumprimento desses elementos atende ao escopo previsto para esta etapa: o problema está caracterizado, a contribuição delimitada e o caminho metodológico para validá-la definido.
 
 Restam para o Projeto de Graduação II a implementação da \emph{engine} em C/C++ sobre o ESP32, a execução dos experimentos comparativos entre as variantes, a análise estatística dos resultados e a documentação das combinações de algoritmos mais adequadas à plataforma-alvo. Espera-se, ao término dessa etapa, dispor não apenas de um artefato funcional, mas de um corpo de evidências quantitativas capaz de orientar decisões de projeto em trabalhos futuros sobre renderização tridimensional em \emph{hardware} embarcado restrito.
 

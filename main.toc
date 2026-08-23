@@ -10,54 +10,58 @@
 \contentsline {section}{\numberline {2.1}Computação Gráfica Tridimensional}{10}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Rasterização por \emph {Software}}{11}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}Função de aresta e travessia}{12}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Algoritmo do pintor (\emph {paint order})}{15}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.2}Algoritmo do pintor (\emph {paint order})}{14}{subsection.2.2.2}%
 \contentsline {section}{\numberline {2.3}Iluminação e Sombreamento}{16}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Modelo de iluminação}{16}{subsection.2.3.1}%
 \contentsline {subsection}{\numberline {2.3.2}Sombreamento plano (\emph {flat shading})}{17}{subsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.3.3}Sombreamento de Gouraud}{17}{subsection.2.3.3}%
 \contentsline {subsection}{\numberline {2.3.4}Sombreamento de Phong}{18}{subsection.2.3.4}%
 \contentsline {section}{\numberline {2.4}Texturização}{18}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Coordenadas UV e mapeamento}{19}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.1}Coordenadas UV e mapeamento}{18}{subsection.2.4.1}%
 \contentsline {subsection}{\numberline {2.4.2}Correção perspectiva}{19}{subsection.2.4.2}%
 \contentsline {subsection}{\numberline {2.4.3}Filtragem}{20}{subsection.2.4.3}%
-\contentsline {section}{\numberline {2.5}Matemática para Computação Gráfica}{21}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Vetores e operações vetoriais}{21}{subsection.2.5.1}%
+\contentsline {section}{\numberline {2.5}Matemática para Computação Gráfica}{20}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Vetores e operações vetoriais}{20}{subsection.2.5.1}%
 \contentsline {subsection}{\numberline {2.5.2}Transformações afins}{21}{subsection.2.5.2}%
 \contentsline {subsection}{\numberline {2.5.3}Câmera e matriz de visão}{22}{subsection.2.5.3}%
 \contentsline {subsection}{\numberline {2.5.4}Projeção perspectiva}{23}{subsection.2.5.4}%
 \contentsline {subsection}{\numberline {2.5.5}Aritmética de ponto fixo}{23}{subsection.2.5.5}%
 \contentsline {section}{\numberline {2.6}Sistemas Embarcados}{24}{section.2.6}%
-\contentsline {section}{\numberline {2.7}Otimização para \emph {Hardware} Limitado}{25}{section.2.7}%
+\contentsline {section}{\numberline {2.7}Otimização para \emph {Hardware} Limitado}{24}{section.2.7}%
 \contentsline {subsection}{\numberline {2.7.1}Aritmética de ponto fixo e redução de \emph {framebuffer}}{25}{subsection.2.7.1}%
 \contentsline {subsection}{\numberline {2.7.2}\emph {Loop unrolling} e eliminação de divisões}{25}{subsection.2.7.2}%
 \contentsline {subsection}{\numberline {2.7.3}\emph {Backface culling}}{25}{subsection.2.7.3}%
 \contentsline {subsection}{\numberline {2.7.4}Acesso à memória \emph {cache-friendly}}{25}{subsection.2.7.4}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Trabalhos Relacionados}}{27}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Abrash (1997) --- \emph {Graphics Programming Black Book}}{27}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Bellard (1997) --- \emph {TinyGL}}{27}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Kim \emph {et al.}\ (2006) --- \emph {Fixed-Point Arithmetic for 3D Graphics on Microcontrollers}}{27}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Gambetta (2021) --- \emph {Computer Graphics from Scratch}}{28}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Sanglard (2017) --- \emph {Game Engine Black Book: Wolfenstein 3D}}{28}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Quadro Comparativo}{28}{section.3.6}%
+\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Trabalhos Relacionados}}{26}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Abrash (1997) --- \emph {Graphics Programming Black Book}}{26}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Bellard (1997) --- \emph {TinyGL}}{26}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Pulli \emph {et al.}\ (2007) --- \emph {Mobile 3D Graphics with OpenGL ES and M3G}}{26}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Gambetta (2021) --- \emph {Computer Graphics from Scratch}}{27}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Sanglard (2017) --- \emph {Game Engine Black Book: Wolfenstein 3D}}{27}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Quadro Comparativo}{27}{section.3.6}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Proposta e Metodologia}}{30}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Visão Geral do Artefato}{30}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Arquitetura Modular}{30}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Ferramentas e Tecnologias}{31}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Classificação Metodológica}{32}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Variáveis e Métricas}{32}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Variáveis independentes (fatores)}{32}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Variáveis dependentes (métricas)}{33}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Variáveis de controle}{33}{subsection.4.5.3}%
+\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Proposta e Metodologia}}{29}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Visão Geral do Artefato}{29}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Arquitetura Modular}{29}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Ferramentas e Tecnologias}{30}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Classificação Metodológica}{31}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Variáveis e Métricas}{31}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Variáveis independentes (fatores)}{31}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Variáveis dependentes (métricas)}{32}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Variáveis de controle}{32}{subsection.4.5.3}%
 \contentsline {section}{\numberline {4.6}Cenas-Teste}{33}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Protocolo Experimental}{34}{section.4.7}%
+\contentsline {section}{\numberline {4.7}Protocolo Experimental}{33}{section.4.7}%
 \contentsline {section}{\numberline {4.8}Cronograma}{34}{section.4.8}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Considerações Finais}}{36}{chapter.5}%
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Considerações Finais}}{35}{chapter.5}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{REFERÊNCIAS}{37}{section*.25}%
+\contentsline {chapter}{REFERÊNCIAS}{36}{section*.26}%
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
