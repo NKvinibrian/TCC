@@ -1,0 +1,6 @@
+build/
+build-*/
+*.o
+*.a
+test-artifacts/
+esp32/.pio/

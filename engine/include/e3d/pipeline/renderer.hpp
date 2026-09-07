@@ -1,0 +1,249 @@
+// e3d/pipeline/renderer.hpp — o renderizador, parametrizado pelas políticas.
+//
+// ESTRUTURA DO QUADRO, e por que ela é assim:
+//
+//   begin_frame()   geometria da cena INTEIRA, uma vez
+//                   -> ordenação global, se a política de visibilidade pedir
+//   draw_band()     rasterização, uma vez por banda
+//
+// A separação existe porque as duas etapas têm periodicidades diferentes. Rodar
+// a geometria dentro do laço de bandas — que é o que o provisório da F3 fazia —
+// transformaria seis bandas em seis transformações da malha inteira. E o
+// algoritmo do pintor precisa de ordenação GLOBAL: ordenar dentro de cada banda
+// daria uma ordem por faixa, que não é a mesma coisa.
+//
+// Toda a memória é do chamador (R4). Nada aqui aloca.
+#pragma once
+
+#include <cstdint>
+
+#include "e3d/core/depth.hpp"
+#include "e3d/core/framebuffer.hpp"
+#include "e3d/core/mesh.hpp"
+#include "e3d/pipeline/geometry.hpp"
+#include "e3d/pipeline/cull.hpp"
+#include "e3d/raster/sink.hpp"
+#include "e3d/shade/light.hpp"
+#include "e3d/raster/tri.hpp"
+
+namespace e3d {
+
+// Sink que combina visibilidade e sombreamento — o padrão central do PLANO.md.
+//
+// Os dois `if constexpr` são o que fazem o custo desaparecer: com paint order a
+// profundidade interpolada nem chega a ser calculada, e o teste some. O binário
+// do paint order não contém vestígio do z-buffer (R3).
+template <class Cfg>
+struct FragmentSink {
+    using S = typename Cfg::Scalar;
+
+    Framebuffer*                      fb  = nullptr;
+    typename Cfg::Visibility::Buffer* vis = nullptr;
+    typename Cfg::Shader              shader{};
+    const RasterTri<S>*               tri = nullptr;
+
+    void begin(const RasterTri<S>& t) noexcept {
+        tri = &t;
+        shader.begin(t);
+    }
+
+    inline void emit(int x, int y, const std::int32_t w[3]) noexcept {
+        if constexpr (Cfg::Visibility::kDepthTest) {
+            const Depth z = to_depth<S>(interpolate_depth(*tri, w));
+            if (!vis->test_and_write(x, y, z)) return;
+        }
+        fb->plot(x, y, shader.shade(*tri, w));
+    }
+};
+
+// Ordenação por profundidade de centróide, do mais distante ao mais próximo.
+//
+// Heapsort: O(n log n) como o documento (§2.2.2) analisa, no lugar, sem
+// recursão e sem alocação — as três coisas importam no alvo. Uma ordenação por
+// raia sobre a chave de 16 bits seria O(n) e é uma otimização óbvia, mas mudaria
+// a complexidade que o documento usa na comparação com o z-buffer; fica como
+// discussão para o Cap. 6, não como atalho silencioso aqui.
+template <class S>
+void sort_back_to_front(ScreenTri<S>* tris, int n) noexcept {
+    // Soma dos z dos vértices: proporcional ao z do centróide, e a constante 1/3
+    // não altera a ordem. Maior z = mais distante = desenhado primeiro.
+    auto key = [](const ScreenTri<S>& t) noexcept {
+        return t.pos[0].z + t.pos[1].z + t.pos[2].z;
+    };
+
+    // A heap é ordenada pelo MENOR z na raiz, para que as trocas sucessivas
+    // deixem o array em ordem decrescente — o mais distante na frente.
+    auto sift = [&](int raiz, int fim) noexcept {
+        for (;;) {
+            int       alvo = raiz;
+            const int e    = 2 * raiz + 1;
+            const int d    = e + 1;
+            if (e < fim && key(tris[e]) < key(tris[alvo])) alvo = e;
+            if (d < fim && key(tris[d]) < key(tris[alvo])) alvo = d;
+            if (alvo == raiz) return;
+            const ScreenTri<S> tmp = tris[raiz];
+            tris[raiz]             = tris[alvo];
+            tris[alvo]             = tmp;
+            raiz                   = alvo;
+        }
+    };
+
+    for (int i = n / 2 - 1; i >= 0; --i) sift(i, n);
+    for (int fim = n - 1; fim > 0; --fim) {
+        const ScreenTri<S> tmp = tris[0];
+        tris[0]                = tris[fim];
+        tris[fim]              = tmp;
+        sift(0, fim);
+    }
+}
+
+struct RenderStats {
+    GeometryStats geometry;
+    int           rasterized = 0;  // triângulos armazenados para rasterizar
+    int           degenerate = 0;  // rejeitados por área nula em espaço de tela
+    int           overflow   = 0;  // não couberam no buffer de triângulos
+    int           setups     = 0;  // setups de rasterização (soma sobre as bandas)
+
+    void reset() noexcept { *this = RenderStats{}; }
+};
+
+template <class Cfg>
+class Renderer {
+public:
+    using S      = typename Cfg::Scalar;
+    using Raster = typename Cfg::Raster;
+
+    // Buffers do chamador. `depth` só é usado quando a política o exige — com
+    // paint order o ponteiro pode ser nulo e nada é lido.
+    struct Buffers {
+        CameraVertex<S>* vertices     = nullptr;
+        ScreenTri<S>*    triangles    = nullptr;
+        int              tri_capacity = 0;
+        Depth*           depth        = nullptr;  // largura * altura_da_banda
+    };
+
+    explicit Renderer(const Buffers& b) noexcept : buf_(b) {}
+
+    // Geometria da cena inteira + ordenação. Uma vez por quadro.
+    void begin_frame(const MeshView<S>& mesh, const Mat4<S>& modelview,
+                     const Mat4<S>& projection, int screen_w, int screen_h,
+                     const Lighting<S>& lighting, RenderStats& stats) noexcept {
+        count_ = 0;
+        transform_vertices(mesh, modelview, buf_.vertices);
+
+        for (std::uint16_t t = 0; t < mesh.triangle_count; ++t) {
+            const CameraVertex<S>& va = buf_.vertices[mesh.index(t, 0)];
+            const CameraVertex<S>& vb = buf_.vertices[mesh.index(t, 1)];
+            const CameraVertex<S>& vc = buf_.vertices[mesh.index(t, 2)];
+
+            // AQUI mora a diferença entre os dois níveis do fator
+            // "Sombreamento" (documento, §2.3.1 e §2.3.2):
+            //
+            //   plano    UMA avaliação da eq. 2, no centróide, com a normal da
+            //            face. Todos os pixels recebem o mesmo valor.
+            //   Gouraud  TRÊS avaliações, nos vértices, com as normais dos
+            //            vértices. O valor varia por pixel, por interpolação.
+            //
+            // Nos dois casos a equação é avaliada no estágio de vértices, nunca
+            // por pixel — é o de Phong que avaliaria por pixel, e está fora do
+            // escopo (§4.2).
+            S inten[3];
+            if constexpr (Cfg::Shader::kPerVertex) {
+                inten[0] = illuminate(lighting, va.pos, va.normal);
+                inten[1] = illuminate(lighting, vb.pos, vb.normal);
+                inten[2] = illuminate(lighting, vc.pos, vc.normal);
+            } else {
+                const S       terco = ScalarTraits<S>::recip(ScalarTraits<S>::from_int(3));
+                const Vec3<S> centro{(va.pos.x + vb.pos.x + vc.pos.x) * terco,
+                                     (va.pos.y + vb.pos.y + vc.pos.y) * terco,
+                                     (va.pos.z + vb.pos.z + vc.pos.z) * terco};
+                // Normal da FACE, não a média das dos vértices: é isso que
+                // produz o aspecto facetado característico (§2.3.1).
+                const S valor = illuminate(
+                    lighting, centro, normalize(face_normal(va.pos, vb.pos, vc.pos)));
+                inten[0] = inten[1] = inten[2] = valor;
+            }
+
+            ScreenTri<S> out[kMaxTrisPerInput];
+            const int    n = process_triangle<S, Cfg::kBackfaceCull>(
+                va, vb, vc, inten, projection, screen_w, screen_h, out, stats.geometry);
+
+            for (int i = 0; i < n; ++i) {
+                // Degenerados são detectados aqui, em coordenadas de subpixel —
+                // as mesmas que o rasterizador vai usar. Detectar em espaço de
+                // tela contínuo deixaria passar triângulos que a quantização
+                // para 1/16 de pixel achata em um segmento.
+                if (screen_area2(out[i]) == 0) {
+                    ++stats.degenerate;
+                    continue;
+                }
+                if (count_ >= buf_.tri_capacity) {
+                    ++stats.overflow;
+                    continue;
+                }
+                out[i].face              = t;
+                buf_.triangles[count_++] = out[i];
+            }
+        }
+
+        if constexpr (Cfg::Visibility::kNeedsSort) {
+            sort_back_to_front(buf_.triangles, count_);
+        }
+        stats.rasterized = count_;
+    }
+
+    // Rasteriza a banda. `setup` recebe (shader, ScreenTri) e prepara o
+    // sombreamento do triângulo — é onde a cor ou o material da face entra.
+    template <class ShaderSetup>
+    void draw_band(Framebuffer& fb, RenderStats& stats, ShaderSetup&& setup) noexcept {
+        typename Cfg::Visibility::Buffer vis;
+        if constexpr (Cfg::Visibility::kDepthTest) {
+            vis.attach(buf_.depth, fb.w, fb.h, fb.y0);
+            vis.clear();
+        }
+
+        FragmentSink<Cfg> sink;
+        sink.fb  = &fb;
+        sink.vis = &vis;
+
+        const S band_top    = ScalarTraits<S>::from_int(fb.y0);
+        const S band_bottom = ScalarTraits<S>::from_int(fb.y_end());
+
+        for (int i = 0; i < count_; ++i) {
+            const ScreenTri<S>& st = buf_.triangles[i];
+
+            // Rejeição vertical barata, antes do setup completo. É a forma
+            // mínima do binning que a F6 vai desenvolver: sem ela, cada
+            // triângulo pagaria o setup uma vez por banda, e não uma vez por
+            // banda que ele realmente toca.
+            if (st.max_y() < band_top || st.min_y() >= band_bottom) continue;
+
+            RasterTri<S> rt;
+            if (!setup_raster_tri(st, rt)) continue;
+            ++stats.setups;
+
+            setup(sink.shader, st);
+            sink.begin(rt);
+            Raster::template rasterize<S>(rt, fb, sink);
+        }
+    }
+
+    int triangle_count() const noexcept { return count_; }
+
+private:
+    // Área com sinal (dobrada) em subpixel, sem montar o RasterTri inteiro.
+    static std::int64_t screen_area2(const ScreenTri<S>& t) noexcept {
+        const std::int32_t x0 = ScalarTraits<S>::to_subpixel(t.pos[0].x);
+        const std::int32_t y0 = ScalarTraits<S>::to_subpixel(t.pos[0].y);
+        const std::int32_t x1 = ScalarTraits<S>::to_subpixel(t.pos[1].x);
+        const std::int32_t y1 = ScalarTraits<S>::to_subpixel(t.pos[1].y);
+        const std::int32_t x2 = ScalarTraits<S>::to_subpixel(t.pos[2].x);
+        const std::int32_t y2 = ScalarTraits<S>::to_subpixel(t.pos[2].y);
+        return orient2d(x0, y0, x1, y1, x2, y2);
+    }
+
+    Buffers buf_;
+    int     count_ = 0;
+};
+
+}  // namespace e3d
