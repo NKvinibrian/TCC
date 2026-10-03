@@ -1,0 +1,29 @@
+\begin{tabela}[H]
+    \centering
+    \caption{Desempenho das 32 configurações na cena Modelo}
+    \label{tab:ap-modelo}
+    {\footnotesize
+    \begin{tabular}{lllllrrrrrrrr}
+        \toprule
+        \textbf{Visib.} & \textbf{Rast.} & \textbf{Somb.} & \textbf{Arit.} & \textbf{\emph{Cull}} & \textbf{Des.} & \textbf{Apr.} & \textbf{Total} & \textbf{FPS} & \textbf{$>$33} & \textbf{Div.} & \textbf{SRAM} & \textbf{Flash} \\
+        \midrule
+        pintor & aresta & plano & \texttt{float} & ligado & 6,22 & 10,23 & 16,45 & 60,8 & 0\% & 0,036\% & 82,8 & 324 \\
+        pintor & aresta & plano & \texttt{float} & desligado & 12,39 & 8,08 & 20,47 & 48,9 & 0\% & 0,117\% & 82,8 & 324 \\
+        pintor & aresta & Gouraud & \texttt{float} & ligado & 15,69 & 8,84 & 24,53 & 40,8 & 0\% & 0,035\% & 82,8 & 324 \\
+        \emph{z-buffer} & aresta & plano & \texttt{float} & ligado & 18,55 & 7,78 & 26,33 & 38,0 & 0\% & 0,000\% & 92,8 & 324 \\
+        \emph{z-buffer} & aresta & Gouraud & \texttt{float} & ligado & 20,13 & 7,75 & 27,89 & 35,9 & 0\% & 0,000\% & 92,8 & 324 \\
+        \emph{z-buffer} & \emph{scanline} & plano & \texttt{float} & ligado & 20,92 & 7,75 & 28,67 & 34,9 & 0\% & 0,000\% & 92,8 & 324 \\
+        \emph{z-buffer} & \emph{scanline} & Gouraud & \texttt{float} & ligado & 23,37 & 7,73 & 31,10 & 32,1 & 0\% & 0,000\% & 92,8 & 324 \\
+        \emph{z-buffer} & aresta & plano & Q16.16 & ligado & 24,54 & 7,63 & 32,17 & 31,1 & 0\% & 0,011\% & 92,8 & 331 \\
+        pintor & aresta & Gouraud & \texttt{float} & desligado & 31,38 & 7,86 & 39,25 & 25,5 & 100\% & 0,107\% & 82,8 & 324 \\
+        \emph{z-buffer} & aresta & plano & \texttt{float} & desligado & 34,98 & 6,84 & 41,82 & 23,9 & 100\% & 0,032\% & 92,8 & 324 \\
+        \emph{z-buffer} & aresta & Gouraud & \texttt{float} & desligado & 36,82 & 6,83 & 43,65 & 22,9 & 100\% & 0,031\% & 92,8 & 324 \\
+        \emph{z-buffer} & \emph{scanline} & plano & \texttt{float} & desligado & 40,88 & 6,76 & 47,64 & 21,0 & 100\% & 0,032\% & 92,8 & 324 \\
+        \emph{z-buffer} & \emph{scanline} & Gouraud & \texttt{float} & desligado & 44,68 & 6,71 & 51,39 & 19,5 & 100\% & 0,031\% & 92,8 & 324 \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. Tempos em ms, médias das repetições; ordenado pelo tempo total. $>$33: quadros acima do orçamento. Div.: divergência forte média na órbita. SRAM: memória estática (KB). Flash: binário (KB).}
+\end{tabela}

@@ -1,0 +1,22 @@
+\begin{tabela}[H]
+    \centering
+    \caption{Divergência forte de cada alternativa em relação à renderização de referência (média / máximo por quadro, \% dos pixels)}
+    \label{tab:qualidade}
+    {\footnotesize
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Alternativa} & \textbf{Cubo} & \textbf{Esfera} & \textbf{Modelo} & \textbf{Composta} \\
+        \midrule
+        Pintor, \emph{culling} ligado & 0,000 / 0,00 & 0,000 / 0,00 & 0,036 / 0,13 & 0,157 / 0,33 \\
+        Pintor, \emph{culling} desligado & 0,085 / 0,50 & 0,001 / 0,00 & 0,117 / 0,23 & 0,195 / 0,47 \\
+        Q16.16, plano & 0,002 / 0,02 & 0,007 / 0,06 & 0,011 / 0,04 & 0,009 / 0,07 \\
+        Q16.16, Gouraud & 0,002 / 0,02 & 0,002 / 0,01 & 0,004 / 0,02 & 0,009 / 0,07 \\
+        \emph{Culling} desligado & 0,001 / 0,01 & 0,000 / 0,00 & 0,032 / 0,07 & 0,001 / 0,03 \\
+        \emph{Scanline} & 0,000 / 0,00 & 0,000 / 0,00 & 0,000 / 0,00 & 0,000 / 0,00 \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. Referência: \emph{z-buffer}, função de aresta, \texttt{float}, \emph{culling} ligado, com o mesmo sombreamento. Divergência forte: diferença maior que um degrau de quantização em algum canal. 512 quadros da órbita por cena.}
+\end{tabela}

@@ -113,7 +113,8 @@ private:
 };
 
 // Maior diferença entre canais, na escala de 8 bits. Um LSB do verde de 6 bits
-// vale 4; um do vermelho ou do azul de 5 bits, 8.
+// vale 4 ou 5; um do vermelho ou do azul de 5 bits, 8 ou 9 — a expansão de
+// 565 para 888 replica os bits altos nos baixos, e o degrau varia.
 int delta(Color a, Color b) noexcept {
     std::uint8_t ra, ga, ba, rb, gb, bb;
     to_rgb888(a, ra, ga, ba);
@@ -121,14 +122,24 @@ int delta(Color a, Color b) noexcept {
     return std::max({std::abs(ra - rb), std::abs(ga - gb), std::abs(ba - bb)});
 }
 
-// Divergência FORTE: mais que um degrau de quantização em algum canal. Separa
-// dois fenômenos de natureza oposta que a contagem bruta mistura. Abaixo do
-// limiar está a quantização da iluminação — o ponto fixo arredonda a
-// intensidade de uma face inteira para o degrau vizinho, o que toca milhares de
-// pixels sem que nenhum mude de forma visível. Acima dele estão os pixels que
-// trocaram de dono: o triângulo errado à frente (algoritmo do pintor) ou uma
-// aresta deslocada de um pixel — os artefatos que "descaracterizam as formas".
-constexpr int kForte = 8;
+// Divergência FORTE: mais que um degrau de quantização em algum canal, medido
+// na profundidade NATIVA do RGB565 (5, 6 e 5 bits). Separa dois fenômenos de
+// natureza oposta que a contagem bruta mistura. Até um degrau está a
+// quantização da iluminação — o ponto fixo arredonda a intensidade de uma face
+// inteira para o degrau vizinho, o que toca milhares de pixels sem que nenhum
+// mude de forma visível. Acima dele estão os pixels que trocaram de dono: o
+// triângulo errado à frente (algoritmo do pintor) ou uma aresta deslocada de um
+// pixel — os artefatos que "descaracterizam as formas".
+//
+// Na escala de 8 bits o limiar não teria valor único: um degrau do vermelho
+// vale 8 ou 9 conforme o valor, e um limiar "> 8" contaria como forte uma face
+// inteira a apenas um degrau de distância.
+bool forte(Color a, Color b) noexcept {
+    const int dr = std::abs(((a >> 11) & 0x1F) - ((b >> 11) & 0x1F));
+    const int dg = std::abs(((a >> 5) & 0x3F) - ((b >> 5) & 0x3F));
+    const int db = std::abs((a & 0x1F) - (b & 0x1F));
+    return std::max({dr, dg, db}) > 1;
+}
 
 struct Acumulado {
     int    quadros     = 0;
@@ -139,24 +150,26 @@ struct Acumulado {
     int    delta_max   = 0;
     double soma_iguais = 0.0;  // % de pares vizinhos idênticos (só pixels da cena)
     double soma_saltos = 0.0;  // % de pares vizinhos com salto > kSalto
+    double soma_cob    = 0.0;  // % da tela ocupada pela cena (cobertura)
 };
 
 void acumular(const Color* img, const Color* ref, Acumulado& a) {
     const int n   = static_cast<int>(kW) * kH;
-    int       div = 0, forte = 0;
+    int       div = 0, n_forte = 0, cobertos = 0;
     for (int i = 0; i < n; ++i) {
+        cobertos += img[i] != kFundo;
         if (img[i] != ref[i]) {
             ++div;
-            const int d = delta(img[i], ref[i]);
-            forte += d > kForte;
-            a.delta_max = std::max(a.delta_max, d);
+            n_forte += forte(img[i], ref[i]);
+            a.delta_max = std::max(a.delta_max, delta(img[i], ref[i]));
         }
     }
     a.soma_pct += 100.0 * div / n;
-    const double pct_forte = 100.0 * forte / n;
+    const double pct_forte = 100.0 * n_forte / n;
     a.soma_forte += pct_forte;
     a.max_forte = std::max(a.max_forte, pct_forte);
-    a.com_forte += forte > 0;
+    a.com_forte += n_forte > 0;
+    a.soma_cob += 100.0 * cobertos / n;
 
     // Suavidade: pares horizontais em que os dois pixels pertencem à cena. O
     // facetado é POUCAS mudanças, GRANDES; o contínuo, muitas e pequenas — por
@@ -193,12 +206,12 @@ void medir(scenes::Id id, std::FILE* out) {
         acumular(q.render(f), r, a);
     }
     const double n = a.quadros;
-    std::fprintf(out, "%s,%s,%s,%s,%s,%s,%d,%.4f,%.4f,%.4f,%.2f,%d,%.2f,%.3f\n",
+    std::fprintf(out, "%s,%s,%s,%s,%s,%s,%d,%.4f,%.4f,%.4f,%.2f,%d,%.2f,%.3f,%.2f\n",
                  scenes::name_of(id), ScalarTraits<typename C::Scalar>::name(),
                  C::Raster::name(), C::Visibility::name(), C::Shader::name(),
                  C::kBackfaceCull ? "on" : "off", a.quadros, a.soma_pct / n, a.soma_forte / n,
                  a.max_forte, 100.0 * a.com_forte / n, a.delta_max, a.soma_iguais / n,
-                 a.soma_saltos / n);
+                 a.soma_saltos / n, a.soma_cob / n);
     std::fflush(out);
 }
 
@@ -241,7 +254,7 @@ void dump_par(scenes::Id id, int frame, const std::string& prefixo, const char* 
     const int    n  = static_cast<int>(kW) * kH;
 
     std::vector<Color> mapa(static_cast<std::size_t>(n));
-    int                forte = 0, fraca = 0;
+    int                n_forte = 0, fraca = 0;
     for (int i = 0; i < n; ++i) {
         const auto k = static_cast<std::size_t>(i);
         if (pa[i] == pb[i]) {
@@ -249,9 +262,9 @@ void dump_par(scenes::Id id, int frame, const std::string& prefixo, const char* 
             to_rgb888(pa[i], r, g, b);
             const auto cinza = static_cast<std::uint8_t>(40 + (r + g + b) / 6);
             mapa[k]          = rgb(cinza, cinza, cinza);
-        } else if (delta(pa[i], pb[i]) > kForte) {
+        } else if (forte(pa[i], pb[i])) {
             mapa[k] = rgb(230, 20, 20);
-            ++forte;
+            ++n_forte;
         } else {
             mapa[k] = rgb(250, 200, 0);
             ++fraca;
@@ -260,8 +273,8 @@ void dump_par(scenes::Id id, int frame, const std::string& prefixo, const char* 
     headless::save_ppm((prefixo + "_" + nome + "_ref.ppm").c_str(), pa, kW, kH);
     headless::save_ppm((prefixo + "_" + nome + "_alt.ppm").c_str(), pb, kW, kH);
     headless::save_ppm((prefixo + "_" + nome + "_mapa.ppm").c_str(), mapa.data(), kW, kH);
-    std::fprintf(stderr, "%-12s forte %5d px (%.3f%%)  quantização %5d px (%.3f%%)\n", nome, forte,
-                 100.0 * forte / n, fraca, 100.0 * fraca / n);
+    std::fprintf(stderr, "%-12s forte %5d px (%.3f%%)  quantização %5d px (%.3f%%)\n", nome,
+                 n_forte, 100.0 * n_forte / n, fraca, 100.0 * fraca / n);
 }
 
 int dump(int cena, int frame, const std::string& prefixo) {
@@ -295,7 +308,8 @@ int main(int argc, char** argv) {
     }
     std::fprintf(out,
                  "cena,escalar,raster,vis,shade,cull,quadros,div_media_pct,forte_media_pct,"
-                 "forte_max_pct,quadros_forte_pct,delta_max,pares_iguais_pct,saltos_pct\n");
+                 "forte_max_pct,quadros_forte_pct,delta_max,pares_iguais_pct,saltos_pct,"
+                 "cobertura_pct\n");
 
     const scenes::Id cenas[] = {scenes::Id::kCubo, scenes::Id::kEsfera, scenes::Id::kModelo,
                                 scenes::Id::kComposta};

@@ -1,22 +1,27 @@
-\begin{table}[H]
+\begin{tabela}[H]
     \centering
     \caption{Uso de memória por cena e política de visibilidade}
     \label{tab:memoria}
     {\footnotesize
-    \begin{tabular}{|l|l|r|r|r|r|}
-        \hline
-        \textbf{Cena} & \textbf{Visibilidade} & \textbf{Estático (KB)} & \textbf{Pico de heap (KB)} & \textbf{RAM total (KB)} & \textbf{Flash (KB)} \\ \hline
-        COMPOSTA & \emph{paint order} & 24,7 & 7,3 & 46,3 & 309 \\ \hline
-        COMPOSTA & \emph{z-buffer} & 34,7 & 7,3 & 56,3 & 309 \\ \hline
-        CUBO & \emph{paint order} & 21,2 & 7,3 & 42,8 & 307 \\ \hline
-        CUBO & \emph{z-buffer} & 31,2 & 7,3 & 52,8 & 307 \\ \hline
-        ESFERA & \emph{paint order} & 45,6 & 7,3 & 67,3 & 314 \\ \hline
-        ESFERA & \emph{z-buffer} & 55,6 & 7,3 & 77,3 & 314 \\ \hline
-        MODELO & \emph{paint order} & 82,8 & 7,3 & 104,4 & 324 \\ \hline
-        MODELO & \emph{z-buffer} & 92,8 & 7,3 & 114,4 & 324 \\ \hline
+    \begin{tabular}{llrrrr}
+        \toprule
+        \textbf{Cena} & \textbf{Visibilidade} & \textbf{Estática} & \textbf{Pico de \emph{heap}} & \textbf{RAM total} & \textbf{\emph{Flash}} \\
+        \midrule
+        Cubo & \emph{z-buffer} & 31,2 & 7,3 & 52,8 & 307--314 \\
+         & pintor & 21,2 & 7,3 & 42,8 & 307--307 \\
+        \midrule
+        Esfera & \emph{z-buffer} & 55,6 & 7,3 & 77,3 & 313--320 \\
+         & pintor & 45,6 & 7,3 & 67,3 & 314--314 \\
+        \midrule
+        Modelo & \emph{z-buffer} & 92,8 & 7,3 & 114,4 & 324--331 \\
+         & pintor & 82,8 & 7,3 & 104,4 & 324--324 \\
+        \midrule
+        Composta & \emph{z-buffer} & 34,7 & 7,3 & 56,3 & 308--315 \\
+         & pintor & 24,7 & 7,3 & 46,3 & 308--309 \\
+        \bottomrule
     \end{tabular}
     }
 
     \vspace{2pt}
-    {\footnotesize FONTE: O autor.}
-\end{table}
+    {\footnotesize FONTE: O autor. Valores em KB. Estática: \emph{buffers} da \emph{engine}; RAM total: segmento de dados do binário, incluindo o ambiente de execução; \emph{flash}: faixa de tamanho do binário entre as 16 configurações.}
+\end{tabela}
