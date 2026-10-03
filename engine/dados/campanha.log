@@ -1,0 +1,80 @@
+=== 2026-10-03 18:45 campanha fx16
+64 combinações a gravar, 192 execuções a medir (132 já feitas)
+64 combinações a gravar, 192 execuções a medir (132 já feitas)
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=on cena=cubo
+   rep 1: 34.7 fps · desenho 21.51 ms · apresentação 7.29 ms · perdidos 0.0% · estático 31920 B · flash 318496 B  [1/192, faltam 110 min]
+   rep 2: 34.7 fps · desenho 21.51 ms · apresentação 7.29 ms · perdidos 0.0% · estático 31920 B · flash 318496 B  [2/192, faltam 87 min]
+   rep 3: 34.7 fps · desenho 21.51 ms · apresentação 7.29 ms · perdidos 0.0% · estático 31920 B · flash 318496 B  [3/192, faltam 79 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=on cena=esfera
+   rep 1: 31.0 fps · desenho 25.37 ms · apresentação 6.92 ms · perdidos 0.0% · estático 56928 B · flash 325392 B  [4/192, faltam 91 min]
+   rep 2: 31.0 fps · desenho 25.37 ms · apresentação 6.92 ms · perdidos 0.0% · estático 56928 B · flash 325392 B  [5/192, faltam 90 min]
+   rep 3: 31.0 fps · desenho 25.37 ms · apresentação 6.91 ms · perdidos 0.0% · estático 56928 B · flash 325392 B  [6/192, faltam 88 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=on cena=modelo
+   rep 1: 31.0 fps · desenho 24.49 ms · apresentação 7.73 ms · perdidos 0.0% · estático 95000 B · flash 336064 B  [7/192, faltam 97 min]
+   rep 2: 31.0 fps · desenho 24.49 ms · apresentação 7.73 ms · perdidos 0.0% · estático 95000 B · flash 336064 B  [8/192, faltam 98 min]
+   rep 3: 31.0 fps · desenho 24.49 ms · apresentação 7.73 ms · perdidos 0.0% · estático 95000 B · flash 336064 B  [9/192, faltam 98 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=on cena=composta
+   rep 1: 36.2 fps · desenho 19.73 ms · apresentação 7.87 ms · perdidos 0.0% · estático 35520 B · flash 320048 B  [10/192, faltam 98 min]
+   rep 2: 36.2 fps · desenho 19.73 ms · apresentação 7.87 ms · perdidos 0.0% · estático 35520 B · flash 320048 B  [11/192, faltam 94 min]
+   rep 3: 36.2 fps · desenho 19.73 ms · apresentação 7.87 ms · perdidos 0.0% · estático 35520 B · flash 320048 B  [12/192, faltam 91 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=off cena=cubo
+   rep 1: 21.2 fps · desenho 40.28 ms · apresentação 6.98 ms · perdidos 100.0% · estático 31920 B · flash 318128 B  [13/192, faltam 94 min]
+   rep 2: 21.2 fps · desenho 40.29 ms · apresentação 6.98 ms · perdidos 100.0% · estático 31920 B · flash 318128 B  [14/192, faltam 94 min]
+   rep 3: 21.2 fps · desenho 40.29 ms · apresentação 6.98 ms · perdidos 100.0% · estático 31920 B · flash 318128 B  [15/192, faltam 93 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=off cena=esfera
+   rep 1: 18.3 fps · desenho 48.64 ms · apresentação 5.94 ms · perdidos 100.0% · estático 56928 B · flash 325056 B  [16/192, faltam 98 min]
+   rep 2: 18.3 fps · desenho 48.64 ms · apresentação 5.94 ms · perdidos 100.0% · estático 56928 B · flash 325056 B  [17/192, faltam 99 min]
+   rep 3: 18.3 fps · desenho 48.64 ms · apresentação 5.94 ms · perdidos 100.0% · estático 56928 B · flash 325056 B  [18/192, faltam 100 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=off cena=modelo
+   rep 1: 18.7 fps · desenho 46.64 ms · apresentação 6.76 ms · perdidos 100.0% · estático 95000 B · flash 335728 B  [19/192, faltam 104 min]
+   rep 2: 18.7 fps · desenho 46.64 ms · apresentação 6.76 ms · perdidos 100.0% · estático 95000 B · flash 335728 B  [20/192, faltam 105 min]
+   rep 3: 18.7 fps · desenho 46.64 ms · apresentação 6.76 ms · perdidos 100.0% · estático 95000 B · flash 335728 B  [21/192, faltam 107 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=off cena=composta
+   rep 1: 22.7 fps · desenho 36.68 ms · apresentação 7.35 ms · perdidos 100.0% · estático 35520 B · flash 319712 B  [22/192, faltam 107 min]
+   rep 2: 22.7 fps · desenho 36.68 ms · apresentação 7.35 ms · perdidos 100.0% · estático 35520 B · flash 319712 B  [23/192, faltam 106 min]
+   rep 3: 22.7 fps · desenho 36.68 ms · apresentação 7.35 ms · perdidos 100.0% · estático 35520 B · flash 319712 B  [24/192, faltam 104 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=gouraud cull=on cena=cubo
+   rep 1: 22.2 fps · desenho 38.07 ms · apresentação 7.04 ms · perdidos 100.0% · estático 31920 B · flash 318448 B  [25/192, faltam 104 min]
+   rep 2: 22.2 fps · desenho 38.08 ms · apresentação 7.03 ms · perdidos 100.0% · estático 31920 B · flash 318448 B  [26/192, faltam 103 min]
+   rep 3: 22.2 fps · desenho 38.07 ms · apresentação 7.04 ms · perdidos 100.0% · estático 31920 B · flash 318448 B  [27/192, faltam 102 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=gouraud cull=on cena=esfera
+   rep 1: 19.7 fps · desenho 44.27 ms · apresentação 6.48 ms · perdidos 100.0% · estático 56928 B · flash 325280 B  [28/192, faltam 103 min]
+   rep 2: 19.7 fps · desenho 44.27 ms · apresentação 6.48 ms · perdidos 100.0% · estático 56928 B · flash 325280 B  [29/192, faltam 103 min]
+   rep 3: 19.7 fps · desenho 44.27 ms · apresentação 6.48 ms · perdidos 100.0% · estático 56928 B · flash 325280 B  [30/192, faltam 102 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=gouraud cull=on cena=modelo
+   rep 1: 21.0 fps · desenho 40.15 ms · apresentação 7.56 ms · perdidos 100.0% · estático 95000 B · flash 335952 B  [31/192, faltam 104 min]
+   rep 2: 21.0 fps · desenho 40.15 ms · apresentação 7.56 ms · perdidos 100.0% · estático 95000 B · flash 335952 B  [32/192, faltam 104 min]
+   rep 3: 21.0 fps · desenho 40.15 ms · apresentação 7.56 ms · perdidos 100.0% · estático 95000 B · flash 335952 B  [33/192, faltam 104 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=gouraud cull=on cena=composta
+   rep 1: 24.6 fps · desenho 33.15 ms · apresentação 7.43 ms · perdidos 100.0% · estático 35520 B · flash 319968 B  [34/192, faltam 104 min]
+   rep 2: 24.6 fps · desenho 33.15 ms · apresentação 7.43 ms · perdidos 100.0% · estático 35520 B · flash 319968 B  [35/192, faltam 102 min]
+   rep 3: 24.6 fps · desenho 33.15 ms · apresentação 7.43 ms · perdidos 100.0% · estático 35520 B · flash 319968 B  [36/192, faltam 101 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=gouraud cull=off cena=cubo
+   rep 1: 13.8 fps · desenho 65.54 ms · apresentação 6.86 ms · perdidos 100.0% · estático 31920 B · flash 318064 B  [37/192, faltam 102 min]
+   rep 2: 13.8 fps · desenho 65.54 ms · apresentação 6.86 ms · perdidos 100.0% · estático 31920 B · flash 318064 B  [38/192, faltam 102 min]
+   rep 3: 13.8 fps · desenho 65.54 ms · apresentação 6.86 ms · perdidos 100.0% · estático 31920 B · flash 318064 B  [39/192, faltam 102 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=gouraud cull=off cena=esfera
+   rep 1: 13.1 fps · desenho 70.82 ms · apresentação 5.63 ms · perdidos 100.0% · estático 56928 B · flash 324944 B  [40/192, faltam 103 min]
+   rep 2: 13.1 fps · desenho 70.82 ms · apresentação 5.63 ms · perdidos 100.0% · estático 56928 B · flash 324944 B  [41/192, faltam 104 min]
+   rep 3: 13.1 fps · desenho 70.82 ms · apresentação 5.63 ms · perdidos 100.0% · estático 56928 B · flash 324944 B  [42/192, faltam 104 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=gouraud cull=off cena=modelo
+   rep 1: 13.4 fps · desenho 67.78 ms · apresentação 6.58 ms · perdidos 100.0% · estático 95000 B · flash 335616 B  [43/192, faltam 106 min]
+   rep 2: 13.4 fps · desenho 67.78 ms · apresentação 6.58 ms · perdidos 100.0% · estático 95000 B · flash 335616 B  [44/192, faltam 107 min]
+   rep 3: 13.4 fps · desenho 67.78 ms · apresentação 6.58 ms · perdidos 100.0% · estático 95000 B · flash 335616 B  [45/192, faltam 107 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=gouraud cull=off cena=composta

@@ -1,0 +1,7 @@
+Execuções em Q16.16 medidas em 03/10/2026 ANTES da correção da normal da face
+(engine/include/e3d/pipeline/cull.hpp). Com os produtos truncados a Q16.16, a
+normal de triângulos pequenos perdia a precisão: o culling errava o sinal de até
+8 triângulos por quadro no bule e o sombreamento plano acendia e apagava faces
+inteiras. As execuções foram refeitas com o código corrigido; estas ficam como
+registro, e permitem medir o custo da correção em tempo. Os binários float não
+mudam com a correção (seções do ELF idênticas), e as execuções float seguem válidas.

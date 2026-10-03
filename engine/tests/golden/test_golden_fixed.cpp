@@ -99,37 +99,34 @@ std::vector<Color> render(const MeshView<typename C::Scalar>& mesh, float dist, 
     return std::vector<Color>(disp.pixels(), disp.pixels() + disp.pixel_count());
 }
 
-// Fração dos pixels divergentes que têm algum vizinho também divergente.
-// Alta = divergência agrupada em bordas; baixa = espalhada, sinal de geometria
-// deslocada em vez de ruído de quantização.
-double dispersao(const std::vector<Color>& a, const std::vector<Color>& b) {
-    std::vector<char> dif(static_cast<std::size_t>(kW * kH), 0);
-    int               total = 0;
-    for (int i = 0; i < kW * kH; ++i)
-        if (a[static_cast<std::size_t>(i)] != b[static_cast<std::size_t>(i)]) {
-            dif[static_cast<std::size_t>(i)] = 1;
-            ++total;
-        }
-    if (total == 0) return 0.0;
-
-    int isolados = 0;
+// Fração dos pixels divergentes que são SOLTOS NO INTERIOR: sem vizinho
+// divergente e no meio de uma região uniforme da referência.
+//
+// A divergência benigna tem sempre uma de duas marcas. Ou é AGRUPADA — uma face
+// inteira cuja iluminação caiu no degrau de quantização vizinho —, ou está NA
+// BORDA — a aresta caindo meio pixel para o lado, porque os vértices projetam
+// em posições que diferem na última casa de Q28.4. Um pixel solto no interior
+// de uma face não tem explicação de arredondamento: seria geometria ou cor
+// indo para outro lugar, e aí o ponto fixo estaria quebrado, não impreciso.
+double soltos_no_interior(const std::vector<Color>& ref, const std::vector<Color>& alt) {
+    const auto at = [](int x, int y) { return static_cast<std::size_t>(y * kW + x); };
+    int        total = 0, soltos = 0;
     for (int y = 0; y < kH; ++y)
         for (int x = 0; x < kW; ++x) {
-            if (!dif[static_cast<std::size_t>(y * kW + x)]) continue;
-            bool vizinho = false;
-            for (int dy = -1; dy <= 1 && !vizinho; ++dy)
+            if (ref[at(x, y)] == alt[at(x, y)]) continue;
+            ++total;
+            bool agrupado = false, borda = false;
+            for (int dy = -1; dy <= 1; ++dy)
                 for (int dx = -1; dx <= 1; ++dx) {
                     if (dx == 0 && dy == 0) continue;
                     const int nx = x + dx, ny = y + dy;
                     if (nx < 0 || ny < 0 || nx >= kW || ny >= kH) continue;
-                    if (dif[static_cast<std::size_t>(ny * kW + nx)]) {
-                        vizinho = true;
-                        break;
-                    }
+                    agrupado |= ref[at(nx, ny)] != alt[at(nx, ny)];
+                    borda |= ref[at(nx, ny)] != ref[at(x, y)];
                 }
-            if (!vizinho) ++isolados;
+            soltos += !agrupado && !borda;
         }
-    return 100.0 * isolados / total;
+    return total == 0 ? 0.0 : 100.0 * soltos / total;
 }
 
 }  // namespace
@@ -192,28 +189,37 @@ TEST_CASE("esfera com Gouraud: a divergência continua pequena") {
     CHECK(d.percent() < 2.0);
 }
 
-TEST_CASE("a divergência é de quantização, não de geometria deslocada") {
+TEST_CASE("a divergência é de quantização ou de borda, não de geometria deslocada") {
     // A distinção que importa. Pixels divergentes AGRUPADOS significam bordas de
     // triângulo caindo um pixel para o lado — ruído de arredondamento. Pixels
     // divergentes ISOLADOS e espalhados significariam que a geometria foi para
     // outro lugar, e aí o ponto fixo estaria quebrado, não impreciso.
-    constexpr auto cubo_f = dev::make_cube<float>(1.0f);
-    constexpr auto cubo_x = dev::make_cube<fx16>(ScalarTraits<fx16>::one());
+    //
+    // Esfera com sombreamento plano. O cubo servia até a correção da normal da
+    // face em Q16.16 (cull.hpp): o quadro 0, único divergente, passou a sair
+    // bit a bit idêntico ao float, e a métrica ficaria vácua. A esfera, com 396
+    // faces de orientações variadas, ainda toca fronteiras de quantização —
+    // procura-se o primeiro quadro em que as variantes divergem.
+    constexpr auto esf_f = dev::make_sphere<float>(1.3f);
+    constexpr auto esf_x = dev::make_sphere<fx16>(ScalarTraits<fx16>::from_float(1.3f));
 
-    // Quadro 0 de propósito: é o único dos testados em que as duas variantes
-    // divergem. Nos demais a imagem é idêntica e a métrica seria vácua.
-    const auto f = render<Cfg<float, FlatShader<float>>>(dev::view_of(cubo_f), 5.0f, 0);
-    const auto x = render<Cfg<fx16, FlatShader<fx16>>>(dev::view_of(cubo_x), 5.0f, 0);
+    std::vector<Color> f, x;
+    int                quadro = -1;
+    for (int q = 0; q < 128 && quadro < 0; q += 8) {
+        f = render<Cfg<float, FlatShader<float>>>(dev::view_of(esf_f), 4.5f, q);
+        x = render<Cfg<fx16, FlatShader<fx16>>>(dev::view_of(esf_x), 4.5f, q);
+        if (!test::compare(f.data(), x.data(), kW, kH).identical()) quadro = q;
+    }
+    REQUIRE(quadro >= 0);  // guarda contra o teste virar vácuo
 
-    const test::ImageDiff dd = test::compare(f.data(), x.data(), kW, kH);
-    REQUIRE(dd.differing > 0);  // guarda contra o teste virar vácuo
-
-    const double iso = dispersao(f, x);
-    CAPTURE(iso);
-    // Medido: 0% isolados — todo pixel divergente tem vizinho divergente. A
-    // divergência é de quantização de iluminação em faces inteiras, não de
-    // geometria deslocada.
-    CHECK(iso < 25.0);
+    const double soltos = soltos_no_interior(f, x);
+    CAPTURE(quadro);
+    CAPTURE(test::compare(f.data(), x.data(), kW, kH).differing);
+    CAPTURE(soltos);
+    // Toda a divergência é agrupada ou de borda: quantização de iluminação em
+    // faces inteiras ou arestas caindo meio pixel para o lado, e nenhum pixel
+    // solto no interior de uma face.
+    CHECK(soltos == 0.0);
 }
 
 TEST_CASE("Q16.16 é consistente com ele mesmo entre rasterizadores e bandas") {

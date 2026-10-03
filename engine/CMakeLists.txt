@@ -125,6 +125,11 @@ if(E3D_BUILD_DEMO AND E3D_HAVE_SDL2)
         PRIVATE e3d_sdl2 e3d_headless e3d_embedded_flags e3d_warnings)
 endif()
 
+# Qualidade visual das 32 configurações, medida no host sobre a órbita completa.
+# Não depende do SDL2: renderiza no backend headless e escreve um CSV.
+add_executable(e3d_qualidade apps/qualidade/main.cpp)
+target_link_libraries(e3d_qualidade PRIVATE e3d_headless e3d_embedded_flags e3d_warnings)
+
 # ---------------------------------------------------------------------------
 # testes
 # ---------------------------------------------------------------------------

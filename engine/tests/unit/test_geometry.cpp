@@ -1,12 +1,15 @@
 #include <doctest.h>
 
 #include <cmath>
+#include <vector>
 
 #include "e3d/core/camera.hpp"
 #include "e3d/dev/shapes.hpp"
+#include "e3d/math/fixed.hpp"
 #include "e3d/pipeline/clip.hpp"
 #include "e3d/pipeline/cull.hpp"
 #include "e3d/pipeline/geometry.hpp"
+#include "e3d/scenes/registry.hpp"
 
 using namespace e3d;
 using V3 = Vec3<float>;
@@ -315,4 +318,84 @@ TEST_CASE("um triângulo cortado pelo near pode virar dois") {
         process_triangle<float, false>(a, b, c, kLuz, cam.projection(), 320, 240, out, stats);
     CHECK(n == 2);
     CHECK(stats.emitted == 2);
+}
+
+// ===========================================================================
+// Q16.16: normal da face com produtos em 64 bits (cull.hpp)
+// ===========================================================================
+
+namespace {
+Vec3<fx16> para_fx(const V3& v) {
+    using T = ScalarTraits<fx16>;
+    return {T::from_float(v.x), T::from_float(v.y), T::from_float(v.z)};
+}
+V3 para_float(const Vec3<fx16>& v) {
+    using T = ScalarTraits<fx16>;
+    return {T::to_float(v.x), T::to_float(v.y), T::to_float(v.z)};
+}
+}  // namespace
+
+TEST_CASE("Q16.16: a normal de um triângulo pequeno sai na direção certa") {
+    // Arestas de 0,01 a três unidades da câmera — a escala dos triângulos do
+    // bule. Com cada produto truncado a Q16.16, os termos do produto vetorial
+    // valiam ~6 unidades cruas: a direção se perdia e, normalizada, a normal
+    // chegava a sair nula, apagando a face no sombreamento plano.
+    const V3 a{0.2f, 0.1f, -3.0f};
+    const V3 b{0.21f, 0.1f, -2.998f};
+    const V3 c{0.2f, 0.11f, -2.999f};
+    const V3 nf = normalize(face_normal(a, b, c));
+    const V3 nx = para_float(normalize(face_normal(para_fx(a), para_fx(b), para_fx(c))));
+    CAPTURE(nx.x);
+    CAPTURE(nx.y);
+    CAPTURE(nx.z);
+    CHECK(dot(nx, nx) == doctest::Approx(1.0f).epsilon(0.01));  // unitária
+    CHECK(dot(nf, nx) > std::cos(0.5f * 3.14159265f / 180.0f));   // menos de meio grau
+}
+
+TEST_CASE("Q16.16: o critério de culling não muda de sinal com a escala") {
+    // A normal reescalada só pode mudar a magnitude, nunca o sentido: o mesmo
+    // triângulo, minúsculo ou grande, é frente numa ordem e verso na outra.
+    for (float e : {0.001f, 0.01f, 0.1f, 1.0f}) {
+        CAPTURE(e);
+        const Vec3<fx16> a = para_fx({0.0f, 0.0f, -5.0f});
+        const Vec3<fx16> b = para_fx({e, 0.0f, -5.0f});
+        const Vec3<fx16> c = para_fx({0.0f, e, -5.0f});
+        CHECK_FALSE(is_backface(a, b, c));
+        CHECK(is_backface(a, c, b));
+    }
+}
+
+TEST_CASE("Q16.16: o culling concorda com o float no bule ao longo da órbita") {
+    // O teste que pega o defeito no contexto em que ele custava: na cena
+    // Modelo, o caminho Q16.16 descartava até 8 triângulos a mais ou a menos
+    // que o float por quadro, em 396 dos 512 quadros da órbita.
+    const auto id   = scenes::Id::kModelo;
+    const auto mf   = scenes::mesh_of<float>(id);
+    const auto mx   = scenes::mesh_of<fx16>(id);
+    const float asp = 320.0f / 240.0f;
+
+    std::vector<CameraVertex<float>> vf(static_cast<std::size_t>(mf.vertex_count));
+    std::vector<CameraVertex<fx16>>  vx(static_cast<std::size_t>(mx.vertex_count));
+    int pior = 0, quadros_dif = 0;
+    for (int q = 0; q < scenes::kOrbitFrames; q += 4) {
+        const auto cf = scenes::camera_of<float>(id, q, asp);
+        const auto cx = scenes::camera_of<fx16>(id, q, ScalarTraits<fx16>::from_float(asp));
+        transform_vertices(mf, cf.view() * scenes::model_of<float>(id, q), vf.data());
+        transform_vertices(mx, cx.view() * scenes::model_of<fx16>(id, q), vx.data());
+        int nf = 0, nx = 0;
+        for (std::uint16_t t = 0; t < mf.triangle_count; ++t) {
+            nf += is_backface(vf[mf.index(t, 0)].pos, vf[mf.index(t, 1)].pos,
+                              vf[mf.index(t, 2)].pos);
+            nx += is_backface(vx[mx.index(t, 0)].pos, vx[mx.index(t, 1)].pos,
+                              vx[mx.index(t, 2)].pos);
+        }
+        const int d = nx > nf ? nx - nf : nf - nx;
+        pior = d > pior ? d : pior;
+        quadros_dif += d != 0;
+    }
+    CAPTURE(quadros_dif);
+    // Medido após a correção: ver o valor no CAPTURE se mudar. Um triângulo de
+    // perfil, com N . V a menos de um LSB de zero, ainda pode cair para qualquer
+    // lado — por isso a tolerância é de um triângulo, e não zero.
+    CHECK(pior <= 1);
 }
