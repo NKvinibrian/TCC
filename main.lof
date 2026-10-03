@@ -3,15 +3,19 @@
 \contentsline {figure}{\numberline {2}{\ignorespaces Triângulo como pilha de segmentos horizontais}}{11}{figure.caption.8}%
 \contentsline {figure}{\numberline {3}{\ignorespaces Decomposição do triângulo em lado longo e dois lados curtos}}{12}{figure.caption.9}%
 \contentsline {figure}{\numberline {4}{\ignorespaces Função de aresta e triângulo como interseção de três meios-planos}}{13}{figure.caption.10}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Estratégias de travessia para a rasterização por função de aresta}}{14}{figure.caption.11}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Estratégias de travessia para a rasterização por função de aresta}}{13}{figure.caption.11}%
 \contentsline {figure}{\numberline {6}{\ignorespaces Pseudocódigo do algoritmo do pintor (\emph {paint order})}}{15}{figure.caption.12}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Ciclo de oclusão: configuração sem ordenação \emph {back-to-front} válida}}{16}{figure.caption.13}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Ciclo de oclusão: configuração sem ordenação \emph {back-to-front} válida}}{15}{figure.caption.13}%
 \contentsline {figure}{\numberline {8}{\ignorespaces Pontos em que a iluminação é avaliada nas três técnicas de sombreamento}}{17}{figure.caption.14}%
 \contentsline {figure}{\numberline {9}{\ignorespaces Mapeamento de coordenadas UV de um triângulo para uma textura}}{19}{figure.caption.16}%
 \contentsline {figure}{\numberline {10}{\ignorespaces Texturização afim (esquerda) versus correção perspectiva (direita)}}{19}{figure.caption.17}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Interface de saída}}{36}{figure.caption.23}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Configuração como ponto do desenho fatorial}}{37}{figure.caption.24}%
-\contentsline {figure}{\numberline {13}{\ignorespaces O destino que funde visibilidade e sombreamento}}{38}{figure.caption.25}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Interface de saída}}{35}{figure.caption.23}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Configuração como ponto do desenho fatorial}}{36}{figure.caption.24}%
+\contentsline {figure}{\numberline {13}{\ignorespaces O destino que funde visibilidade e sombreamento}}{37}{figure.caption.25}%
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 

@@ -330,6 +330,8 @@ INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/tools/indentfirst.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/tools/indentfirst.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/placeins/placeins.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/placeins/placeins.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazil-abnt.lbx
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazil-abnt.lbx
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1ptm.fd
@@ -396,6 +398,8 @@ INPUT /usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 INPUT /usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/grfext/grfext.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/grfext/grfext.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
@@ -492,12 +496,12 @@ INPUT ./figuras/pineda_fig1.png
 INPUT ./figuras/pineda_fig1.png
 INPUT ./figuras/pineda_fig1.png
 INPUT ./figuras/pineda_fig1.png
+INPUT ./figuras/pineda_fig3.png
+INPUT ./figuras/pineda_fig3.png
+INPUT ./figuras/pineda_fig3.png
+INPUT ./figuras/pineda_fig3.png
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/times/ptmr8t.vf
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmr8r.tfm
-INPUT ./figuras/pineda_fig3.png
-INPUT ./figuras/pineda_fig3.png
-INPUT ./figuras/pineda_fig3.png
-INPUT ./figuras/pineda_fig3.png
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
@@ -525,7 +529,10 @@ INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmr8c.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/times/ptmr8c.vf
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/courier/pcrr8t.vf
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb8t.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmbi8t.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/times/ptmb8t.vf
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/times/ptmbi8t.vf
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmbi8r.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty

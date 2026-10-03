@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  7 SEP 2026 18:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  3 OCT 2026 18:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1368,38 +1368,41 @@ LaTeX Info: Redefining \microtypesetup on input line 3065.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/indentfirst.sty
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
 )
+(/usr/local/texlive/2025/texmf-dist/tex/latex/placeins/placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
 
 Package biblatex Warning: 'babel/polyglossia' detected but 'csquotes' missing.
 (biblatex)                Loading 'csquotes' recommended.
 
 \@quotelevel=\count525
 \@quotereset=\count526
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 25
-2.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 26
+9.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 252.
-LaTeX Font Info:    ... okay on input line 252.
-Package hyperref Info: Link coloring OFF on input line 252.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 269.
+LaTeX Font Info:    ... okay on input line 269.
+Package hyperref Info: Link coloring OFF on input line 269.
 \myptabbox=\box77
 \myptabboxwidth=\skip283
 
@@ -1546,8 +1549,8 @@ Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
 
 (./main.bbl)
-Package biblatex Info: Reference section=0 on input line 252.
-Package biblatex Info: Reference segment=0 on input line 252.
+Package biblatex Info: Reference section=0 on input line 269.
+Package biblatex Info: Reference segment=0 on input line 269.
 
 (/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -1564,8 +1567,16 @@ Package biblatex Info: Reference segment=0 on input line 252.
 \everyMPtoPDFconversion=\toks52
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/grfext/grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+)
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
@@ -1575,20 +1586,20 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count533
-LaTeX Info: Redefining \microtypecontext on input line 252.
-Package microtype Info: Applying patch `item' on input line 252.
-Package microtype Info: Applying patch `toc' on input line 252.
-Package microtype Info: Applying patch `eqnum' on input line 252.
-Package microtype Info: Applying patch `footnote' on input line 252.
-Package microtype Info: Applying patch `verbatim' on input line 252.
-LaTeX Info: Redefining \microtypesetup on input line 252.
+LaTeX Info: Redefining \microtypecontext on input line 269.
+Package microtype Info: Applying patch `item' on input line 269.
+Package microtype Info: Applying patch `toc' on input line 269.
+Package microtype Info: Applying patch `eqnum' on input line 269.
+Package microtype Info: Applying patch `footnote' on input line 269.
+Package microtype Info: Applying patch `verbatim' on input line 269.
+LaTeX Info: Redefining \microtypesetup on input line 269.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 252.
+LaTeX Info: Redefining \showhyphens on input line 269.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -1605,7 +1616,7 @@ al/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 261
+LaTeX Font Info:    Trying to load font information for U+msa on input line 278
 .
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -1614,7 +1625,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 261
+LaTeX Font Info:    Trying to load font information for U+msb on input line 278
 .
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -1629,7 +1640,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.261 
+l.278 
        [1
 
 
@@ -1640,36 +1651,22 @@ l.261
 (/usr/local/texlive/2025/texmf-dist/tex/generic/babel/locale/en/babel-english.t
 ex)
 Package babel Info: Importing data for english
-(babel)             from babel-en.ini. Reported on input line 273.
+(babel)             from babel-en.ini. Reported on input line 290.
 
 
 [3
 
-] (./main.lof
-Overfull \hbox (3.58653pt too wide) detected at line 11
-\T1/ptm/m/n/12 FIGURA 10 ^^U  
- []
-
-
-Overfull \hbox (3.58653pt too wide) detected at line 12
-\T1/ptm/m/n/12 FIGURA 11 ^^U  
- []
-
-
-Overfull \hbox (3.58653pt too wide) detected at line 13
-\T1/ptm/m/n/12 FIGURA 12 ^^U  
- []
-
-
-Overfull \hbox (3.58653pt too wide) detected at line 14
-\T1/ptm/m/n/12 FIGURA 13 ^^U  
- []
-
-)
+] (./main.lof)
 
 [4
 
-] (./main.lot)
+] (./main.lot
+Overfull \hbox (3.48915pt too wide) in paragraph at lines 9--9
+ [][] [][]\T1/ptm/m/n/12 (-20) CUSTO DE DE-SE-NHO EM FUN-ÇÃO DA AL-TURA DA FAIX
+A 
+ []
+
+)
 
 [5
 
@@ -1693,26 +1690,23 @@ Overfull \hbox (3.58653pt too wide) detected at line 14
 ]
 
 [11]
-<figuras/pineda_fig1.png, id=312, 936.49875pt x 599.23875pt>
+<figuras/pineda_fig1.png, id=315, 1055.945pt x 600.2425pt>
 File: figuras/pineda_fig1.png Graphic file (type png)
 <use figuras/pineda_fig1.png>
-Package pdftex.def Info: figuras/pineda_fig1.png  used on input line 464.
-(pdftex.def)             Requested size: 409.71692pt x 262.1663pt.
+Package pdftex.def Info: figuras/pineda_fig1.png  used on input line 481.
+(pdftex.def)             Requested size: 409.71692pt x 232.8938pt.
+<figuras/pineda_fig3.png, id=322, 769.37437pt x 423.83344pt>
+File: figuras/pineda_fig3.png Graphic file (type png)
+<use figuras/pineda_fig3.png>
+Package pdftex.def Info: figuras/pineda_fig3.png  used on input line 508.
+(pdftex.def)             Requested size: 409.71692pt x 225.71065pt.
 
 
 [12]
-<figuras/pineda_fig3.png, id=329, 942.52126pt x 582.175pt>
-File: figuras/pineda_fig3.png Graphic file (type png)
-<use figuras/pineda_fig3.png>
-Package pdftex.def Info: figuras/pineda_fig3.png  used on input line 478.
-(pdftex.def)             Requested size: 409.71692pt x 253.0753pt.
 
-
-[13 <./figuras/pineda_fig1.png (PNG copy)>]
-
-[14 <./figuras/pineda_fig3.png (PNG copy)>]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 50
-2.
+[13 <./figuras/pineda_fig1.png (PNG copy)> <./figuras/pineda_fig3.png>]
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 54
+5.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
@@ -1722,6 +1716,8 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
+
+[14]
 
 [15]
 
@@ -1733,7 +1729,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 [19]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 7
-39.
+82.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
@@ -1750,24 +1746,19 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 
 [25]
 
-[26]
-
-[27
+[26
 
 ]
-Overfull \hbox (13.79713pt too wide) in paragraph at lines 1007--1017
- [][] 
- []
 
-
+[27]
 
 [28]
 
-[29]
-
-[30
+[29
 
 ]
+
+[30]
 
 [31]
 
@@ -1775,9 +1766,7 @@ Overfull \hbox (13.79713pt too wide) in paragraph at lines 1007--1017
 
 [33]
 
-[34]
-
-[35] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+[34] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
@@ -1787,9 +1776,11 @@ File: lstlang1.sty 2024/09/23 1.10c listings language file
 File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
 )
 
-[36
+[35
 
 ]
+
+[36]
 
 [37]
 
@@ -1805,17 +1796,15 @@ File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
 
 [43]
 
-[44]
+[44
+
+]
 
 [45
 
 ]
 
-[46
-
-]
-
-[47]
+[46]
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
@@ -1835,13 +1824,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 42059 strings out of 473190
- 770488 string characters out of 5715800
- 1787584 words of memory out of 5000000
- 64102 multiletter control sequences out of 15000+600000
- 626406 words of font info for 348 fonts, out of 8000000 for 9000
+ 42146 strings out of 473190
+ 772714 string characters out of 5715800
+ 1789084 words of memory out of 5000000
+ 64179 multiletter control sequences out of 15000+600000
+ 628894 words of font info for 347 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,13n,107p,1520b,4312s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,13n,107p,1565b,4312s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb>
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><
@@ -1863,10 +1852,10 @@ onts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
 /urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.
 pfb>
-Output written on main.pdf (48 pages, 475750 bytes).
+Output written on main.pdf (47 pages, 1351817 bytes).
 PDF statistics:
- 1124 PDF objects out of 1200 (max. 8388607)
- 1019 compressed objects within 11 object streams
- 231 named destinations out of 1000 (max. 500000)
- 56887 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 1141 PDF objects out of 1200 (max. 8388607)
+ 1036 compressed objects within 11 object streams
+ 233 named destinations out of 1000 (max. 500000)
+ 60983 words of extra memory for PDF output out of 61914 (max. 10000000)
 
