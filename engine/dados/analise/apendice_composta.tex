@@ -3,27 +3,27 @@
     \caption{Desempenho das 32 configurações na cena Composta}
     \label{tab:ap-composta}
     {\footnotesize
-    \begin{tabular}{lllllrrrrrrrr}
+    \begin{tabular}{cccccrrrrrrrr}
         \toprule
-        \textbf{Visib.} & \textbf{Rast.} & \textbf{Somb.} & \textbf{Arit.} & \textbf{\emph{Cull}} & \textbf{Des.} & \textbf{Apr.} & \textbf{Total} & \textbf{FPS} & \textbf{$>$33} & \textbf{Div.} & \textbf{SRAM} & \textbf{Flash} \\
+        \textbf{V} & \textbf{R} & \textbf{S} & \textbf{A} & \textbf{C} & \textbf{Desenho} & \textbf{Apres.} & \textbf{Total} & \textbf{FPS} & \textbf{$>$33 (\%)} & \textbf{Div. (\%)} & \textbf{SRAM} & \textbf{\emph{Flash}} \\
         \midrule
-        pintor & aresta & plano & \texttt{float} & ligado & 2,67 & 13,42 & 16,09 & 62,1 & 0\% & 0,157\% & 24,7 & 309 \\
-        pintor & aresta & plano & \texttt{float} & desligado & 4,72 & 11,43 & 16,14 & 62,0 & 0\% & 0,195\% & 24,7 & 308 \\
-        pintor & aresta & Gouraud & \texttt{float} & ligado & 11,19 & 9,36 & 20,55 & 48,7 & 0\% & 0,157\% & 24,7 & 309 \\
-        \emph{z-buffer} & \emph{scanline} & plano & \texttt{float} & ligado & 13,79 & 8,12 & 21,91 & 45,6 & 0\% & 0,000\% & 34,7 & 309 \\
-        \emph{z-buffer} & aresta & plano & \texttt{float} & ligado & 14,12 & 8,11 & 22,23 & 45,0 & 0\% & 0,000\% & 34,7 & 308 \\
-        \emph{z-buffer} & aresta & Gouraud & \texttt{float} & ligado & 15,71 & 7,98 & 23,68 & 42,2 & 0\% & 0,000\% & 34,7 & 308 \\
-        \emph{z-buffer} & \emph{scanline} & Gouraud & \texttt{float} & ligado & 15,75 & 8,00 & 23,75 & 42,1 & 0\% & 0,000\% & 34,7 & 309 \\
-        \emph{z-buffer} & aresta & plano & Q16.16 & ligado & 19,79 & 7,85 & 27,63 & 36,2 & 0\% & 0,009\% & 34,7 & 315 \\
-        pintor & aresta & Gouraud & \texttt{float} & desligado & 21,72 & 8,66 & 30,38 & 32,9 & 7\% & 0,195\% & 24,7 & 308 \\
-        \emph{z-buffer} & \emph{scanline} & plano & \texttt{float} & desligado & 25,02 & 7,55 & 32,57 & 30,7 & 37\% & 0,001\% & 34,7 & 309 \\
-        \emph{z-buffer} & aresta & plano & \texttt{float} & desligado & 25,48 & 7,54 & 33,02 & 30,3 & 48\% & 0,001\% & 34,7 & 308 \\
-        \emph{z-buffer} & aresta & Gouraud & \texttt{float} & desligado & 27,89 & 7,41 & 35,30 & 28,3 & 87\% & 0,001\% & 34,7 & 308 \\
-        \emph{z-buffer} & \emph{scanline} & Gouraud & \texttt{float} & desligado & 28,29 & 7,45 & 35,74 & 28,0 & 93\% & 0,001\% & 34,7 & 309 \\
+        P & A & P & F & L & 2,67 & 13,42 & 16,09 & 62,1 & 0 & 0,157 & 24,7 & 309 \\
+        P & A & P & F & D & 4,72 & 11,43 & 16,14 & 62,0 & 0 & 0,195 & 24,7 & 308 \\
+        P & A & G & F & L & 11,19 & 9,36 & 20,55 & 48,7 & 0 & 0,157 & 24,7 & 309 \\
+        Z & S & P & F & L & 13,79 & 8,12 & 21,91 & 45,6 & 0 & 0,000 & 34,7 & 309 \\
+        Z & A & P & F & L & 14,12 & 8,11 & 22,23 & 45,0 & 0 & 0,000 & 34,7 & 308 \\
+        Z & A & G & F & L & 15,71 & 7,98 & 23,68 & 42,2 & 0 & 0,000 & 34,7 & 308 \\
+        Z & S & G & F & L & 15,75 & 8,00 & 23,75 & 42,1 & 0 & 0,000 & 34,7 & 309 \\
+        Z & A & P & Q & L & 19,79 & 7,85 & 27,63 & 36,2 & 0 & 0,009 & 34,7 & 315 \\
+        P & A & G & F & D & 21,72 & 8,66 & 30,38 & 32,9 & 7 & 0,195 & 24,7 & 308 \\
+        Z & S & P & F & D & 25,02 & 7,55 & 32,57 & 30,7 & 37 & 0,001 & 34,7 & 309 \\
+        Z & A & P & F & D & 25,48 & 7,54 & 33,02 & 30,3 & 48 & 0,001 & 34,7 & 308 \\
+        Z & A & G & F & D & 27,89 & 7,41 & 35,30 & 28,3 & 87 & 0,001 & 34,7 & 308 \\
+        Z & S & G & F & D & 28,29 & 7,45 & 35,74 & 28,0 & 93 & 0,001 & 34,7 & 309 \\
         \bottomrule
     \end{tabular}
     }
 
     \vspace{2pt}
-    {\footnotesize FONTE: O autor. Tempos em ms, médias das repetições; ordenado pelo tempo total. $>$33: quadros acima do orçamento. Div.: divergência forte média na órbita. SRAM: memória estática (KB). Flash: binário (KB).}
+    {\footnotesize FONTE: O autor. V: visibilidade (Z \emph{z-buffer}, P pintor); R: rasterização (A função de aresta, S \emph{scanline}); S: sombreamento (P plano, G Gouraud); A: aritmética (F \texttt{float}, Q Q16.16); C: \emph{backface culling} (L ligado, D desligado). Tempos em ms, médias das repetições, em ordem crescente de tempo total. $>$33: quadros acima do orçamento. Div.: divergência forte média na órbita. SRAM: memória estática (KB). \emph{Flash}: binário (KB).}
 \end{tabela}

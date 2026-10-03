@@ -1,44 +1,47 @@
 % gerado por tools/analyze.py — não editar
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=5 by 1, horizontal sep=0.35cm, y descriptions at=edge left},
-    width=3.9cm, height=5.6cm, ymin=0, ymax=44, xmin=-0.35, xmax=1.35,
+    width=3.6cm, height=5.6cm, ymin=0, ymax=48, xmin=-0.35, xmax=1.35,
     xtick={0,1}, ylabel={tempo por quadro (ms)}, ylabel style={font=\footnotesize},
     tick label style={font=\scriptsize}, title style={font=\footnotesize},
     every axis plot/.append style={thick, mark size=1.8pt},
     /pgf/number format/use comma]
 \nextgroupplot[title={Visibilidade}, xticklabels={{\emph{z-buf.}},{pintor}}]
-\addplot[mark=square*] coordinates {(0,29.436) (1,19.509)};
-\addplot[mark=*] coordinates {(0,35.173) (1,22.280)};
-\addplot[mark=triangle*] coordinates {(0,36.570) (1,22.119)};
-\addplot[mark=diamond*] coordinates {(0,28.490) (1,19.855)};
+\addplot[mark=square*] coordinates {(0,31.281) (1,19.509)};
+\addplot[mark=*] coordinates {(0,37.272) (1,22.280)};
+\addplot[mark=triangle*] coordinates {(0,38.380) (1,22.119)};
+\addplot[mark=diamond*] coordinates {(0,28.427) (1,19.855)};
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \nextgroupplot[title={Rasterização}, xticklabels={{aresta},{\emph{scanl.}}}]
-\addplot[mark=square*] coordinates {(0,25.993) (1,26.894)};
-\addplot[mark=*] coordinates {(0,29.204) (1,37.203)};
-\addplot[mark=triangle*] coordinates {(0,29.926) (1,38.638)};
-\addplot[mark=diamond*] coordinates {(0,24.734) (1,28.494)};
+\addplot[mark=square*] coordinates {(0,28.273) (1,26.894)};
+\addplot[mark=*] coordinates {(0,31.943) (1,37.203)};
+\addplot[mark=triangle*] coordinates {(0,32.642) (1,38.638)};
+\addplot[mark=diamond*] coordinates {(0,24.966) (1,28.494)};
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \nextgroupplot[title={Sombreamento}, xticklabels={{plano},{Gour.}}]
-\addplot[mark=square*] coordinates {(0,23.981) (1,29.491)};
-\addplot[mark=*] coordinates {(0,29.207) (1,34.533)};
-\addplot[mark=triangle*] coordinates {(0,30.716) (1,35.643)};
-\addplot[mark=diamond*] coordinates {(0,23.870) (1,28.579)};
+\addplot[mark=square*] coordinates {(0,26.777) (1,29.491)};
+\addplot[mark=*] coordinates {(0,32.541) (1,34.533)};
+\addplot[mark=triangle*] coordinates {(0,33.682) (1,35.643)};
+\addplot[mark=diamond*] coordinates {(0,24.228) (1,28.579)};
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \nextgroupplot[title={Aritmética}, xticklabels={{\texttt{float}},{Q16.16}}]
-\addplot[mark=square*] coordinates {(0,26.089) (1,28.771)};
-\addplot[mark=*] coordinates {(0,31.413) (1,32.302)};
-\addplot[mark=triangle*] coordinates {(0,32.801) (1,32.168)};
+\addplot[mark=square*] coordinates {(0,26.089) (1,38.025)};
+\addplot[mark=*] coordinates {(0,31.413) (1,43.535)};
+\addplot[mark=triangle*] coordinates {(0,32.801) (1,42.814)};
 \addplot[mark=diamond*] coordinates {(0,25.975) (1,27.634)};
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
-\nextgroupplot[legend style={font=\scriptsize, at={(1.08,1)}, anchor=north west, draw=none}, title={\emph{Culling}}, xticklabels={{lig.},{desl.}}]
-\addplot[mark=square*] coordinates {(0,22.070) (1,31.527)};
+\nextgroupplot[legend to name=leg:efeitos, legend columns=4, legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=0.4cm}}, title={\emph{Culling}}, xticklabels={{lig.},{desl.}}]
+\addplot[mark=square*] coordinates {(0,22.070) (1,33.890)};
 \addlegendentry{Cubo}
-\addplot[mark=*] coordinates {(0,25.846) (1,38.191)};
+\addplot[mark=*] coordinates {(0,25.846) (1,40.808)};
 \addlegendentry{Esfera}
-\addplot[mark=triangle*] coordinates {(0,26.872) (1,40.183)};
+\addplot[mark=triangle*] coordinates {(0,26.872) (1,42.396)};
 \addlegendentry{Modelo}
-\addplot[mark=diamond*] coordinates {(0,21.763) (1,30.533)};
+\addplot[mark=diamond*] coordinates {(0,22.350) (1,30.533)};
 \addlegendentry{Composta}
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \end{groupplot}
 \end{tikzpicture}
+
+\vspace{2pt}
+\ref{leg:efeitos}

@@ -1,0 +1,1 @@
+quadro=64 forte_px=100

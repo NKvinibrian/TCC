@@ -48,8 +48,10 @@ NIVEL = {"float": "\\texttt{float}", "fx16": "Q16.16", "edge": "aresta",
          "scanline": "\\emph{scanline}", "zbuffer": "\\emph{z-buffer}",
          "paint": "pintor", "flat": "plano", "gouraud": "Gouraud",
          "on": "ligado", "off": "desligado"}
+# Códigos de uma letra para as tabelas do apêndice: cada fator tem sua coluna,
+# então "P" é pintor na de visibilidade e plano na de sombreamento sem ambiguidade.
 CURTO = {"float": "F", "fx16": "Q", "edge": "A", "scanline": "S", "zbuffer": "Z",
-         "paint": "P", "flat": "Pl", "gouraud": "G", "on": "C", "off": "--"}
+         "paint": "P", "flat": "P", "gouraud": "G", "on": "L", "off": "D"}
 ORCAMENTO_MS = 33.0
 
 
@@ -71,9 +73,15 @@ def exigir_venv():
 # --- formatação ----------------------------------------------------------------
 
 def num(x, casas=1):
-    """Número no padrão brasileiro: vírgula decimal, ponto de milhar."""
+    """Número no padrão brasileiro: vírgula decimal, ponto de milhar, e o sinal
+    de menos tipográfico — o hífen do teclado seria lido como traço de união."""
     s = f"{x:,.{casas}f}"
-    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+    s = s.replace(",", "X").replace(".", ",").replace("X", ".")
+    if s.startswith("-"):
+        s = "$-$" + s[1:]
+        if s[3:].strip("0,.") == "":  # "-0,0" é zero
+            s = s[3:]
+    return s
 
 
 def pct(x, casas=1):
@@ -194,20 +202,24 @@ def main():
 
         linhas = []
         for r in desc.itertuples():
-            forte = pct(r.forte_media_pct, 3) if hasattr(r, "forte_media_pct") else "--"
-            linhas.append([NIVEL[r.vis], NIVEL[r.raster], NIVEL[r.shade], NIVEL[r.escalar],
-                           NIVEL[r.cull], num(r.desenho, 2), num(r.apres, 2), num(r.ms, 2),
-                           num(r.fps, 1), pct(100 * r.perdidos, 0), forte,
+            forte = num(r.forte_media_pct, 3) if hasattr(r, "forte_media_pct") else "--"
+            linhas.append([CURTO[r.vis], CURTO[r.raster], CURTO[r.shade], CURTO[r.escalar],
+                           CURTO[r.cull], num(r.desenho, 2), num(r.apres, 2), num(r.ms, 2),
+                           num(r.fps, 1), num(100 * r.perdidos, 0), forte,
                            num(r.sram / 1024, 1), num(r.flash / 1024, 0)])
         tabela_latex(SAIDA / f"apendice_{cena}.tex",
                      f"Desempenho das 32 configurações na cena {nome_cena(cena)}",
                      f"tab:ap-{cena}",
-                     ["Visib.", "Rast.", "Somb.", "Arit.", "\\emph{Cull}", "Des.", "Apr.",
-                      "Total", "FPS", "$>$33", "Div.", "SRAM", "Flash"],
-                     linhas, "lllll" + "r" * 8,
-                     nota="Tempos em ms, médias das repetições; ordenado pelo tempo total. "
-                          "$>$33: quadros acima do orçamento. Div.: divergência forte média "
-                          "na órbita. SRAM: memória estática (KB). Flash: binário (KB).")
+                     ["V", "R", "S", "A", "C", "Desenho", "Apres.", "Total", "FPS",
+                      "$>$33 (\\%)", "Div. (\\%)", "SRAM", "\\emph{Flash}"],
+                     linhas, "ccccc" + "r" * 8,
+                     nota="V: visibilidade (Z \\emph{z-buffer}, P pintor); R: rasterização "
+                          "(A função de aresta, S \\emph{scanline}); S: sombreamento (P plano, "
+                          "G Gouraud); A: aritmética (F \\texttt{float}, Q Q16.16); C: "
+                          "\\emph{backface culling} (L ligado, D desligado). Tempos em ms, "
+                          "médias das repetições, em ordem crescente de tempo total. $>$33: "
+                          "quadros acima do orçamento. Div.: divergência forte média na órbita. "
+                          "SRAM: memória estática (KB). \\emph{Flash}: binário (KB).")
     desc_todas = pd.concat(desc_todas, ignore_index=True)
 
     # Resumo do capítulo: referência, melhor e pior configuração por cena.
@@ -381,7 +393,7 @@ def main():
                        pct(cob, 1) if cob is not None else "--",
                        pct(div_m, 3) if div_m is not None else "--",
                        pct(div_x, 3) if div_x is not None else "--"])
-    tabela_latex(SAIDA / "cenas.tex", "Caracterização das quatro cenas-teste ao longo da órbita",
+    tabela_latex(SAIDA / "cenas.tex", "Caracterização das cenas-teste ao longo da órbita",
                  "tab:cenas-medidas",
                  ["Cena", "Triângulos", "Descartados", "Cobertura", "Pintor (média)",
                   "Pintor (máx.)"], linhas, "lrrrrr",
@@ -481,7 +493,7 @@ def main():
          "\\begin{tikzpicture}",
          "\\begin{groupplot}[group style={group size=5 by 1, horizontal sep=0.35cm,"
          " y descriptions at=edge left},",
-         "    width=3.9cm, height=5.6cm, ymin=0, ymax=YMAX, xmin=-0.35, xmax=1.35,",
+         "    width=3.6cm, height=5.6cm, ymin=0, ymax=YMAX, xmin=-0.35, xmax=1.35,",
          "    xtick={0,1}, ylabel={tempo por quadro (ms)}, ylabel style={font=\\footnotesize},",
          "    tick label style={font=\\scriptsize}, title style={font=\\footnotesize},",
          "    every axis plot/.append style={thick, mark size=1.8pt},",
@@ -510,10 +522,14 @@ def main():
                  f"{{{ORCAMENTO_MS}}};")
     L += ["\\end{groupplot}", "\\end{tikzpicture}", ""]
     texto = "\n".join(L).replace("YMAX", f"{max(ymax * 1.1, ORCAMENTO_MS * 1.15):.0f}")
-    # A legenda vai no último painel, fora da área de dados.
+    # A legenda vai abaixo dos painéis, em uma linha, para não roubar largura.
     texto = texto.replace("\\nextgroupplot[title={\\emph{Culling}}",
-                          "\\nextgroupplot[legend style={font=\\scriptsize, at={(1.08,1)}, "
-                          "anchor=north west, draw=none}, title={\\emph{Culling}}")
+                          "\\nextgroupplot[legend to name=leg:efeitos, legend columns=4, "
+                          "legend style={font=\\scriptsize, draw=none, "
+                          "/tikz/every even column/.append style={column sep=0.4cm}}, "
+                          "title={\\emph{Culling}}")
+    texto = texto.replace("\\end{tikzpicture}", "\\end{tikzpicture}\n\n\\vspace{2pt}\n"
+                          "\\ref{leg:efeitos}")
     (SAIDA / "fig_efeitos.tex").write_text(texto)
 
     # Interações de dois fatores com η² >= 2% em alguma cena.
