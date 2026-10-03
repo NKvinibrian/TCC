@@ -472,6 +472,40 @@
       \field{title}{Fixed-point arithmetic for {3D} graphics on microcontrollers}
       \field{year}{2006}
     \endentry
+    \entry{newell1975}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=410c511870964044ab691908368a81ee}{%
+           family={Newell},
+           familyi={N\bibinitperiod},
+           given={Martin\bibnamedelima E.},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {University of Utah}%
+      }
+      \list{location}{1}{%
+        {Salt Lake City}%
+      }
+      \strng{namehash}{410c511870964044ab691908368a81ee}
+      \strng{fullhash}{410c511870964044ab691908368a81ee}
+      \strng{fullhashraw}{410c511870964044ab691908368a81ee}
+      \strng{bibnamehash}{410c511870964044ab691908368a81ee}
+      \strng{authorbibnamehash}{410c511870964044ab691908368a81ee}
+      \strng{authornamehash}{410c511870964044ab691908368a81ee}
+      \strng{authorfullhash}{410c511870964044ab691908368a81ee}
+      \strng{authorfullhashraw}{410c511870964044ab691908368a81ee}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{bookpagination}{sheet}
+      \field{title}{The utilization of procedure models in digital image synthesis}
+      \field{type}{phdthesis}
+      \field{year}{1975}
+    \endentry
     \entry{phong1975}{article}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=ad1ca902b14e36805e8a9ac4e0e12fe5}{%

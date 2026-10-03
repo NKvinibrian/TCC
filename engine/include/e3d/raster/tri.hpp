@@ -46,8 +46,6 @@ template <class S>
 struct RasterTri {
     std::int32_t x[3], y[3];  // Q28.4
     S            z[3];          // NDC, para o z-buffer (F4)
-    S            inv_w[3];
-    Vec3<S>      normal[3];
     S            intensity[3];  // iluminação por vértice (F5)
 
     // Coeficientes das funções de aresta. w_i corresponde ao vértice oposto i.
@@ -113,8 +111,6 @@ bool setup_raster_tri(const ScreenTri<S>& in, RasterTri<S>& out) noexcept {
 
     for (int i = 0; i < 3; ++i) {
         out.z[i]         = in.pos[ord[i]].z;
-        out.inv_w[i]     = in.inv_w[ord[i]];
-        out.normal[i]    = in.normal[ord[i]];
         out.intensity[i] = in.intensity[ord[i]];
     }
 

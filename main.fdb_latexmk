@@ -1,14 +1,16 @@
 # Fdb version 4
-["biber main"] 1781391456.33885 "main.bcf" "main.bbl" "main" 1781391904.65844 0
-  "main.bcf" 1781391904.55317 120794 a3c98a30e286ab3e343cc113e0a8e4a7 "pdflatex"
-  "referencias.bib" 1781047890.11971 5010 3cf443b6ade58dbf328de22e87e72ec6 ""
+["biber main"] 1788816614.19475 "main.bcf" "main.bbl" "main" 1788816617.90928 0
+  "main.bcf" 1788816617.79675 120927 4b9252824433855d5b2cdf9a9f3b1c2c "pdflatex"
+  "referencias.bib" 1788816568.42525 5236 70dfe23ec8cb910ca8e548ec203ddb85 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1781391902.30498 "main.tex" "main.pdf" "main" 1781391904.65868 0
+["pdflatex"] 1788816615.28033 "main.tex" "main.pdf" "main" 1788816617.90952 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrb8r.tfm" 1136768653 1292 3059476c50a24578715759f22652f3d0 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrb8t.tfm" 1136768653 1384 87406e4336af44af883a035f17f319d9 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr8t.tfm" 1136768653 1384 4632f5e54900a7dadbb83f555bc61e56 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm" 1136768653 4524 6bce29db5bc272ba5f332261583fee9c ""
@@ -68,11 +70,13 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb" 1136849748 50493 4ed1f7e9eba8f1f3e1ec25195460190d ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb" 1136849748 45758 19968a0990191524e34e1994d4a31cb6 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb" 1136849748 44729 811d6c62865936705a31c797a1d5dada ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb" 1136849748 44656 0cbca70e0534538582128f6b54593cca ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb" 1136849748 46026 6dab18b61c907687b520c72847215a68 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb" 1136849748 45458 a3faba884469519614ca56ba5f6b1de1 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/courier/pcrb8t.vf" 1136768653 2184 5d20c8b00cd914e50251116c274e2d0b ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/courier/pcrr8t.vf" 1136768653 2184 8475af1b9cfa983db5f46f5ed4b8f9f7 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/times/ptmb8t.vf" 1136768653 2340 df9c920cc5688ebbf16a93f45ce7bdd3 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/times/ptmbi8t.vf" 1136768653 2324 51908dae6e03953a90119973962f0e4d ""
@@ -222,6 +226,7 @@
   "/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg" 1279039959 678 4792914a8f45be57bb98413425e4c7af ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg" 1727126400 1865 301ae3c26fb8c0243307b619a6aa2dd3 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.sty" 1727126400 81640 997090b6c021dc4af9ee00a97b85c5b4 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty" 1727126400 206518 4eb59a801ad842a713fa168c34227290 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty" 1727126400 77051 be68720e5402397a830abb9eed5a2cb4 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty" 1710360531 353 9024412f43e92cd5b21fe9ded82d0610 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/logreq/logreq.def" 1284153563 1620 fb1c32b818f2058eca187e5c41dfae77 ""
@@ -269,13 +274,13 @@
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "figuras/pineda_fig1.png" 1777076553.91801 48575 d471d456af1481061a6a88e20f6c17d6 ""
   "figuras/pineda_fig3.png" 1777076553.99076 50056 a3d1e819e6f6bd412dcb9f12c54323ae ""
-  "main.aux" 1781391904.53714 45329 239176d3994af303201bb55eaec7b704 "pdflatex"
-  "main.bbl" 1781391458.43338 27707 f6b02333853422e8d0b72267415608a1 "biber main"
-  "main.lof" 1781391904.55382 1717 e8af425a81b0b630a34330ee9262ab3d "pdflatex"
-  "main.lot" 1781391904.55384 1061 253b2e862d1ae69df0c029d291499351 "pdflatex"
-  "main.run.xml" 1781391904.55376 2511 fc875daa7c5a2c38ffb743d4ebe888d6 "pdflatex"
-  "main.tex" 1781391841.1308 95297 674373b42f838b5e6deb692a148938be ""
-  "main.toc" 1781391904.55386 5818 80e89bddffa60811095accfbe51fe560 "pdflatex"
+  "main.aux" 1788816617.77878 55025 cb5ee7bf92fc622c8909268746b405df "pdflatex"
+  "main.bbl" 1788816615.27045 29094 7e1b06c4583d99e4e5ba4da96fccf616 "biber main"
+  "main.lof" 1788816617.79735 2071 fcc952979294011b59048c9cd1893da6 "pdflatex"
+  "main.lot" 1788816617.79737 1492 fdc8350986bdc27068cdabc3c8e05ac8 "pdflatex"
+  "main.run.xml" 1788816617.79731 2511 fc875daa7c5a2c38ffb743d4ebe888d6 "pdflatex"
+  "main.tex" 1788816577.30037 120924 8bbe2f41ada4326552bb08f4f26ae214 ""
+  "main.toc" 1788816617.79739 7171 62384dfb8526f9b14f3eef5409bc4700 "pdflatex"
   (generated)
   "main.aux"
   "main.bcf"

@@ -54,10 +54,25 @@
 \contentsline {section}{\numberline {4.7}Protocolo Experimental}{34}{section.4.7}%
 \contentsline {section}{\numberline {4.8}Cronograma}{34}{section.4.8}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Considerações Finais}}{36}{chapter.5}%
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Desenvolvimento do Artefato}}{36}{chapter.5}%
+\contentsline {section}{\numberline {5.1}A Fronteira de Portabilidade}{36}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Seleção de Variantes em Tempo de Compilação}{37}{section.5.2}%
+\contentsline {section}{\numberline {5.3}O Destino de Fragmentos}{37}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Renderização em Faixas}{38}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Memória}{38}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Barramento}{38}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}A altura da faixa}{39}{subsection.5.4.3}%
+\contentsline {section}{\numberline {5.5}O Contrato de Rasterização}{39}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Aritmética de Ponto Fixo}{40}{section.5.6}%
+\contentsline {section}{\numberline {5.7}As Cenas-Teste}{41}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Instrumentação e Aparato de Medição}{42}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Verificação do Artefato}{42}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Desvios em Relação ao Planejamento}{43}{section.5.10}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {6}\MakeTextUppercase []{Considerações Finais}}{45}{chapter.6}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{REFERÊNCIAS}{37}{section*.25}%
+\contentsline {chapter}{REFERÊNCIAS}{46}{section*.31}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 

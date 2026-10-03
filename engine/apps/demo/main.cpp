@@ -12,7 +12,7 @@
 //
 // Uso:
 //   e3d_demo [opções]
-//     --scene   cube | sphere | composite | cycle | interp | wire | pattern
+//     --scene   cube | sphere | model | composite | cycle | interp | wire | pattern
 //     --raster  edge | scanline
 //     --vis     zbuffer | paint
 //     --shade   flat | gouraud
@@ -21,6 +21,9 @@
 //     --scale N   ampliação da janela (não afeta a renderização)
 //     --frames N  encerra após N quadros e reporta os tempos
 //     --dump F    grava o último quadro em PPM
+//     --crc N     imprime o CRC-32 de N quadros e sai (sem janela). É a
+//                 verificação de portabilidade: o mesmo comando no alvo, com
+//                 -D E3D_CHECKSUM, tem de imprimir os mesmos números.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -32,7 +35,9 @@
 #include "e3d/math/fixed.hpp"
 #include "e3d/dev/shapes.hpp"
 #include "e3d/dev/testpattern.hpp"
+#include "e3d/dev/checksum.hpp"
 #include "e3d/dev/wireframe.hpp"
+#include "e3d/scenes/registry.hpp"
 #include "e3d/pipeline/renderer.hpp"
 #include "e3d/raster/edge_function.hpp"
 #include "e3d/raster/scanline.hpp"
@@ -61,13 +66,28 @@ using S = float;
 constexpr std::int16_t kWidth  = 320;  // resolução do ILI9341, variável de
 constexpr std::int16_t kHeight = 240;  // controle do experimento
 
-enum class Cena { Cubo, Esfera, Composta, Ciclo, Interp, Arame, Padrao };
+enum class Cena { Cubo, Esfera, Modelo, Composta, Ciclo, Interp, Arame, Padrao };
+
+// As quatro primeiras são as cenas-teste do experimento (documento, §4.6) e
+// vêm do registro — malha, trajetória e paleta idênticas às do alvo. As demais
+// são ferramentas de depuração, definidas só aqui.
+bool oficial(Cena c) noexcept { return c <= Cena::Composta; }
+
+e3d::scenes::Id identidade(Cena c) noexcept {
+    switch (c) {
+        case Cena::Esfera:   return e3d::scenes::Id::kEsfera;
+        case Cena::Modelo:   return e3d::scenes::Id::kModelo;
+        case Cena::Composta: return e3d::scenes::Id::kComposta;
+        default:             return e3d::scenes::Id::kCubo;
+    }
+}
 
 struct Options {
     Cena        cena     = Cena::Cubo;
     int         band     = kHeight;
     int         scale    = 3;
     long        frames   = -1;
+    long        crc      = 0;
     const char* dump     = nullptr;
     bool        cull     = true;
     bool        scanline = false;
@@ -75,28 +95,22 @@ struct Options {
     bool        gouraud  = false;
 };
 
-// Malhas. constexpr: nascem em .rodata, que no ESP32 é flash mapeada.
-constexpr auto kCubeData   = e3d::dev::make_cube<S>(e3d::ScalarTraits<S>::one());
-constexpr auto kSphereData = e3d::dev::make_sphere<S>(e3d::ScalarTraits<S>::from_float(1.3f));
-constexpr auto kCompData   = e3d::dev::make_composite<S>();
+// Malhas de depuração. As oficiais vivem no registro. constexpr: nascem em
+// .rodata, que no ESP32 é flash mapeada.
 constexpr auto kCycleData  = e3d::dev::make_occlusion_cycle<S>();
 constexpr auto kInterpData = e3d::dev::make_interpenetration<S>();
 
 e3d::MeshView<S> malha(Cena c) {
     switch (c) {
-        case Cena::Esfera:   return e3d::dev::view_of(kSphereData);
-        case Cena::Composta: return e3d::dev::view_of(kCompData);
-        case Cena::Ciclo:    return e3d::dev::view_of(kCycleData);
-        case Cena::Interp:   return e3d::dev::view_of(kInterpData);
-        default:             return e3d::dev::view_of(kCubeData);
+        case Cena::Ciclo:  return e3d::dev::view_of(kCycleData);
+        case Cena::Interp: return e3d::dev::view_of(kInterpData);
+        default:           return e3d::scenes::mesh_of<S>(identidade(c));
     }
 }
 
-e3d::Color face_color(int face) noexcept {
-    static constexpr e3d::Color kPalette[6] = {
-        e3d::rgb(220, 80, 70),  e3d::rgb(90, 190, 120), e3d::rgb(80, 130, 220),
-        e3d::rgb(230, 180, 70), e3d::rgb(180, 100, 210), e3d::rgb(70, 200, 200)};
-    return kPalette[(face / 2) % 6];
+e3d::Color cor_da_face(Cena c, int face) noexcept {
+    return oficial(c) ? e3d::scenes::color_of<S>(identidade(c), face)
+                      : e3d::scenes::palette(face / 2);
 }
 
 // Matrizes do quadro, parametrizadas pelo NÚMERO DO QUADRO e nunca pelo relógio
@@ -107,32 +121,36 @@ struct QuadroMat {
 };
 
 QuadroMat matrizes(Cena cena, int frame) {
-    // O ciclo de oclusão só é legível de frente; as demais cenas orbitam.
+    using T             = e3d::ScalarTraits<S>;
+    const S aspecto     = T::from_float(static_cast<float>(kWidth) / kHeight);
+
+    // Cenas oficiais: trajetória do registro, byte a byte a mesma do alvo.
+    if (oficial(cena)) {
+        const e3d::scenes::Id id = identidade(cena);
+        const e3d::Camera<S>  cam = e3d::scenes::camera_of<S>(id, frame, aspecto);
+        return {cam.view() * e3d::scenes::model_of<S>(id, frame), cam.projection()};
+    }
+
+    // Depuração: o ciclo de oclusão só é legível de frente; a interpenetração
+    // orbita.
     const bool  estatica = (cena == Cena::Ciclo);
-    const float d_f =
-        (cena == Cena::Cubo) ? 5.0f : (cena == Cena::Esfera ? 4.5f : (estatica ? 9.0f : 8.0f));
-    const S dist = e3d::ScalarTraits<S>::from_float(d_f);
+    const float d_f      = estatica ? 9.0f : 8.0f;
+    const S     dist     = T::from_float(d_f);
 
     e3d::Camera<S> cam;
     if (estatica) {
-        using T    = e3d::ScalarTraits<S>;
         cam.eye    = {T::zero(), T::zero(), dist};
         cam.center = {T::zero(), T::zero(), T::zero()};
         cam.up     = {T::zero(), T::one(), T::zero()};
-        cam.aspect = T::from_float(static_cast<float>(kWidth) / kHeight);
+        cam.aspect = aspecto;
     } else {
-        cam = e3d::orbit_camera<S>(
-            frame, dist, e3d::ScalarTraits<S>::from_float(d_f * 0.35f),
-            e3d::angle_from_degrees(0.7),
-            e3d::ScalarTraits<S>::from_float(static_cast<float>(kWidth) / kHeight));
+        cam = e3d::orbit_camera<S>(frame, dist, T::from_float(d_f * 0.35f),
+                                   e3d::angle_from_degrees(0.7), aspecto);
     }
 
-    const e3d::Angle rx = (cena == Cena::Cubo) ? static_cast<e3d::Angle>(frame * 137) : 0;
-    const e3d::Angle ry = (cena == Cena::Cubo) ? static_cast<e3d::Angle>(frame * 211) : 0;
-    using T = e3d::ScalarTraits<S>;
     const e3d::Vec3<S> sem_translacao{T::zero(), T::zero(), T::zero()};
     const e3d::Vec3<S> escala_um{T::one(), T::one(), T::one()};
-    return {cam.view() * e3d::model_matrix<S>(sem_translacao, rx, ry, 0, escala_um),
+    return {cam.view() * e3d::model_matrix<S>(sem_translacao, 0, 0, 0, escala_um),
             cam.projection()};
 }
 
@@ -157,7 +175,7 @@ struct Recursos {
 template <class Cfg>
 void render_frame(e3d::hal::IDisplay& display, const e3d::MeshView<S>& mesh, const QuadroMat& m,
                   Recursos& r, std::int16_t band_h, e3d::RenderStats& stats, e3d::Color* band,
-                  const e3d::hal::IClock* clock, e3d::FrameStats* fstats) {
+                  const e3d::hal::IClock* clock, e3d::FrameStats* fstats, Cena cena) {
     typename e3d::Renderer<Cfg>::Buffers b;
     b.vertices     = r.vertices.data();
     b.triangles    = r.triangulos.data();
@@ -172,8 +190,8 @@ void render_frame(e3d::hal::IDisplay& display, const e3d::MeshView<S>& mesh, con
     auto banda = [&](e3d::Framebuffer& fb) {
         fb.clear(e3d::rgb(12, 14, 20));
         renderer.draw_band(fb, stats,
-                           [](typename Cfg::Shader& sh, const e3d::ScreenTri<S>& st) {
-                               sh.base = face_color(st.face);
+                           [cena](typename Cfg::Shader& sh, const e3d::ScreenTri<S>& st) {
+                               sh.base = cor_da_face(cena, st.face);
                            });
     };
 
@@ -187,9 +205,9 @@ void render_frame(e3d::hal::IDisplay& display, const e3d::MeshView<S>& mesh, con
 template <class Vis, class Rast, class Shad>
 void despacho_cull(bool cull, e3d::hal::IDisplay& d, const e3d::MeshView<S>& mesh,
                    const QuadroMat& m, Recursos& r, std::int16_t bh, e3d::RenderStats& st,
-                   e3d::Color* band, const e3d::hal::IClock* clk, e3d::FrameStats* fs) {
-    if (cull) render_frame<DemoCfg<Vis, Rast, Shad, true>>(d, mesh, m, r, bh, st, band, clk, fs);
-    else      render_frame<DemoCfg<Vis, Rast, Shad, false>>(d, mesh, m, r, bh, st, band, clk, fs);
+                   e3d::Color* band, const e3d::hal::IClock* clk, e3d::FrameStats* fs, Cena c) {
+    if (cull) render_frame<DemoCfg<Vis, Rast, Shad, true>>(d, mesh, m, r, bh, st, band, clk, fs, c);
+    else      render_frame<DemoCfg<Vis, Rast, Shad, false>>(d, mesh, m, r, bh, st, band, clk, fs, c);
 }
 
 template <class Vis, class Rast>
@@ -199,10 +217,10 @@ void despacho_shade(const Options& o, e3d::hal::IDisplay& d, const e3d::MeshView
     const std::int16_t bh = static_cast<std::int16_t>(o.band);
     if (o.gouraud)
         despacho_cull<Vis, Rast, e3d::GouraudShader<S>>(o.cull, d, mesh, m, r, bh, st, band, clk,
-                                                        fs);
+                                                        fs, o.cena);
     else
         despacho_cull<Vis, Rast, e3d::FlatShader<S>>(o.cull, d, mesh, m, r, bh, st, band, clk,
-                                                     fs);
+                                                     fs, o.cena);
 }
 
 template <class Vis>
@@ -264,6 +282,7 @@ bool parse_args(int argc, char** argv, Options& o) {
         } else if (!std::strcmp(a, "--scene") && tem) {
             const char* s = argv[++i];
             if (!std::strcmp(s, "sphere")) o.cena = Cena::Esfera;
+            else if (!std::strcmp(s, "model")) o.cena = Cena::Modelo;
             else if (!std::strcmp(s, "composite")) o.cena = Cena::Composta;
             else if (!std::strcmp(s, "cycle")) o.cena = Cena::Ciclo;
             else if (!std::strcmp(s, "interp")) o.cena = Cena::Interp;
@@ -276,6 +295,8 @@ bool parse_args(int argc, char** argv, Options& o) {
             o.paint = !std::strcmp(argv[++i], "paint");
         } else if (!std::strcmp(a, "--shade") && tem) {
             o.gouraud = !std::strcmp(argv[++i], "gouraud");
+        } else if (!std::strcmp(a, "--crc") && tem) {
+            o.crc = std::atol(argv[++i]);
         } else if (!std::strcmp(a, "--no-cull")) {
             o.cull = false;
         } else {
@@ -295,6 +316,35 @@ bool parse_args(int argc, char** argv, Options& o) {
 int main(int argc, char** argv) {
     Options opt;
     if (!parse_args(argc, argv, opt)) return 2;
+
+    // Modo de verificação de portabilidade: sem janela, sem relógio, só os
+    // números. Precisa vir antes do SDL para poder rodar onde não há display.
+    if (opt.crc > 0) {
+        const e3d::MeshView<S> mesh = malha(opt.cena);
+        Recursos               r;
+        r.vertices.resize(mesh.vertex_count);
+        r.triangulos.resize(static_cast<std::size_t>(mesh.triangle_count) *
+                            e3d::kMaxTrisPerInput);
+        r.profundidade.resize(static_cast<std::size_t>(kWidth) *
+                              static_cast<std::size_t>(opt.band));
+        std::vector<e3d::Color> band(static_cast<std::size_t>(kWidth) *
+                                     static_cast<std::size_t>(opt.band));
+        e3d::RenderStats st;
+        std::printf("#crc escalar=%s raster=%s vis=%s shade=%s cull=%d banda=%d\n",
+                    e3d::ScalarTraits<S>::name(),
+                    opt.scanline ? e3d::ScanlineRaster::name() : e3d::EdgeFunctionRaster::name(),
+                    opt.paint ? e3d::PaintOrder::name() : e3d::ZBuffer::name(),
+                    opt.gouraud ? e3d::GouraudShader<S>::name() : e3d::FlatShader<S>::name(),
+                    opt.cull ? 1 : 0, opt.band);
+        for (long f = 0; f < opt.crc; ++f) {
+            e3d::headless::HeadlessDisplay hd(kWidth, kHeight);
+            desenhar(opt, hd, mesh, static_cast<int>(f), r, st, band.data(), nullptr, nullptr);
+            e3d::dev::Crc32 crc;
+            crc.update(hd.pixels(), hd.pixel_count());
+            std::printf("%ld %08X\n", f, crc.value());
+        }
+        return 0;
+    }
 
     e3d::sdl2::SdlDisplay display;
     if (!display.open(kWidth, kHeight, opt.scale, "e3d")) {

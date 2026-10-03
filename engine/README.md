@@ -29,7 +29,10 @@ dependem dele, e é assim que o CI roda.
 ./build/e3d_demo --dump saida.ppm            # grava o último quadro
 ```
 
-Cenas: `cube`, `sphere`, `composite`, `cycle`, `interp`, `wire`, `pattern`.
+Cenas: `cube`, `sphere`, `model`, `composite`, `cycle`, `interp`, `wire`,
+`pattern`. As quatro primeiras são as cenas-teste do experimento (§4.6) e vêm do
+registro em `include/e3d/scenes/registry.hpp` — mesma malha, mesma trajetória e
+mesma paleta que o alvo usa. As demais são ferramentas de depuração.
 Fatores: `--raster edge|scanline`, `--vis zbuffer|paint`, `--shade flat|gouraud`,
 `--no-cull`.
 
@@ -52,9 +55,15 @@ e precisam ser lidas em separado — ver PLANO.md, risco 1.
 | `include/e3d/core/` | Framebuffer, cor, laço de bandas. Não conhece plataforma |
 | `include/e3d/hal/` | `IDisplay`, `IClock`, `IInput` — a fronteira de portabilidade |
 | `include/e3d/dev/` | Utilitários de desenvolvimento (não fazem parte da engine) |
+| `include/e3d/scenes/` | As quatro cenas-teste e a trajetória de câmera do experimento |
 | `backends/sdl2/` | Janela de desenvolvimento (macOS, Linux, Windows) |
 | `backends/headless/` | Sem janela; base dos testes golden e do CI |
+| `backends/esp32/` | Display ST7789 por TFT_eSPI com DMA, relógio do `esp_timer` |
 | `apps/demo/` | Viewer interativo |
+| `esp32/` | Projeto PlatformIO do alvo (consome as mesmas fontes) |
+| `assets/` | Cenas em OBJ ASCII, fonte dos cabeçalhos gerados |
+| `tools/` | Conversores de malha, executor da campanha, análise estatística |
+| `dados/` | Medições da campanha e tabelas geradas |
 | `tests/` | doctest + referências golden |
 
 ## Testes
@@ -73,6 +82,65 @@ Quando um teste golden falha, as imagens produzidas ficam em
 `tests/golden/data/` e rode a suíte. Ela grava o arquivo e falha de propósito,
 para que a nova referência seja inspecionada antes de ser versionada.
 
+## Alvo (ESP32)
+
+```bash
+cd esp32
+pio run -e esp32dev -t upload        # modo visual: renderiza e reporta por segundo
+pio device monitor
+```
+
+O ambiente `bench` é o binário de medição: emite CSV pela serial, mede uma órbita
+completa e para.
+
+```bash
+PLATFORMIO_BUILD_FLAGS="-D E3D_SCENE=2 -D E3D_SCALAR=::e3d::fx16" pio run -e bench -t upload
+```
+
+Macros de configuração — uma combinação por binário, como o §4.7 exige:
+
+| Macro | Valores |
+|---|---|
+| `E3D_SCALAR` | `float` \| `::e3d::fx16` |
+| `E3D_RASTER` | `::e3d::EdgeFunctionRaster` \| `::e3d::ScanlineRaster` |
+| `E3D_VISIBILITY` | `::e3d::ZBuffer` \| `::e3d::PaintOrder` |
+| `E3D_SHADER` | `::e3d::FlatShader` \| `::e3d::GouraudShader` |
+| `E3D_CULL` | `true` \| `false` |
+| `E3D_SCENE` | `0` cubo \| `1` esfera \| `2` modelo \| `3` composta |
+| `E3D_BAND_H` | altura da banda (padrão 16 — ver `config.hpp`) |
+
+## Campanha experimental
+
+```bash
+python3 tools/run_experiments.py --so-compilar   # todas as 128 combinações linkam?
+python3 tools/run_experiments.py --reps 3        # a campanha inteira
+python3 tools/run_experiments.py --listar        # o que ainda falta
+```
+
+Grava e mede uma combinação por vez, com repetições por reset (sem regravar), e
+retoma de onde parou. Saída em `dados/quadros.csv` e `dados/execucoes.csv`.
+
+```bash
+python3 -m venv tools/.venv
+tools/.venv/bin/pip install pandas scipy statsmodels matplotlib
+tools/.venv/bin/python tools/analyze.py
+```
+
+Produz `dados/analise/` com as tabelas em LaTeX no formato das Normas UTP,
+prontas para `\input` no Capítulo 5, mais os gráficos de interação.
+
+## Cenas
+
+```bash
+python3 tools/teapot2obj.py --nivel 4                            # bule -> OBJ
+python3 tools/obj2header.py assets/teapot.obj include/e3d/scenes/teapot.hpp
+```
+
+O OBJ e o cabeçalho gerado são **versionados**: compilar para o alvo não pode
+depender de ter Python instalado, e ter os bytes exatos no histórico é o que
+torna uma medição antiga reproduzível.
+
 ## Estado
 
-Fase F0 concluída — ver o roadmap em PLANO.md §7.
+Fases F0 a F8 concluídas — ver o roadmap em PLANO.md §7. Falta a campanha (F9) e
+os capítulos de resultados (F10).

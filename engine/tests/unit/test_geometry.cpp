@@ -113,7 +113,7 @@ namespace {
 // Constrói um vértice de clip space a partir de z e w diretos, para exercitar o
 // recorte sem depender da matriz de projeção.
 CV cv(float x, float y, float z, float w) {
-    return CV{{x, y, z, w}, {0, 0, 1}, 1.0f};
+    return CV{{x, y, z, w}, 1.0f};
 }
 }  // namespace
 
@@ -165,23 +165,24 @@ TEST_CASE("os vértices criados ficam exatamente sobre o plano") {
 }
 
 TEST_CASE("o recorte interpola os atributos junto") {
-    // Normais diferentes nas pontas: o vértice criado precisa receber a normal
-    // interpolada, senão o sombreamento (F5) mostraria uma descontinuidade na
-    // aresta de corte.
+    // Intensidades diferentes nas pontas: o vértice criado precisa receber a
+    // intensidade interpolada, senão o sombreamento de Gouraud (F5) mostraria
+    // uma descontinuidade na aresta de corte — justamente onde o recorte agiu.
     CV in[3] = {cv(0, 0, 4, 5), cv(1, 0, 4, 5), cv(0, 1, -8, 2)};
-    in[0].normal = {1, 0, 0};
-    in[1].normal = {1, 0, 0};
-    in[2].normal = {0, 1, 0};
+    in[0].intensity = 1.0f;
+    in[1].intensity = 1.0f;
+    in[2].intensity = 0.0f;
 
     CV        out[4];
     const int n = clip_near(in, out);
     REQUIRE(n == 4);
 
-    // Algum vértice de saída precisa ter normal misturada — nem (1,0,0) puro
-    // nem (0,1,0) puro.
+    // Algum vértice de saída precisa ter intensidade estritamente entre as duas
+    // das pontas: 1.0 puro ou 0.0 puro em todos significaria atributo copiado,
+    // não interpolado.
     bool misturada = false;
     for (int i = 0; i < n; ++i)
-        if (out[i].normal.x > 0.01f && out[i].normal.y > 0.01f) misturada = true;
+        if (out[i].intensity > 0.01f && out[i].intensity < 0.99f) misturada = true;
     CHECK(misturada);
 }
 
@@ -281,8 +282,10 @@ TEST_CASE("a câmera dentro do cubo não gera coordenadas absurdas") {
                 REQUIRE(std::isfinite(out[i].pos[k].y));
                 // Todo vértice sobrevivente está à frente do near, logo o w era
                 // positivo e o NDC ficou dentro da faixa válida em profundidade.
+                // Um w negativo, que é o que o recorte existe para eliminar,
+                // apareceria aqui como z fora de [-1, 1].
                 REQUIRE(out[i].pos[k].z >= -1.001f);
-                REQUIRE(out[i].inv_w[k] > 0.0f);
+                REQUIRE(out[i].pos[k].z <= 1.001f);
             }
     }
     // Algumas faces estavam atrás: parte foi recortada, parte sobreviveu.

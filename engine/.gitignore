@@ -4,3 +4,7 @@ build-*/
 *.a
 test-artifacts/
 esp32/.pio/
+
+# ambiente local da análise (recriável: ver README)
+tools/.venv/
+tools/__pycache__/

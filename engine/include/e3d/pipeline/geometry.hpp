@@ -24,13 +24,23 @@
 namespace e3d {
 
 // Triângulo pronto para rasterizar: x, y em pixels e z em NDC (o que o z-buffer
-// compara). Guarda 1/w por vértice, que a correção perspectiva de atributos vai
-// precisar — calculá-lo agora custa nada, recuperá-lo depois seria impossível.
+// compara).
+//
+// SEM 1/w POR VÉRTICE. Ele existia aqui para a correção perspectiva de
+// atributos, que é exigência da texturização (§2.4.2) — e a texturização está
+// fora do escopo da implementação (§4.2). Nenhuma das 32 configurações o lê: as
+// duas variantes de sombreamento interpolam intensidade linearmente em espaço de
+// tela. Mantê-lo custaria 12 KB de SRAM na cena-modelo para nada.
+//
+// TAMANHO IMPORTA AQUI, e muito. Este é o único array cujo comprimento cresce
+// com a cena: o renderizador guarda um destes por triângulo visível, e a
+// cena-modelo do §4.6 tem 992. Cada escalar de três componentes custa ~12 KB de
+// SRAM no alvo, contra um segmento estático de apenas 124.580 B — dos quais o
+// runtime do Arduino já consome 22 KB. Foi por caber ou não caber que a normal
+// e o 1/w saíram daqui; só permanece o que alguma das 32 configurações lê.
 template <class S>
 struct ScreenTri {
     Vec3<S>       pos[3];        // x, y em pixels; z em NDC
-    Vec3<S>       normal[3];     // espaço de câmera
-    S             inv_w[3];
     S             intensity[3];  // iluminação avaliada no estágio de vértices
     // Índice do triângulo de origem na malha. Preservado porque a ordenação do
     // algoritmo do pintor embaralha o array, e o sombreamento ainda precisa
@@ -104,9 +114,9 @@ int process_triangle(const CameraVertex<S>& a, const CameraVertex<S>& b,
         }
     }
 
-    ClipVertex<S> tri[3] = {{projection * point4(a.pos), a.normal, intensity[0]},
-                            {projection * point4(b.pos), b.normal, intensity[1]},
-                            {projection * point4(c.pos), c.normal, intensity[2]}};
+    ClipVertex<S> tri[3] = {{projection * point4(a.pos), intensity[0]},
+                            {projection * point4(b.pos), intensity[1]},
+                            {projection * point4(c.pos), intensity[2]}};
 
     ClipVertex<S> poly[kMaxClipVertices];
     const int     n = clip_polygon(tri, poly);
@@ -119,11 +129,9 @@ int process_triangle(const CameraVertex<S>& a, const CameraVertex<S>& b,
     // partir deles: com n = 4 o vértice 0 entra nos dois triângulos, e dividir
     // duas vezes seria desperdício.
     Vec3<S> screen[kMaxClipVertices];
-    S       inv_w[kMaxClipVertices];
     for (int i = 0; i < n; ++i) {
-        inv_w[i] = T::recip(poly[i].pos.w);
-        const Vec3<S> ndc{poly[i].pos.x * inv_w[i], poly[i].pos.y * inv_w[i],
-                          poly[i].pos.z * inv_w[i]};
+        const S       inv_w = T::recip(poly[i].pos.w);
+        const Vec3<S> ndc{poly[i].pos.x * inv_w, poly[i].pos.y * inv_w, poly[i].pos.z * inv_w};
         screen[i] = to_screen<S>(ndc, width, height);
     }
 
@@ -134,12 +142,6 @@ int process_triangle(const CameraVertex<S>& a, const CameraVertex<S>& b,
         out[t].pos[0]    = screen[i0];
         out[t].pos[1]    = screen[i1];
         out[t].pos[2]    = screen[i2];
-        out[t].normal[0] = poly[i0].normal;
-        out[t].normal[1] = poly[i1].normal;
-        out[t].normal[2] = poly[i2].normal;
-        out[t].inv_w[0]  = inv_w[i0];
-        out[t].inv_w[1]  = inv_w[i1];
-        out[t].inv_w[2]  = inv_w[i2];
         out[t].intensity[0] = poly[i0].intensity;
         out[t].intensity[1] = poly[i1].intensity;
         out[t].intensity[2] = poly[i2].intensity;

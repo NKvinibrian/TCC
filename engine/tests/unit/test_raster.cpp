@@ -20,17 +20,13 @@ struct RecordSink {
     void emit(int x, int y, const std::int32_t[3]) noexcept { pixels.emplace_back(x, y); }
 };
 
-// Monta um ScreenTri a partir de coordenadas de pixel, com z e normais neutros.
+// Monta um ScreenTri a partir de coordenadas de pixel, com z e atributos neutros.
 ScreenTri<float> tri(float x0, float y0, float x1, float y1, float x2, float y2) {
     ScreenTri<float> t{};
     t.pos[0] = {x0, y0, 0.0f};
     t.pos[1] = {x1, y1, 0.0f};
     t.pos[2] = {x2, y2, 0.0f};
-    for (int i = 0; i < 3; ++i) {
-        t.normal[i]    = {0, 0, 1};
-        t.inv_w[i]     = 1.0f;
-        t.intensity[i] = 1.0f;
-    }
+    for (int i = 0; i < 3; ++i) t.intensity[i] = 1.0f;
     return t;
 }
 

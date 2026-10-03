@@ -1,0 +1,30 @@
+\begin{table}[H]
+    \centering
+    \caption{Efeito principal de cada fator sobre o tempo por quadro}
+    \label{tab:efeitos}
+    {\footnotesize
+    \begin{tabular}{|l|l|l|r|r|r|r|r|}
+        \hline
+        \textbf{Cena} & \textbf{Fator} & \textbf{Mudança de nível} & \textbf{ms} & \textbf{ms} & \textbf{$\Delta$ (\%)} & \textbf{$\eta^2$ (\%)} & \textbf{$p$ (KW)} \\ \hline
+        MODELO & Backface culling & desligado $\to$ ligado & 38,46 & 24,67 & -35,8 & 48,3 & 0,005 \\ \hline
+        MODELO & Visibilidade & \emph{paint order} $\to$ \emph{z-buffer} & 22,12 & 36,57 & +65,3 & 23,1 & $< 0{,}001$ \\ \hline
+        MODELO & Sombreamento & \emph{flat} $\to$ Gouraud & 30,46 & 33,66 & +10,5 & 8,2 & 0,500 \\ \hline
+        MODELO & Rasterização & função de aresta $\to$ \emph{scanline} & 29,59 & 38,16 & +28,9 & 5,6 & 0,018 \\ \hline
+        CUBO & Backface culling & desligado $\to$ ligado & 30,58 & 21,11 & -31,0 & 39,1 & 0,012 \\ \hline
+        CUBO & Visibilidade & \emph{paint order} $\to$ \emph{z-buffer} & 20,19 & 29,45 & +45,9 & 31,3 & $< 0{,}001$ \\ \hline
+        CUBO & Sombreamento & \emph{flat} $\to$ Gouraud & 24,06 & 29,35 & +22,0 & 12,5 & 0,097 \\ \hline
+        CUBO & Rasterização & função de aresta $\to$ \emph{scanline} & 25,61 & 27,80 & +8,5 & 0,0 & 0,574 \\ \hline
+        ESFERA & Backface culling & desligado $\to$ ligado & 36,67 & 23,59 & -35,7 & 41,4 & 0,003 \\ \hline
+        ESFERA & Visibilidade & \emph{paint order} $\to$ \emph{z-buffer} & 22,28 & 35,13 & +57,7 & 26,2 & $< 0{,}001$ \\ \hline
+        ESFERA & Sombreamento & \emph{flat} $\to$ Gouraud & 28,66 & 33,28 & +16,1 & 10,6 & 0,228 \\ \hline
+        ESFERA & Rasterização & função de aresta $\to$ \emph{scanline} & 28,78 & 37,38 & +29,9 & 3,5 & 0,039 \\ \hline
+        COMPOSTA & Backface culling & desligado $\to$ ligado & 28,89 & 20,92 & -27,6 & 37,2 & 0,009 \\ \hline
+        COMPOSTA & Visibilidade & \emph{paint order} $\to$ \emph{z-buffer} & 19,85 & 27,56 & +38,8 & 31,7 & 0,001 \\ \hline
+        COMPOSTA & Sombreamento & \emph{flat} $\to$ Gouraud & 22,55 & 27,88 & +23,7 & 12,7 & 0,035 \\ \hline
+        COMPOSTA & Rasterização & função de aresta $\to$ \emph{scanline} & 24,60 & 24,58 & -0,1 & 0,1 & 0,776 \\ \hline
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor.}
+\end{table}

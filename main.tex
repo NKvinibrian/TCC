@@ -883,10 +883,11 @@ M = M_{\text{projeção}} \cdot M_{\text{view}} \cdot M_{\text{model}}
 Após a multiplicação por $M$, o vértice resultante encontra-se em coordenadas homogêneas $(x', y', z', w')$ no espaço de \emph{clip}. A divisão por $w'$ --- conhecida como \emph{divisão perspectiva} --- produz as coordenadas normalizadas de dispositivo, que são, finalmente, mapeadas para a resolução em pixels do \emph{framebuffer}.
 
 \subsection{Aritmética de ponto fixo}
+\label{sec:pontofixo-ref}
 
 Em microcontroladores sem unidade de ponto flutuante (FPU), operações com tipos \texttt{float} são emuladas em \emph{software}, o que implica um custo de desempenho de uma a duas ordens de grandeza em relação às operações com inteiros \cite{kim2006}. Para contornar esse problema, é comum adotar aritmética de ponto fixo, na qual números reais são representados por inteiros escalados por uma potência de dois.
 
-No formato Q16.16, por exemplo, um número real $x$ é representado pelo inteiro $\lfloor x \cdot 2^{16} \rfloor$: o valor $3{,}14$ corresponde ao inteiro $3{,}14 \times 65536 = 205887$. A soma e a subtração são operações idênticas às de inteiros; a multiplicação $a \cdot b$ precisa ser seguida de um deslocamento à direita em 16 bits para manter a escala correta, como ilustra a Equação~\ref{eq:qmult}.
+No formato Q16.16, por exemplo, um número real $x$ é representado pelo inteiro $\lfloor x \cdot 2^{16} \rfloor$: o valor $\pi$ corresponde ao inteiro $\lfloor \pi \times 65536 \rfloor = 205887$. A soma e a subtração são operações idênticas às de inteiros; a multiplicação $a \cdot b$ precisa ser seguida de um deslocamento à direita em 16 bits para manter a escala correta, como ilustra a Equação~\ref{eq:qmult}.
 
 \begin{equation}
     (a \cdot b)_{\text{Q16.16}} = (a \cdot b) \gg 16
@@ -1181,6 +1182,233 @@ O Projeto de Graduação II ocorre no semestre subsequente e organiza-se, confor
 \end{table}
 
 O cronograma alinha-se aos marcos institucionais do Projeto de Graduação II: a implementação e a documentação da metodologia concluem-se a tempo do \emph{checkpoint} intermediário (em torno da semana~11), e os resultados, as discussões e as conclusões ficam prontos para a entrega à banca (semana~16). As datas indicadas são estimativas, ancoradas no início do semestre letivo subsequente, e servem de referência para o acompanhamento. A execução das atividades em paralelo, sempre que possível, é assumida; o cronograma indica apenas a quinzena em que cada atividade se torna foco principal. A execução dos experimentos (quinzena 11--12) só se inicia após a validação mínima do artefato prevista para a quinzena 9--10 --- isto é, após verificar que a \emph{engine} renderiza corretamente uma cena simples ---, reduzindo o risco de coletar medições sobre uma implementação ainda incorreta. Riscos previstos --- como dificuldade de aquisição do \emph{display}, problemas de \emph{toolchain} ou cenas que excedam a memória disponível --- são mitigados pela adoção de uma \emph{engine} modular: caso uma variante específica apresente problemas, a análise prossegue com as demais.
+
+% ------------------------------------------------------------
+\chapter{Desenvolvimento do Artefato}
+\label{ch:desenvolvimento}
+
+Este capítulo descreve a \emph{engine} efetivamente construída e corresponde à terceira fase da \emph{Design Science Research} (Quadro~\ref{tab:dsr}), o projeto e desenvolvimento do artefato. A ordem de apresentação segue a das decisões que condicionam as demais: primeiro a fronteira de portabilidade (Seção~\ref{sec:fronteira}), que determina o que a \emph{engine} pode e não pode saber sobre a plataforma; depois o mecanismo de seleção de variantes (Seção~\ref{sec:policies}), que é o que torna as 32 configurações do desenho fatorial compiláveis a partir de um único código; em seguida as decisões de estrutura de quadro (Seção~\ref{sec:faixas}), de rasterização (Seção~\ref{sec:contrato}) e de aritmética (Seção~\ref{sec:pontofixo}); e por fim as cenas-teste (Seção~\ref{sec:cenas-impl}), o aparato de medição (Seção~\ref{sec:harness}) e a verificação do artefato (Seção~\ref{sec:verificacao}). A Seção~\ref{sec:desvios} declara os desvios em relação ao que o Capítulo~\ref{ch:proposta} previa.
+
+\section{A Fronteira de Portabilidade}
+\label{sec:fronteira}
+
+O requisito de que a \emph{engine} não conheça a plataforma sobre a qual executa admite mais de uma implementação, e a escolha entre elas tem consequência direta sobre o desempenho. A formulação mais imediata --- uma interface com um método virtual \texttt{desenhaPixel(x, y, cor)}, implementada por cada plataforma --- é inviável neste contexto: a $320\times240$, um quadro tem 76.800 pixels, e uma chamada virtual por pixel significa 76.800 desvios indiretos por quadro, cada um impedindo que o compilador mantenha o laço interno em registradores. O custo não está no despacho em si, mas na barreira de otimização que ele cria exatamente no laço mais quente do sistema.
+
+A fronteira adotada está um nível acima. A \emph{engine} escreve em um \emph{framebuffer} --- um bloco de memória contíguo, de propriedade de quem a chama --- e a plataforma é responsável apenas por transferir esse bloco para o \emph{display}. A interface de saída tem, portanto, granularidade de faixa e não de pixel:
+
+\begin{figure}[H]
+    \centering
+    \caption{Interface de saída}
+    \label{fig:idisplay}
+\begin{lstlisting}[language=C++]
+class IDisplay {
+public:
+    virtual DisplayInfo info() const noexcept = 0;
+    virtual void begin_frame() noexcept {}
+    virtual void present(const Color* px, int16_t y0, int16_t h) noexcept = 0;
+    virtual void end_frame() noexcept {}
+};
+\end{lstlisting}
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor.}
+\end{figure}
+
+Com faixas de 16 linhas em uma tela de 240, são 15 chamadas virtuais por quadro em lugar de 76.800 --- uma redução de quatro ordens de grandeza no número de despachos, e o laço de escrita de pixels volta a ser código concreto que o compilador pode manter em registradores.
+
+A verificação de que a fronteira foi respeitada é objetiva: os arquivos do núcleo incluem apenas \texttt{<cmath>}, \texttt{<cstddef>}, \texttt{<cstdint>} e \texttt{<utility>}, e nenhum cabeçalho de plataforma. Nada em \texttt{include/e3d/} menciona SDL, Arduino ou ESP-IDF. As três implementações de \texttt{IDisplay} construídas --- SDL2 para o desenvolvimento no computador, \emph{headless} para os testes automatizados, e ST7789 sobre TFT\_eSPI para o ESP32 --- vivem fora do núcleo, e trocar uma pela outra é trocar qual objeto se passa ao laço de quadro.
+
+\section{Seleção de Variantes em Tempo de Compilação}
+\label{sec:policies}
+
+O Capítulo~\ref{ch:proposta} estabelece que cada combinação de fatores é um binário distinto (Seção~\ref{sec:protocolo}) e que o tamanho do binário é uma das métricas (Seção~\ref{sec:variaveis}). As duas exigências, juntas, descartam a seleção por interface virtual: com métodos virtuais, todo binário conteria o código de todas as variantes, e a métrica de tamanho não distinguiria configuração alguma.
+
+A seleção é feita, então, por parâmetros de \emph{template} agrupados em uma estrutura de configuração, com os níveis vindo de macros de compilação:
+
+\begin{figure}[H]
+    \centering
+    \caption{Configuração como ponto do desenho fatorial}
+    \label{fig:config}
+\begin{lstlisting}[language=C++]
+struct Config {
+    using Scalar     = E3D_SCALAR;      // float | fx16
+    using Raster     = E3D_RASTER;      // EdgeFunction | Scanline
+    using Visibility = E3D_VISIBILITY;  // ZBuffer | PaintOrder
+    using Shader     = E3D_SHADER<E3D_SCALAR>;   // Flat | Gouraud
+    static constexpr bool kBackfaceCull = E3D_CULL;
+};
+\end{lstlisting}
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor.}
+\end{figure}
+
+Três consequências decorrem dessa forma. A primeira é que o laço interno de rasterização não contém nenhum desvio de configuração: o que seria um \texttt{if} por pixel é resolvido pelo compilador antes de existir. A segunda é que o binário de uma configuração não contém o código das variantes não escolhidas, que é a condição para a métrica de tamanho ser interpretável. A terceira é que rasterização, visibilidade e sombreamento são fundidos em um único laço pelo \emph{inlining}, sem custo de abstração.
+
+\section{O Destino de Fragmentos}
+\label{sec:sink}
+
+A composição entre os três fatores que atuam por pixel --- rasterização, visibilidade e sombreamento --- é feita por um padrão único, aqui chamado destino de fragmentos (\emph{fragment sink}). O rasterizador não sabe o que é um \emph{z-buffer} nem o que é sombreamento: ele percorre a região coberta pelo triângulo e, para cada pixel coberto, chama um método \texttt{emit} do destino, passando os três valores das funções de aresta que o laço já mantém em registradores. O destino é quem combina o teste de profundidade com o cálculo da cor.
+
+\begin{figure}[H]
+    \centering
+    \caption{O destino que funde visibilidade e sombreamento}
+    \label{fig:sink}
+\begin{lstlisting}[language=C++]
+inline void emit(int x, int y, const int32_t w[3]) noexcept {
+    if constexpr (Cfg::Visibility::kDepthTest) {
+        const Depth z = to_depth<S>(interpolate_depth(*tri, w));
+        if (!vis->test_and_write(x, y, z)) return;
+    }
+    fb->plot(x, y, shader.shade(*tri, w));
+}
+\end{lstlisting}
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor.}
+\end{figure}
+
+O \texttt{if constexpr} é o que dá ao padrão sua propriedade essencial: com o algoritmo do pintor selecionado, a profundidade interpolada não chega a ser calculada e o teste desaparece do código gerado. O binário do algoritmo do pintor não paga nada pela existência do \emph{z-buffer}. Simetricamente, os dois rasterizadores recebem exatamente o mesmo destino, de modo que a comparação entre eles não pode ser contaminada por diferença em outra etapa do \emph{pipeline}.
+
+\section{Renderização em Faixas}
+\label{sec:faixas}
+
+A decisão estrutural de maior consequência no artefato é a renderização por faixas horizontais: em vez de compor o quadro inteiro em memória e transferi-lo de uma vez, a \emph{engine} rasteriza uma faixa de $320 \times H$ pixels, entrega-a ao \emph{display} e reutiliza o mesmo espaço para a faixa seguinte. Ela responde simultaneamente às duas restrições da plataforma-alvo.
+
+\subsection{Memória}
+
+Um \emph{framebuffer} de quadro inteiro a $320\times240$ com 16 bits por pixel ocupa 153.600 bytes, e um \emph{z-buffer} de quadro inteiro, outro tanto. A medição no dispositivo mostra que nenhum dos dois é alocável: o maior bloco contíguo livre observado é de 110.580 bytes. Mais restritivo ainda é o segmento de dados estáticos do ESP32, cujo tamanho está fixado no \emph{script} de ligação do \emph{framework} em 124.580 bytes, dos quais o próprio ambiente de execução consome 22.180 --- restam 102.400 bytes para todos os buffers da \emph{engine}. A renderização em faixas não é, nesse contexto, uma otimização: é a condição de existência do artefato.
+
+\subsection{Barramento}
+
+A segunda restrição só se tornou visível porque as duas parcelas do tempo de quadro --- o desenho e a transferência --- são medidas separadamente. A primeira medição no alvo, com transferência bloqueante, produziu 15,8~ms de desenho e 18,0~ms de transferência: 54\% do orçamento de quadro era barramento, e não computação. O valor de 18,0~ms mostrou-se rigorosamente constante entre quadros, o que confirma tratar-se do custo de transferir 153.600 bytes a 80~MHz, e não de variação de cena.
+
+Somadas em um único número, as duas parcelas dariam 33,8~ms por quadro, e a leitura natural seria que a \emph{engine} está no limite do orçamento. A leitura correta é outra: a \emph{engine} usava 15,8~ms e o barramento, 18,0. A separação das métricas, portanto, não é detalhe de instrumentação --- é o que permite distinguir uma hipótese da outra, e é o que apontou a correção.
+
+A correção é a sobreposição por acesso direto à memória. Com dois buffers de faixa, a transferência da faixa $n$ ocorre por DMA enquanto a faixa $n+1$ é rasterizada, e o tempo de quadro passa de $\text{desenho} + \text{transferência}$ para aproximadamente $\max(\text{desenho}, \text{transferência})$.
+
+\begin{table}[H]
+    \centering
+    \caption{Efeito da sobreposição por DMA (cena \textsc{cubo}, faixa de 40 linhas)}
+    \label{tab:dma}
+    \begin{tabular}{|l|r|r|r|}
+        \hline
+        \textbf{Modo de transferência} & \textbf{Desenho} & \textbf{Apresentação} & \textbf{Taxa} \\ \hline
+        SPI bloqueante             & 15,8~ms & 18,0~ms & 30~FPS \\ \hline
+        SPI com DMA, faixa dupla   & 15,5~ms & \phantom{0}6,5~ms & 46~FPS \\ \hline
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor.}
+\end{table}
+
+\subsection{A altura da faixa}
+
+A altura da faixa é variável de controle, mantida idêntica nas 32 configurações e nas quatro cenas. O valor adotado, 16 linhas, é o maior que permite à configuração mais pesada --- cena \textsc{modelo} com \emph{z-buffer} --- caber nos 102.400 bytes disponíveis. O custo dessa escolha foi medido no computador, sobre uma órbita completa da cena \textsc{modelo}:
+
+\begin{table}[H]
+    \centering
+    \caption{Custo de desenho em função da altura da faixa (cena \textsc{modelo}, 512 quadros)}
+    \label{tab:faixa}
+    \begin{tabular}{|r|r|r|r|r|}
+        \hline
+        \textbf{Altura} & \textbf{Faixas} & \textbf{Preparações/quadro} & \textbf{Desenho} & \textbf{Relativo} \\ \hline
+        240 (quadro inteiro) & \phantom{0}1 & 459 & 0,170~ms & 1,00 \\ \hline
+        40  & \phantom{0}6 & 525 & 0,106~ms & 0,62 \\ \hline
+        16  & 15 & 625 & 0,113~ms & 0,66 \\ \hline
+        8   & 30 & 781 & 0,121~ms & 0,71 \\ \hline
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor.}
+\end{table}
+
+O resultado contraria a expectativa: o quadro inteiro é o caso mais lento, não o mais rápido. A explicação é a hierarquia de memória --- uma faixa de 10 a 25~KB permanece em \emph{cache} durante toda a sua rasterização, enquanto um \emph{framebuffer} de 150~KB não. A redução de 40 para 16 linhas custa 6,6\% de tempo de desenho e devolve 38~KB de memória estática, o que é o que viabiliza a cena de aproximadamente mil triângulos no alvo.
+
+\section{O Contrato de Rasterização}
+\label{sec:contrato}
+
+Para que a comparação entre as duas variantes de rasterização meça a travessia, e não a semântica de cobertura, as duas precisam concordar exatamente sobre quais pixels pertencem a um triângulo. Se uma delas pintasse meio pixel a mais nas bordas, a diferença de tempo observada incluiria uma diferença de trabalho que não é o objeto de estudo. O artefato fixa, portanto, um contrato comum às duas.
+
+As coordenadas de tela são convertidas para ponto fixo Q28.4, isto é, inteiros multiplicados por 16, o que dá resolução de $1/16$ de pixel. A amostragem é feita no centro do pixel, e não em seu canto, o que evita que triângulos adjacentes deixem falhas ou pintem duas vezes a mesma coluna. A atribuição dos pixels que caem exatamente sobre uma aresta compartilhada é resolvida pela regra \emph{top-left}, cuja propriedade essencial é a antissimetria: a aresta compartilhada aparece como $(a,b)$ em um triângulo e como $(b,a)$ no outro, e o predicado é verdadeiro para exatamente um dos dois.
+
+A conversão para inteiros tem uma segunda função, ligada à faixa numérica. Como as funções de aresta são produtos de diferenças de coordenadas, seus valores crescem com o quadrado da extensão do triângulo em subpixels. O recorte contra os quatro planos laterais é feito com uma banda de guarda de fator 3 em coordenadas normalizadas, o que limita as coordenadas de tela a aproximadamente três vezes as dimensões da tela e mantém todos os produtos dentro da faixa de um inteiro de 32 bits com folga. É essa garantia que autoriza o laço interno a ser aritmética inteira pura, sem divisão --- a propriedade que a Seção~\ref{sec:funcao-aresta} destaca na função de aresta.
+
+\section{Aritmética de Ponto Fixo}
+\label{sec:pontofixo}
+
+O tipo \texttt{fx16} implementa o formato Q16.16 descrito na Seção~\ref{sec:pontofixo-ref}: um inteiro de 32 bits com sinal, com os 16 bits inferiores representando a parte fracionária, o que dá faixa aproximada de $\pm 32.768$ e resolução de $1{,}5 \times 10^{-5}$. A multiplicação é feita em 64 bits antes do deslocamento, para que produtos intermediários não estourem; a divisão, simetricamente, promove o dividendo antes de deslocar.
+
+Três operações mereceram tratamento específico. A raiz quadrada, necessária à normalização de vetores, é implementada por raiz inteira restauradora sobre 64 bits, sem tabela e sem ponto flutuante. Os ângulos usam medida binária, em que a circunferência inteira corresponde à faixa de um inteiro de 16 bits sem sinal, de modo que a soma de ângulos nunca precisa de normalização --- o transbordo é a operação módulo $2\pi$. O seno é lido de uma tabela que cobre um quadrante com 1.024 entradas em Q1.15, construída em tempo de compilação por série de Taylor, com espelhamento de quadrante e interpolação linear entre entradas; o erro total resultante é de aproximadamente $6{,}2 \times 10^{-5}$, ou cerca de dois bits menos significativos.
+
+A adoção do ponto fixo revelou, em três pontos do \emph{pipeline}, operações cuja faixa de valores é incompatível com Q16.16: a conversão de profundidade, que manipula valores até 65.535; o cálculo de coordenadas baricêntricas, em que a área dobrada de um triângulo chega a $3 \times 10^{8}$; e a interpolação do recorte. Nos três casos a solução foi a mesma: expressar a operação como razão de inteiros, cujo resultado está em faixa segura, em vez de converter cada operando ao tipo escalar e depois dividir.
+
+\section{As Cenas-Teste}
+\label{sec:cenas-impl}
+
+As quatro cenas previstas na Seção~\ref{sec:cenas} foram construídas e reunidas em um registro único, que define para cada uma a malha, a trajetória de câmera, a rotação do modelo e a paleta de cores. Manter essa definição em um só lugar não é organização, é validade: se o visualizador do computador e o binário de medição descrevessem a mesma cena com parâmetros ligeiramente diferentes, a diferença apareceria nos resultados como se fosse efeito de fator.
+
+A cena \textsc{modelo} exigiu uma decisão de método. As malhas de bule de Newell disponíveis prontas têm de seis a doze mil triângulos, e reduzi-las à ordem de mil exigiria um algoritmo de simplificação por métrica de erro, cuja validação estaria fora do escopo. O bule, entretanto, não é originalmente uma malha: \textcite{newell1975} o publicou como 32 retalhos de Bézier bicúbicos, dos quais toda malha de bule é uma tesselação. O artefato parte, portanto, do dado original e tessela no nível desejado, obtendo 529 vértices e 992 triângulos --- e normais analíticas, extraídas do produto vetorial das derivadas parciais dos retalhos, e não aproximadas pela média das faces vizinhas. Essa última propriedade importa porque o fator \emph{sombreamento} compara sombreamento plano com o de Gouraud: com normais aproximadas, parte da diferença observada viria do erro da aproximação e não da técnica.
+
+\begin{table}[H]
+    \centering
+    \caption{Caracterização das quatro cenas-teste}
+    \label{tab:cenas-medidas}
+    \begin{tabular}{|l|r|r|r|r|}
+        \hline
+        \textbf{Cena} & \textbf{Triângulos} & \textbf{Descartados} & \textbf{Cobertura} & \textbf{Divergência} \\ \hline
+        \textsc{cubo}     & \phantom{00}12 & 50\% & 13,3\% & \phantom{00}0 px \\ \hline
+        \textsc{esfera}   & \phantom{0}396 & 66\% & 14,7\% & \phantom{00}0 px \\ \hline
+        \textsc{modelo}   & 992            & 54\% & 11,5\% & \phantom{0}69 px \\ \hline
+        \textsc{composta} & \phantom{0}48  & 50\% & 12,2\% & 181 px \\ \hline
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. Descartados: fração removida pelo \emph{backface culling}. Cobertura: fração dos 76.800 pixels ocupada pela cena. Divergência: pixels em que a imagem do algoritmo do pintor difere da do \emph{z-buffer}.}
+\end{table}
+
+A coluna de divergência antecipa um resultado do capítulo seguinte: nas cenas convexas o algoritmo do pintor produz imagem idêntica à do \emph{z-buffer}, e sua falha aparece justamente onde a teoria prevê --- no bule, na alça e no bico que passam sobre o bojo; na cena composta, entre objetos separados cuja ordenação por centróide é sensível à disposição. A cobertura de tela foi mantida entre 11\% e 15\% nas quatro cenas deliberadamente: com uma cena ocupando 4\% da tela e outra 15\%, o tempo de rasterização das duas não seria comparável, e a diferença entre cenas se confundiria com a diferença entre configurações.
+
+A trajetória de câmera é uma órbita cujo passo angular, expresso em medida binária, é de 128 unidades por quadro --- o que faz a volta completa fechar em exatamente 512 quadros, sem resto. A janela de coleta do aparato de medição é essa volta inteira.
+
+\section{Instrumentação e Aparato de Medição}
+\label{sec:harness}
+
+O binário de medição é o mesmo código da \emph{engine} com um laço externo distinto: ele executa um número fixo de quadros de aquecimento, que são descartados, coleta uma amostra por quadro ao longo de uma órbita completa e emite os dados em formato CSV pela porta serial. Cada amostra registra o tempo de desenho, o tempo de apresentação, os contadores geométricos do quadro e o contador de estouro do buffer de triângulos.
+
+Duas decisões de instrumentação merecem registro. A primeira é que a impressão de cada linha ocorre fora da região cronometrada: as duas parcelas do quadro são medidas pelo relógio interno do microcontrolador antes de a linha ser emitida, de modo que o custo da porta serial não entra em nenhuma métrica. Isso é possível porque a taxa de quadros é derivada do tempo por quadro, como a Seção~\ref{sec:variaveis} a define, e não do relógio de parede. A segunda é que o pico de memória é reportado em duas parcelas separadas --- o total estático, conhecido em tempo de compilação, e a maior redução observada no \emph{heap} --- pela razão discutida na Seção~\ref{sec:desvios}.
+
+A execução da campanha é automatizada. Para cada uma das combinações, o roteiro compila a \emph{engine} com as macros correspondentes, grava o binário no dispositivo, coleta as repetições reinicializando a placa entre elas, verifica que a configuração relatada pelo dispositivo é de fato a solicitada --- proteção contra dados de uma gravação anterior sendo rotulados como da nova --- e acrescenta os resultados aos arquivos de dados. A análise estatística é igualmente automatizada e emite as tabelas deste trabalho diretamente em \LaTeX, o que elimina a transcrição manual de números.
+
+\section{Verificação do Artefato}
+\label{sec:verificacao}
+
+A verificação combina quatro estratégias, todas automatizadas.
+
+\textbf{Testes unitários} cobrem as operações matemáticas isoladamente, incluindo propriedades que valem por construção --- que o seno seja ímpar, que a normalização de um vetor nulo não divida por zero, que a soma de ângulos binários não precise de normalização.
+
+\textbf{Testes de imagem de referência} comparam o quadro renderizado, pixel a pixel, com uma imagem versionada no repositório. É o que protege a validade da campanha: qualquer alteração acidental na malha ou na trajetória invalidaria comparações entre medições feitas antes e depois, e o teste falha antes que isso aconteça.
+
+\textbf{Testes diferenciais} confrontam variantes que devem produzir resultados equivalentes. Os dois rasterizadores são comparados sobre milhares de triângulos aleatórios; a renderização em uma única faixa é comparada com a renderização em quinze; e, em superfícies fechadas, o \emph{backface culling} ligado é comparado com o desligado --- que deve produzir imagem idêntica, já que toda face de trás está atrás de alguma face da frente. Esse último teste tem função dupla: foi ele que revelou que a orientação das faces da malha convertida estava invertida. O erro não causaria falha visível --- a \emph{engine} desenharia o interior do bule, em silêncio, com o \emph{backface culling} descartando exatamente as faces erradas.
+
+\textbf{Verificação de portabilidade por soma de verificação} é a validação mais direta da premissa do trabalho. O computador e o microcontrolador calculam o CRC-32 do mesmo quadro e imprimem o valor. Em aritmética Q16.16, a igualdade é exata e obrigatória, pois toda a aritmética é inteira e um inteiro de 32 bits é o mesmo em qualquer arquitetura; uma divergência ali seria defeito, não tolerância numérica. Em ponto flutuante, a igualdade é provável mas não garantida, porque a contração de multiplicação e soma em uma única instrução com arredondamento único é decidida por cada gerador de código.
+
+A suíte compreende 145 casos e mais de 114 mil verificações, e é executada a cada alteração.
+
+\section{Desvios em Relação ao Planejamento}
+\label{sec:desvios}
+
+Quatro decisões de implementação divergem do que o Capítulo~\ref{ch:proposta} previa, e são declaradas aqui.
+
+\textbf{Ambiente de compilação.} A Seção~\ref{sec:ferramentas} indica o ESP-IDF; a implementação utiliza o Arduino-ESP32 com a biblioteca TFT\_eSPI. O Arduino-ESP32 é um componente do próprio ESP-IDF: o compilador é o mesmo, o utilitário de gravação é o mesmo, e as duas fontes de instrumentação citadas naquela seção --- o temporizador interno e o monitor de \emph{heap} --- são acessadas pelas mesmas funções. A escolha reduziu o risco de integração com o painel, já validado nessa configuração. O custo é o acréscimo do ambiente de execução do Arduino ao tamanho do binário, o que afeta o valor absoluto da métrica correspondente, mas não as comparações entre configurações, que compartilham esse acréscimo.
+
+\textbf{Janela de medição em quadros, não em segundos.} A Seção~\ref{sec:protocolo} especifica cinco segundos de aquecimento e trinta de coleta. O aparato usa 128 quadros de aquecimento e 512 de coleta. A razão é que, com janelas de tempo, uma configuração rápida percorreria mais órbitas que uma lenta, e as duas seriam medidas sobre trechos diferentes da trajetória --- precisamente o que a Seção~\ref{sec:cenas} proíbe ao exigir trajetória idêntica entre configurações. Contadas em quadros, todas as configurações renderizam exatamente o mesmo conjunto de quadros, e o que varia é o tempo, que é o que se pretende medir.
+
+\textbf{Composição da métrica de memória.} A Seção~\ref{sec:variaveis} define o pico de SRAM como medido pelo monitor de \emph{heap} do ESP-IDF. A \emph{engine}, porém, não faz alocação dinâmica: todos os seus buffers são estáticos, por decisão de projeto alinhada à Seção~\ref{sec:embarcados}. O monitor de \emph{heap} responderia, portanto, por uma parcela quase constante entre configurações e deixaria de fora justamente o que varia. A métrica é reportada em duas parcelas --- o total estático, extraído do mapa de memória, e a maior redução observada no \emph{heap} --- e é a primeira que discrimina as configurações.
+
+\textbf{Desdobramento da métrica de tempo.} A Seção~\ref{sec:variaveis} prevê o tempo médio por quadro; o aparato registra separadamente o tempo de desenho e o de apresentação. A justificativa está na Seção~\ref{sec:faixas}: as duas parcelas têm naturezas distintas, competem pelo mesmo orçamento, e somá-las tornaria indistinguíveis duas situações que exigem correções opostas. O tempo total continua disponível como soma das parcelas, de modo que o desdobramento acrescenta informação sem retirar nenhuma.
+
+Registra-se ainda uma técnica avaliada e descartada com base em medição. O particionamento espacial dos triângulos por faixa (\emph{binning}), que evitaria percorrer a lista completa de triângulos a cada faixa, foi estimado em fração de milissegundo de ganho, contra aproximadamente 12~KB de memória estática para as listas --- na cena em que a memória é justamente o recurso escasso. A rejeição de triângulos por faixa é feita, em lugar disso, por comparação dos extremos verticais já calculados, cujo custo é desprezível.
 
 % ------------------------------------------------------------
 \chapter{Considerações Finais}

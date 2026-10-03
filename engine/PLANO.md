@@ -302,11 +302,11 @@ O mesmo `bench` roda no host: não gera números para o TCC (plataforma errada),
 | **F3** ✅ | `EdgeFunction` e `Scanline` sob o mesmo sink; baricêntricas e profundidade | Cubo sólido; imagem idêntica em ~4.000 triângulos aleatórios | concluída 29/08 |
 | **F4** ✅ | `PaintOrder` e `ZBuffer` sob o mesmo `Sink`; renderizador com políticas; `Config` | Ciclo de oclusão e interpenetração reproduzidos e quantificados; 104 testes | concluída 29/08 |
 | **F5** ✅ | Modelo de iluminação (eq. 2), `Flat`, `Gouraud`, esfera | Esfera sem facetas, medido; 118 testes | concluída 30/08 |
-| **F6** | Binning + bandas; contabilidade estática de memória | `static_assert` de orçamento passa nas 32 configurações | 08/10 – 14/10 |
+| **F6** ✅ | Contabilidade estática de memória; banda de 16; *binning* avaliado e **descartado** | `static_assert` de orçamento passa nas 128 combinações | concluída 07/09 |
 | **F7** ✅ | Backend ESP32 (TFT_eSPI/ST7789) + DMA com banda dupla | Cubo gira no display físico a 46 fps. **Marco de "validação mínima" da §4.8** | concluída 30/08 |
-| **F8** | Instrumentação, CSV por serial, `run_experiments.py` | Uma configuração roda ponta a ponta e produz CSV | 24/10 – 31/10 |
-| **F9** | Execução dos 32 × 4 experimentos | Dados coletados | 31/10 – 10/11 |
-| **F10** | `analyze.py`, estatística, tabelas LaTeX, Cap. 5 e 6 | Documento fechado | 10/11 – 20/11 |
+| **F8** ✅ | Cenas de OBJ, modo *bench*, CSV por serial, `run_experiments.py`, `analyze.py` | Uma configuração roda ponta a ponta e produz CSV | concluída 07/09 |
+| **F9** | Execução dos 32 × 4 × 3 experimentos | Dados coletados | pronta para rodar |
+| **F10** | Capítulos de desenvolvimento, resultados e conclusão | Documento fechado | 10/11 – 20/11 |
 
 Ordem escolhida por uma razão: **F3 antes de F4 e F5.** Rasterizar é o núcleo. Um rasterizador correto com cor chapada já permite validar visibilidade e sombreamento; o contrário não é verdade. E `EdgeFunction` vem antes de `Scanline` por ser mais robusta a casos degenerados — serve de referência para depurar a outra.
 
@@ -734,6 +734,186 @@ são verificadas headless, com comparação exata de imagem, no host.
 > todas as 32 configurações. Sendo constante, ela **comprime as diferenças
 > relativas** entre configurações. Vale medi-la em separado antes da campanha,
 > para que os percentuais reportados sejam sobre o trabalho que de fato varia.
+
+### F6 — a memória, contada em vez de estimada
+
+O portão desta fase era um `static_assert` de orçamento que passasse nas 32
+configurações. Ele passa — e o caminho até ele mudou três decisões.
+
+**O limite real não era o que o F7 mediu.** O F7 registrou "maior bloco livre de
+heap: 110.580 B" e daí se deduziu um teto de ~195 KB. Errado, e a cena-modelo
+revelou: o linker recusou com `region dram0_0_seg overflowed by 50592 bytes`. O
+que limita não é o heap, é o **segmento estático**, cujo tamanho está escrito no
+`memory.ld` do framework:
+
+    dram0_0_seg = 0x2c200 - 0xdb5c = 124.580 B
+    runtime do Arduino + TFT_eSPI    22.180 B  (medido, compilando a cena mínima)
+    disponível para a engine        102.400 B
+
+O heap vive **acima** da marca de 176 KB da DRAM, fora deste segmento — por isso
+os 110 KB livres não contradiziam nada. O `static_assert` agora usa 102.400 B, e
+uma configuração que não caiba falha com mensagem em vez de falhar no linker.
+
+**48% do `ScreenTri` era código morto.** É o único array que cresce com a cena —
+um por triângulo visível, 992 na cena-modelo. Ele carregava dois campos que
+nenhuma das 32 configurações lê:
+
+| Campo | Por que existia | Por que saiu |
+|---|---|---|
+| `normal[3]` | sombreamento de Phong | Phong está fora do escopo (§4.2); flat e Gouraud avaliam a eq. 2 no estágio de vértices e interpolam **intensidade** |
+| `inv_w[3]` | correção perspectiva de atributos | é exigência da texturização (§2.4.2), também fora do escopo (§4.2) |
+
+100 B → 52 B por triângulo. Na cena-modelo, 99.200 B → 51.584 B: **47 KB**, a
+diferença entre caber e não caber. As imagens golden saíram bit a bit idênticas
+depois da remoção, que é a prova de que os campos eram mesmo mortos.
+
+**A altura da banda caiu de 40 para 16, e a medição diz que sai barato.** Mesmo
+com o `ScreenTri` enxuto, a cena-modelo com z-buffer só cabe com banda ≤ 19.
+Medido no host sobre uma órbita completa (512 quadros):
+
+| Banda | Bandas/quadro | Setups/quadro | Desenho | Relativo |
+|---|---|---|---|---|
+| 240 (quadro inteiro) | 1 | 459 | 0,170 ms | 1,00× |
+| 40 | 6 | 525 | 0,106 ms | 0,62× |
+| 16 | 15 | 625 | 0,113 ms | **0,66×** |
+| 8 | 30 | 781 | 0,121 ms | 0,71× |
+
+Duas leituras, e a primeira é contraintuitiva: **o quadro inteiro é o pior caso,
+não o melhor** — a banda cabe na cache e um framebuffer de 150 KB não. A segunda:
+descer de 40 para 16 custa 6,6% de desenho e devolve 38 KB de SRAM.
+
+**O *binning* foi medido e descartado.** A proposta era listas de triângulos por
+banda, para que `draw_band` não varresse a cena inteira 15 vezes. Os números:
+992 triângulos × 15 bandas = 14.880 rejeições baratas por quadro, das quais 625
+viram setup de verdade. A rejeição usa só `min_y`/`max_y`, já calculados. O custo
+estimado é de fração de milissegundo, contra ~12 KB de SRAM para as listas — na
+cena onde a SRAM é justamente o recurso escasso. **Fica registrado como avaliado
+e rejeitado com medição**, não como pendência, e vira nota do Cap. 6.
+
+**O z-buffer só existe quando a política o exige.** O `main` do alvo declarava
+`g_depth` incondicionalmente. Isso não é desperdício: é **erro de medição**. O
+pico de SRAM é a métrica 3 do §4.5.2, e os 10 KB do buffer de profundidade são
+exatamente a diferença que o fator "Visibilidade" deve mostrar. Reservado nos
+dois casos, a métrica seria idêntica nas duas variantes e a comparação central do
+trabalho não mediria nada. Confirmado no alvo: cena-modelo com z-buffer 117.180 B
+de RAM contra 106.936 B com paint order.
+
+### F8 — as quatro cenas e o aparato de medição
+
+**A cena-modelo é o bule de Newell, tesselado a partir dos retalhos originais.**
+O §4.6 pede ~1.000 triângulos; as malhas de bule que circulam prontas têm de
+6.000 a 12.000, e reduzi-las exigiria simplificação por métrica de erro — um
+algoritmo a mais para justificar. Mas o bule **não é originalmente uma malha**:
+Newell o publicou em 1975 como 32 retalhos de Bézier bicúbicos, e toda malha de
+bule é uma tesselação deles. `tools/teapot2obj.py` tessela no nível pedido:
+
+    nível 4  ->  529 vértices, 992 triângulos
+
+Normais **analíticas**, do produto vetorial das derivadas parciais — não a média
+das faces vizinhas. Importa porque o fator "Sombreamento" compara flat contra
+Gouraud: com normais aproximadas, parte da diferença medida viria do erro da
+aproximação, e não da técnica (R6).
+
+**Um erro que só a verificação pegou.** A primeira versão orientou os triângulos
+pela normal analítica, e o resultado saiu **invertido** — o sinal de
+`dP/du × dP/dv` depende de qual parâmetro o dado original chama de *u*, uma
+convenção arbitrária. A engine não teria quebrado: desenharia o **interior** do
+bule, em silêncio, e o backface culling descartaria exatamente as faces erradas.
+Pego por dois testes: a normal no ápice da tampa, que só pode ser (0, +1, 0), e
+saiu (0, −1, 0); e o **volume com sinal** da malha, que é positivo se e somente se
+as faces estão anti-horárias vistas de fora — critério que não depende de
+parametrização nenhuma, e que é o que o conversor usa agora.
+
+O teste golden fecha a porta em definitivo: **numa superfície fechada, ligar o
+backface culling não pode mudar a imagem**. Medido: 17 pixels em 76.800 (0,02%),
+que são as aberturas reais do bule — a ponta do bico e a junção da tampa. Com a
+orientação invertida, a divergência seria a silhueta inteira.
+
+**As quatro cenas, medidas:**
+
+| Cena | Tris | Cortados | Cobertura | Divergência do pintor |
+|---|---|---|---|---|
+| cubo | 12 | 50% | 13,3% | 0 px |
+| esfera | 396 | 66% | 14,7% | 0 px |
+| modelo (bule) | 992 | 54% | 11,5% | 69 px (0,09%) |
+| composta | 48 | 50% | 12,2% | 181 px (0,24%) |
+
+A divergência do pintor é a coluna que vai para o Cap. 5: o z-buffer é a
+referência de correção, e a diferença é o erro do algoritmo do pintor naquela
+cena. O bule erra na alça e no bico passando sobre o bojo; a cena composta erra
+mais, porque são objetos separados cuja ordem por centróide é sensível à
+disposição. A cobertura de tela é mantida entre 11% e 15% nas quatro de
+propósito: com uma cena a 4% e outra a 15%, o tempo de rasterização das duas não
+seria comparável.
+
+**A órbita fecha em 512 quadros exatos.** O passo da câmera passou a ser 128
+unidades de ângulo binário (0,703125°) em vez de "0,7 graus": 65536/128 = 512 sem
+resto. A janela de coleta do harness é essa volta inteira, de modo que toda
+configuração é medida sobre exatamente a mesma trajetória completa.
+
+**O protocolo conta QUADROS, não segundos.** O §4.7 especifica 5 s de aquecimento
+e 30 s de coleta. Com janelas de tempo, uma configuração rápida percorreria mais
+órbitas que uma lenta e as duas seriam medidas sobre trechos diferentes da
+trajetória — o que o §4.6 proíbe ao exigir trajetória idêntica. O harness usa 128
+quadros de aquecimento (¼ de volta, descartados) e 512 de coleta (uma volta):
+toda configuração renderiza o **mesmo** conjunto de quadros, e o que varia é o
+tempo, que é o que se mede. **É um desvio do texto que serve à intenção do
+texto** — e precisa ser declarado no Cap. 4.
+
+**A impressão fica fora da região cronometrada.** As duas parcelas do quadro são
+medidas pelo relógio interno antes de a linha ser impressa, então o custo da
+serial não entra em nenhuma métrica. A taxa de quadros do §4.5.2 é derivada do
+tempo por quadro, não do relógio de parede — que é o que torna isso possível.
+
+**Validação ponta a ponta, no hardware.** Cena-modelo, configuração de
+referência (float, função de aresta, z-buffer, flat, culling ligado):
+
+    38,0 fps · desenho 18,55 ms · apresentação 7,78 ms
+    0,0% dos quadros acima de 33 ms · estático 95.000 B · flash 331.840 B
+    512 quadros coletados, cortados variando de 512 a 544 ao longo da órbita
+
+**A premissa do projeto virou número.** A afirmação de que a engine não sabe onde
+está rodando é verificável, e agora está verificada: host e alvo calculam o CRC-32
+do mesmo quadro e imprimem o valor. Cena-modelo, 8 quadros:
+
+| Quadro | Mac (arm64, clang) | ESP32 (Xtensa, GCC 8.4) |
+|---|---|---|
+| 0 | `8390C9F8` | `8390C9F8` |
+| 1 | `D5ADB2E1` | `D5ADB2E1` |
+| ... | (8 quadros) | idênticos |
+
+Bate nas **duas** aritméticas. Em Q16.16 a igualdade era obrigatória — inteiro de
+32 bits é o mesmo em qualquer arquitetura, e divergência ali seria bug. Em
+`float` era apenas provável: nada garante que dois back-ends contraiam `a*b + c`
+numa instrução fundida da mesma forma (o Xtensa tem MADD.S, o arm64 tem FMADD).
+Bateu mesmo assim, nos 8 quadros.
+
+O modo é um binário separado (`-D E3D_CHECKSUM`): varrer 77 mil bytes por quadro
+dentro da região cronometrada contaminaria a medição.
+
+**O `analyze.py` foi validado com dados sintéticos de efeito conhecido** antes de
+existir dado real: injetados fx16 1,6×, culling 1,5×, Gouraud 1,25×, z-buffer
+1,15× e scanline 1,1×, o script recuperou exatamente essa ordem de η². As tabelas
+saem em LaTeX no formato das Normas UTP, prontas para `\input`.
+
+**A variabilidade entre repetições foi medida, e é de 0,01%.** Com 41
+combinações já repetidas na campanha, nenhuma reproduziu bit a bit — mas a
+diferença média entre duas execuções da mesma configuração é de **2,35 µs**, com
+máximo de 21 µs, sobre tempos de desenho da ordem de 19.000 µs. Isso é 0,012%.
+
+Para comparação, a variação ENTRE QUADROS de uma mesma execução é de 17,7 a
+19,2 ms (8,7%), e vem da órbita — que é idêntica em todas as configurações e
+portanto se cancela na comparação. A consequência prática: qualquer efeito maior
+que 0,01% vai dar significativo, e o desvio padrão entre repetições não é a
+medida de incerteza relevante. O que separa uma configuração de outra é o
+tamanho do efeito.
+
+> **Um achado que muda como o Cap. 5 deve ser escrito.** Nos dados sintéticos, os
+> valores de F ficaram na casa de 10⁵ e todo termo deu p < 0,001. Não é artefato
+> do sintético: é o que acontece quando o alvo é determinístico e a variância
+> entre repetições é quase nula. **Significância estatística vai ser trivial neste
+> experimento; o que discrimina é o tamanho de efeito.** Por isso o η² é coluna
+> obrigatória em toda tabela, e a discussão deve ser conduzida por ele.
 
 ### Definição de "pronto" por módulo
 

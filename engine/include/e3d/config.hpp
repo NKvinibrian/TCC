@@ -13,6 +13,10 @@
 // como base de comparação nos testes diferenciais.
 #pragma once
 
+// fixed.hpp entra aqui, e não só onde fx16 é usado, porque este arquivo é quem
+// NOMEIA os níveis do fator "Aritmética": compilar com -D E3D_SCALAR=::e3d::fx16
+// tem de bastar, sem exigir que cada app lembre de incluir o tipo antes.
+#include "e3d/math/fixed.hpp"
 #include "e3d/math/scalar.hpp"
 #include "e3d/raster/edge_function.hpp"
 #include "e3d/raster/scanline.hpp"
@@ -47,10 +51,32 @@
 #endif
 
 // ---- Variável de controle: altura da banda ---------------------------------
-// Não é fator do experimento (documento, §4.5.3). Igual à altura da tela recai
-// no caso de quadro inteiro.
+// Não é fator do experimento (documento, §4.5.3), e é mantida igual nas 32
+// configurações e nas 4 cenas. Igual à altura da tela recai no caso de quadro
+// inteiro.
+//
+// O VALOR 16 SAI DE UM LIMITE DE LINKER, e a medição mostra que sai barato.
+// O segmento estático do ESP32 (dram0_0_seg) tem 124.580 B, dos quais o runtime
+// do Arduino já ocupa ~22 KB: restam 102.400 B para os buffers da engine. Na
+// configuração mais pesada — cena-modelo com z-buffer — o custo é
+//
+//     2 x 320 x H x 2 B  (bandas, duplas por causa do DMA)
+//   +     320 x H x 2 B  (z-buffer)
+//   +            64.280  (vértices e triângulos da cena-modelo)
+//
+// que só cabe com H <= 19. Medido no host, sobre uma órbita completa da
+// cena-modelo (512 quadros):
+//
+//     banda 240 (quadro inteiro)   0,170 ms    1,00x
+//     banda  40                    0,106 ms    0,62x
+//     banda  16                    0,113 ms    0,66x
+//
+// Duas leituras. A primeira: o quadro inteiro é o PIOR caso, não o melhor — a
+// banda cabe na cache e o framebuffer de 150 KB não. A segunda: descer de 40
+// para 16 custa 6,6% de tempo de desenho, em troca de 38 KB de SRAM. É o que
+// torna a cena de ~1.000 triângulos viável no alvo.
 #ifndef E3D_BAND_H
-#define E3D_BAND_H 40
+#define E3D_BAND_H 16
 #endif
 
 namespace e3d {

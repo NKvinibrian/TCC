@@ -1,0 +1,24 @@
+\begin{table}[H]
+    \centering
+    \caption{Desempenho das 32 configurações na cena MODELO}
+    \label{tab:desc-modelo}
+    {\footnotesize
+    \begin{tabular}{|l|l|l|l|l|r|r|r|r|r|}
+        \hline
+        \textbf{Arit.} & \textbf{Rast.} & \textbf{Visib.} & \textbf{Somb.} & \textbf{Cull} & \textbf{ms} & \textbf{DP} & \textbf{FPS} & \textbf{SRAM (KB)} & \textbf{Flash (KB)} \\ \hline
+        \texttt{float} & função de aresta & \emph{paint order} & \emph{flat} & ligado & 16.45 & 0.00 & 60.8 & 82.8 & 324 \\ \hline
+        \texttt{float} & função de aresta & \emph{paint order} & \emph{flat} & desligado & 20.47 & 0.00 & 48.9 & 82.8 & 324 \\ \hline
+        \texttt{float} & função de aresta & \emph{paint order} & Gouraud & ligado & 24.53 & 0.00 & 40.8 & 82.8 & 324 \\ \hline
+        \texttt{float} & função de aresta & \emph{z-buffer} & \emph{flat} & ligado & 26.33 & 0.00 & 38.0 & 92.8 & 324 \\ \hline
+        \texttt{float} & função de aresta & \emph{z-buffer} & Gouraud & ligado & 27.89 & 0.00 & 35.9 & 92.8 & 324 \\ \hline
+        \texttt{float} & \emph{scanline} & \emph{z-buffer} & \emph{flat} & ligado & 28.67 & 0.00 & 34.9 & 92.8 & 324 \\ \hline
+        \texttt{float} & função de aresta & \emph{paint order} & Gouraud & desligado & 39.25 & nan & 25.5 & 82.8 & 324 \\ \hline
+        \texttt{float} & função de aresta & \emph{z-buffer} & \emph{flat} & desligado & 41.82 & 0.00 & 23.9 & 92.8 & 324 \\ \hline
+        \texttt{float} & função de aresta & \emph{z-buffer} & Gouraud & desligado & 43.65 & 0.00 & 22.9 & 92.8 & 324 \\ \hline
+        \texttt{float} & \emph{scanline} & \emph{z-buffer} & \emph{flat} & desligado & 47.64 & 0.00 & 21.0 & 92.8 & 324 \\ \hline
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor.}
+\end{table}

@@ -16,6 +16,27 @@
 
 namespace e3d::dev {
 
+// Converte um sinal (-1, 0, +1) na coordenada correspondente.
+//
+// EXISTE POR CAUSA DE UM LIMITE DO COMPILADOR DO ALVO, e vale explicar. As
+// malhas abaixo eram descritas por arrays locais de `Vec3<S>` dentro de funções
+// `constexpr`. O clang aceita; o GCC 8.4 do toolchain Xtensa recusa ler um
+// elemento de array local de tipo CLASSE durante avaliação constexpr:
+//
+//   error: accessing value of '* & p' through a 'Vec3<fx16>' glvalue
+//          in a constant expression
+//
+// O erro só aparece com S = fx16, que é classe — com `float` os mesmos arrays
+// passam, o que fez o problema ficar invisível até a primeira compilação de
+// ponto fixo PARA O ALVO. Descrever a geometria por tabelas de tipo fundamental
+// e converter aqui passa nos dois compiladores, mantém tudo em .rodata e produz
+// exatamente os mesmos vértices.
+template <class S>
+constexpr S from_sign(int sinal, S magnitude) noexcept {
+    return sinal > 0 ? magnitude : (sinal < 0 ? -magnitude : ScalarTraits<S>::zero());
+}
+
+
 // 24 vértices e não 8: cada face precisa da própria normal para que as faces do
 // cubo permaneçam planas sob sombreamento de Gouraud (documento, §2.3.2 —
 // "em modelos cujas faces devem permanecer planas, mantém-se a normal por
@@ -31,33 +52,38 @@ template <class S>
 constexpr CubeData<S> make_cube(S half) noexcept {
     const S h = half;
     const S o = ScalarTraits<S>::one();
-    const S z = ScalarTraits<S>::zero();
 
     CubeData<S> d{};
 
     // Seis faces, cada uma com 4 vértices em sentido anti-horário vistos DE
     // FORA — a convenção que faz face_normal() apontar para fora e o backface
-    // culling funcionar sem sinal invertido.
-    const Vec3<S> n[6] = {{z, z, o}, {z, z, -o}, {o, z, z}, {-o, z, z}, {z, o, z}, {z, -o, z}};
+    // culling funcionar sem sinal invertido. Tabelas de sinal, e não de Vec3:
+    // ver from_sign() acima.
+    constexpr signed char kN[6][3] = {{0, 0, 1},  {0, 0, -1}, {1, 0, 0},
+                                      {-1, 0, 0}, {0, 1, 0},  {0, -1, 0}};
 
-    const Vec3<S> p[6][4] = {
+    constexpr signed char kP[6][4][3] = {
         // +Z (frente)
-        {{-h, -h, h}, {h, -h, h}, {h, h, h}, {-h, h, h}},
+        {{-1, -1, 1}, {1, -1, 1}, {1, 1, 1}, {-1, 1, 1}},
         // -Z (trás)
-        {{h, -h, -h}, {-h, -h, -h}, {-h, h, -h}, {h, h, -h}},
+        {{1, -1, -1}, {-1, -1, -1}, {-1, 1, -1}, {1, 1, -1}},
         // +X (direita)
-        {{h, -h, h}, {h, -h, -h}, {h, h, -h}, {h, h, h}},
+        {{1, -1, 1}, {1, -1, -1}, {1, 1, -1}, {1, 1, 1}},
         // -X (esquerda)
-        {{-h, -h, -h}, {-h, -h, h}, {-h, h, h}, {-h, h, -h}},
+        {{-1, -1, -1}, {-1, -1, 1}, {-1, 1, 1}, {-1, 1, -1}},
         // +Y (topo)
-        {{-h, h, h}, {h, h, h}, {h, h, -h}, {-h, h, -h}},
+        {{-1, 1, 1}, {1, 1, 1}, {1, 1, -1}, {-1, 1, -1}},
         // -Y (base)
-        {{-h, -h, -h}, {h, -h, -h}, {h, -h, h}, {-h, -h, h}},
+        {{-1, -1, -1}, {1, -1, -1}, {1, -1, 1}, {-1, -1, 1}},
     };
 
     for (int f = 0; f < 6; ++f) {
         for (int v = 0; v < 4; ++v) {
-            d.vertices[f * 4 + v] = Vertex<S>{p[f][v], n[f]};
+            d.vertices[f * 4 + v] = Vertex<S>{
+                {from_sign<S>(kP[f][v][0], h), from_sign<S>(kP[f][v][1], h),
+                 from_sign<S>(kP[f][v][2], h)},
+                {from_sign<S>(kN[f][0], o), from_sign<S>(kN[f][1], o),
+                 from_sign<S>(kN[f][2], o)}};
         }
         // Quadrilátero -> dois triângulos, mantendo o sentido anti-horário.
         const std::uint16_t base = static_cast<std::uint16_t>(f * 4);
@@ -302,21 +328,19 @@ struct SceneData {
 template <class S>
 constexpr SceneData<S> make_composite() noexcept {
     SceneData<S> d{};
-    const S      z = ScalarTraits<S>::zero();
 
     // Quatro cubos em profundidades diferentes, deslocados no plano da tela.
-    const Vec3<S> offset[4] = {
-        {-ScalarTraits<S>::from_int(1), z, ScalarTraits<S>::from_int(1)},
-        {ScalarTraits<S>::from_int(1), z, -ScalarTraits<S>::from_int(1)},
-        {z, ScalarTraits<S>::from_int(1), z},
-        {z, -ScalarTraits<S>::from_int(1), ScalarTraits<S>::from_int(2)},
-    };
+    // Deslocamentos em inteiros, pelo mesmo motivo do cubo (ver from_sign).
+    constexpr signed char kOff[4][3] = {{-1, 0, 1}, {1, 0, -1}, {0, 1, 0}, {0, -1, 2}};
 
     constexpr auto cube = make_cube<S>(ScalarTraits<S>::from_float(0.75f));
 
     for (int c = 0; c < 4; ++c) {
+        const Vec3<S> offset{ScalarTraits<S>::from_int(kOff[c][0]),
+                             ScalarTraits<S>::from_int(kOff[c][1]),
+                             ScalarTraits<S>::from_int(kOff[c][2])};
         for (int v = 0; v < 24; ++v) {
-            d.vertices[c * 24 + v].pos    = cube.vertices[v].pos + offset[c];
+            d.vertices[c * 24 + v].pos    = cube.vertices[v].pos + offset;
             d.vertices[c * 24 + v].normal = cube.vertices[v].normal;
         }
         for (int i = 0; i < 36; ++i)

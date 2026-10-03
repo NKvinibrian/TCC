@@ -2565,6 +2565,8 @@
     <bcf:citekey order="96" intorder="1">wohlin2012</bcf:citekey>
     <bcf:citekey order="97" intorder="1">wohlin2012</bcf:citekey>
     <bcf:citekey order="98" intorder="1">wohlin2012</bcf:citekey>
+    <bcf:citekey order="99" intorder="1">newell1975</bcf:citekey>
+    <bcf:citekey order="100" intorder="1">newell1975</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">

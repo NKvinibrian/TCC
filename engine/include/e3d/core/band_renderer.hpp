@@ -7,7 +7,9 @@
 //                           enquanto a faixa n+1 é rasterizada. Sobrepor
 //                           transferência e cômputo é o que salva o quadro.
 //   Risco 2 (SRAM)          framebuffer e z-buffer passam a custar w*band_h em
-//                           vez de w*h. A 320x40: 25 KB cada, contra 150 KB.
+//                           vez de w*h. A 320x16: 10 KB cada, contra 150 KB —
+//                           e 150 KB não existem no alvo (o segmento estático
+//                           inteiro tem 124.580 B).
 //
 // Com band_height == altura da tela recai em quadro inteiro, e é assim que o
 // backend SDL roda. O mesmo código serve aos dois casos: nenhuma variante do

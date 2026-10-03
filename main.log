@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  13 JUN 2026 20:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  7 SEP 2026 18:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1650,6 +1650,21 @@ Overfull \hbox (3.58653pt too wide) detected at line 11
 \T1/ptm/m/n/12 FIGURA 10 ^^U  
  []
 
+
+Overfull \hbox (3.58653pt too wide) detected at line 12
+\T1/ptm/m/n/12 FIGURA 11 ^^U  
+ []
+
+
+Overfull \hbox (3.58653pt too wide) detected at line 13
+\T1/ptm/m/n/12 FIGURA 12 ^^U  
+ []
+
+
+Overfull \hbox (3.58653pt too wide) detected at line 14
+\T1/ptm/m/n/12 FIGURA 13 ^^U  
+ []
+
 )
 
 [4
@@ -1678,7 +1693,7 @@ Overfull \hbox (3.58653pt too wide) detected at line 11
 ]
 
 [11]
-<figuras/pineda_fig1.png, id=270, 936.49875pt x 599.23875pt>
+<figuras/pineda_fig1.png, id=312, 936.49875pt x 599.23875pt>
 File: figuras/pineda_fig1.png Graphic file (type png)
 <use figuras/pineda_fig1.png>
 Package pdftex.def Info: figuras/pineda_fig1.png  used on input line 464.
@@ -1686,7 +1701,7 @@ Package pdftex.def Info: figuras/pineda_fig1.png  used on input line 464.
 
 
 [12]
-<figuras/pineda_fig3.png, id=286, 942.52126pt x 582.175pt>
+<figuras/pineda_fig3.png, id=329, 942.52126pt x 582.175pt>
 File: figuras/pineda_fig3.png Graphic file (type png)
 <use figuras/pineda_fig3.png>
 Package pdftex.def Info: figuras/pineda_fig3.png  used on input line 478.
@@ -1740,7 +1755,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 [27
 
 ]
-Overfull \hbox (13.79713pt too wide) in paragraph at lines 1006--1016
+Overfull \hbox (13.79713pt too wide) in paragraph at lines 1007--1017
  [][] 
  []
 
@@ -1762,17 +1777,45 @@ Overfull \hbox (13.79713pt too wide) in paragraph at lines 1006--1016
 
 [34]
 
-[35]
+[35] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2024/09/23 1.10c listings language file
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2024/09/23 1.10c listings language file
+)
+(/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
+)
 
 [36
 
 ]
 
-[37
+[37]
+
+[38]
+
+[39]
+
+[40]
+
+[41]
+
+[42]
+
+[43]
+
+[44]
+
+[45
 
 ]
 
-[38]
+[46
+
+]
+
+[47]
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
@@ -1792,11 +1835,11 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 41689 strings out of 473190
- 765743 string characters out of 5715800
- 1772367 words of memory out of 5000000
- 63825 multiletter control sequences out of 15000+600000
- 623904 words of font info for 324 fonts, out of 8000000 for 9000
+ 42059 strings out of 473190
+ 770488 string characters out of 5715800
+ 1787584 words of memory out of 5000000
+ 64102 multiletter control sequences out of 15000+600000
+ 626406 words of font info for 348 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,13n,107p,1520b,4312s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
@@ -1814,15 +1857,16 @@ ive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive
 25/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/202
 5/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2025/
 texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2
-025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texm
-f-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fon
-ts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/
-urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/
-utmri8a.pfb>
-Output written on main.pdf (39 pages, 429979 bytes).
+025/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2025/texm
+f-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/f
+onts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
+/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
+s/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.
+pfb>
+Output written on main.pdf (48 pages, 475750 bytes).
 PDF statistics:
- 929 PDF objects out of 1000 (max. 8388607)
- 837 compressed objects within 9 object streams
- 177 named destinations out of 1000 (max. 500000)
- 56263 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 1124 PDF objects out of 1200 (max. 8388607)
+ 1019 compressed objects within 11 object streams
+ 231 named destinations out of 1000 (max. 500000)
+ 56887 words of extra memory for PDF output out of 61914 (max. 10000000)
 

@@ -35,13 +35,19 @@
 namespace e3d {
 
 // Vértice em clip space com os atributos que precisam ser interpolados quando o
-// recorte cria vértices novos. A normal entra aqui porque o sombreamento de
-// Gouraud (F5) a interpola; acrescentar cor depois é acrescentar um campo aqui
-// e uma linha em lerp().
+// recorte cria vértices novos. Acrescentar cor depois é acrescentar um campo
+// aqui e uma linha em lerp().
+//
+// A NORMAL NÃO ESTÁ AQUI, e a ausência é deliberada: as duas variantes de
+// sombreamento do experimento (§4.2) avaliam a eq. 2 no estágio de vértices e
+// interpolam INTENSIDADE, nunca a normal. Só o sombreamento de Phong precisaria
+// da normal por pixel, e ele está fora do escopo. Carregá-la custaria três
+// interpolações por vértice criado aqui e 36 bytes por triângulo no buffer de
+// tela — o que, na cena de ~1.000 triângulos, é a diferença entre caber e não
+// caber na SRAM do ESP32.
 template <class S>
 struct ClipVertex {
     Vec4<S> pos;        // clip space
-    Vec3<S> normal;     // espaço de câmera
     // Intensidade luminosa já avaliada. A iluminação acontece no estágio de
     // vértices, nunca por pixel: tanto o sombreamento plano quanto o de Gouraud
     // avaliam a eq. 2 por triângulo ou por vértice (documento, §2.3), e o que
@@ -65,9 +71,6 @@ constexpr ClipVertex<S> lerp(const ClipVertex<S>& a, const ClipVertex<S>& b, S t
     return ClipVertex<S>{
         {a.pos.x + (b.pos.x - a.pos.x) * t, a.pos.y + (b.pos.y - a.pos.y) * t,
          a.pos.z + (b.pos.z - a.pos.z) * t, a.pos.w + (b.pos.w - a.pos.w) * t},
-        {a.normal.x + (b.normal.x - a.normal.x) * t,
-         a.normal.y + (b.normal.y - a.normal.y) * t,
-         a.normal.z + (b.normal.z - a.normal.z) * t},
         a.intensity + (b.intensity - a.intensity) * t};
 }
 

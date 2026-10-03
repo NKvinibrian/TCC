@@ -1,0 +1,22 @@
+\begin{table}[H]
+    \centering
+    \caption{Uso de memória por cena e política de visibilidade}
+    \label{tab:memoria}
+    {\footnotesize
+    \begin{tabular}{|l|l|r|r|r|r|}
+        \hline
+        \textbf{Cena} & \textbf{Visibilidade} & \textbf{Estático (KB)} & \textbf{Pico de heap (KB)} & \textbf{RAM total (KB)} & \textbf{Flash (KB)} \\ \hline
+        COMPOSTA & \emph{paint order} & 24,7 & 7,3 & 46,3 & 309 \\ \hline
+        COMPOSTA & \emph{z-buffer} & 34,7 & 7,3 & 56,3 & 309 \\ \hline
+        CUBO & \emph{paint order} & 21,2 & 7,3 & 42,8 & 307 \\ \hline
+        CUBO & \emph{z-buffer} & 31,2 & 7,3 & 52,8 & 307 \\ \hline
+        ESFERA & \emph{paint order} & 45,6 & 7,3 & 67,3 & 314 \\ \hline
+        ESFERA & \emph{z-buffer} & 55,6 & 7,3 & 77,3 & 314 \\ \hline
+        MODELO & \emph{paint order} & 82,8 & 7,3 & 104,4 & 324 \\ \hline
+        MODELO & \emph{z-buffer} & 92,8 & 7,3 & 114,4 & 324 \\ \hline
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor.}
+\end{table}

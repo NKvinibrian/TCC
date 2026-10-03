@@ -153,6 +153,7 @@ if(E3D_BUILD_TESTS)
         tests/golden/test_golden_solid.cpp
         tests/golden/test_golden_visibility.cpp
         tests/golden/test_golden_shading.cpp
+        tests/golden/test_golden_scenes.cpp
         tests/golden/test_golden_fixed.cpp
     )
     target_include_directories(e3d_tests PRIVATE tests)
