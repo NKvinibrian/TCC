@@ -381,6 +381,39 @@
 \listoftabelas*
 \cleardoublepage
 
+% ---- Lista de abreviaturas e siglas (UTP, p.41): ordem alfabética ----
+% Só as siglas do texto; unidades (KB, MHz), nomes de produto e rótulos de pino
+% ficam de fora.
+\renewcommand{\listadesiglasname}{Lista de Abreviaturas e Siglas}
+\begin{siglas}
+    \item[ANOVA] Análise de variância (\emph{Analysis of Variance})
+    \item[API] Interface de programação de aplicações (\emph{Application Programming Interface})
+    \item[ASCII] Código padrão americano para intercâmbio de informação (\emph{American Standard Code for Information Interchange})
+    \item[CPU] Unidade central de processamento (\emph{Central Processing Unit})
+    \item[CRC] Verificação cíclica de redundância (\emph{Cyclic Redundancy Check})
+    \item[CSV] Valores separados por vírgula (\emph{Comma-Separated Values})
+    \item[DMA] Acesso direto à memória (\emph{Direct Memory Access})
+    \item[DRAM] Memória dinâmica de acesso aleatório (\emph{Dynamic Random Access Memory})
+    \item[DSR] \emph{Design Science Research}
+    \item[ESP-IDF] \emph{Espressif IoT Development Framework}
+    \item[FPS] Quadros por segundo (\emph{Frames Per Second})
+    \item[FPU] Unidade de ponto flutuante (\emph{Floating-Point Unit})
+    \item[GPIO] Entrada e saída de propósito geral (\emph{General-Purpose Input/Output})
+    \item[GPU] Unidade de processamento gráfico (\emph{Graphics Processing Unit})
+    \item[IoT] Internet das Coisas (\emph{Internet of Things})
+    \item[MCU] Microcontrolador (\emph{Microcontroller Unit})
+    \item[PC] Computador pessoal (\emph{Personal Computer})
+    \item[PG] Projeto de Graduação
+    \item[PSRAM] Memória pseudoestática de acesso aleatório (\emph{Pseudo-Static Random Access Memory})
+    \item[RAM] Memória de acesso aleatório (\emph{Random Access Memory})
+    \item[ROM] Memória somente de leitura (\emph{Read-Only Memory})
+    \item[SDL] \emph{Simple DirectMedia Layer}
+    \item[SPI] Interface serial de periféricos (\emph{Serial Peripheral Interface})
+    \item[SRAM] Memória estática de acesso aleatório (\emph{Static Random Access Memory})
+    \item[UTP] Universidade Tuiuti do Paraná
+    \item[VRAM] Memória de vídeo (\emph{Video Random Access Memory})
+\end{siglas}
+
 % ---- Sumário ----
 \pdfbookmark[0]{\contentsname}{toc}
 \tableofcontents*
@@ -861,7 +894,7 @@ Quando a relação entre o tamanho do triângulo na tela e o tamanho da textura 
 
 A combinação de filtragem bilinear com \emph{mipmapping} --- conhecida como \emph{filtragem trilinear} \cite[p.~187]{gambetta2021} --- é o padrão em GPUs modernas, mas seu custo é frequentemente proibitivo em \emph{hardware} embarcado.
 
-No contexto deste trabalho, a texturização representa um custo significativo em três frentes: armazenamento (uma textura $64 \times 64$ a 16~bits por \emph{texel} ocupa 8~KB de memória, e \emph{mipmaps} adicionam outros $\sim$33\%); divisão por pixel para correção perspectiva; e busca aleatória em memória para cada \emph{texel}, que prejudica o aproveitamento de \emph{cache}. A decisão entre suportar texturas, em que nível de qualidade e com qual estratégia de armazenamento (SRAM interna, PSRAM externa via SPI ou \emph{flash} ROM) é, portanto, um dos principais compromissos de projeto a serem definidos na fase de implementação.
+No contexto deste trabalho, a texturização representa um custo significativo em três frentes: armazenamento (uma textura $64 \times 64$ a 16~bits por \emph{texel} ocupa 8~KB de memória, e \emph{mipmaps} adicionam outros $\sim$33\%); divisão por pixel para correção perspectiva; e busca aleatória em memória para cada \emph{texel}, que prejudica o aproveitamento de \emph{cache}. A decisão entre suportar texturas, em que nível de qualidade e com qual estratégia de armazenamento (SRAM interna, PSRAM externa via SPI ou \emph{flash} ROM) é, portanto, um dos principais compromissos de projeto da área; neste trabalho, ela foi resolvida pela exclusão da texturização do escopo da implementação, pelas razões da Seção~\ref{sec:arquitetura}.
 
 % ---------------------------------------------
 \section{Matemática para Computação Gráfica}
@@ -1072,7 +1105,7 @@ O \emph{backface culling} consiste em descartar, antes da rasterização, os tri
     \label{eq:backface}
 \end{equation}
 
-Em malhas fechadas, espera-se que o \emph{backface culling} reduza significativamente o número de triângulos submetidos às etapas subsequentes do \emph{pipeline}, sem impacto perceptível na qualidade visual final, uma vez que as faces descartadas jamais seriam visíveis sobre objetos fechados; essa redução será medida experimentalmente neste trabalho.
+Em malhas fechadas, espera-se que o \emph{backface culling} reduza significativamente o número de triângulos submetidos às etapas subsequentes do \emph{pipeline}, sem impacto perceptível na qualidade visual final, uma vez que as faces descartadas jamais seriam visíveis sobre objetos fechados; essa redução é medida experimentalmente neste trabalho (Capítulo~\ref{ch:resultados}).
 
 \subsection{Acesso à memória \estr{cache-friendly}}
 

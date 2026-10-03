@@ -98,12 +98,16 @@ def config_curta(r):
 
 
 def tabela_latex(caminho, titulo, rotulo, colunas, linhas, alinhamento, nota=None,
-                 grupos=None, fonte="O autor"):
+                 grupos=None, fonte="O autor", colsep=None):
     """Tabela no formato das Normas UTP: título acima, fonte abaixo em 10 pt,
-    só traços horizontais. `grupos` insere \\midrule antes das linhas indicadas."""
+    só traços horizontais. `grupos` insere \\midrule antes das linhas indicadas;
+    `colsep` estreita o espaço entre colunas de uma tabela larga."""
     grupos = set(grupos or [])
     L = ["\\begin{tabela}[H]", "    \\centering", f"    \\caption{{{titulo}}}",
-         f"    \\label{{{rotulo}}}", "    {\\footnotesize",
+         f"    \\label{{{rotulo}}}", "    {\\footnotesize"]
+    if colsep:
+        L.append(f"    \\setlength{{\\tabcolsep}}{{{colsep}}}")
+    L += [
          f"    \\begin{{tabular}}{{{alinhamento}}}", "        \\toprule",
          "        " + " & ".join(f"\\textbf{{{c}}}" for c in colunas) + " \\\\",
          "        \\midrule"]
@@ -302,7 +306,7 @@ def main():
     tabela_latex(SAIDA / "efeitos.tex",
                  "Efeito principal de cada fator sobre o tempo por quadro",
                  "tab:efeitos", ["Fator", "Mudança de nível"] + [nome_cena(c) for c in cenas],
-                 linhas, "ll" + "r" * len(cenas),
+                 linhas, "ll" + "r" * len(cenas), colsep="4pt",
                  nota="Variação percentual do tempo médio por quadro ao trocar o nível de "
                       "referência pelo alternativo, sobre as 16 configurações de cada "
                       "nível; entre parênteses, $\\eta^2$ do efeito principal (\\%).")

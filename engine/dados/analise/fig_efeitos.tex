@@ -1,41 +1,41 @@
 % gerado por tools/analyze.py — não editar
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=5 by 1, horizontal sep=0.35cm, y descriptions at=edge left},
-    width=3.6cm, height=5.6cm, ymin=0, ymax=48, xmin=-0.35, xmax=1.35,
+    width=3.6cm, height=5.6cm, ymin=0, ymax=51, xmin=-0.35, xmax=1.35,
     xtick={0,1}, ylabel={tempo por quadro (ms)}, ylabel style={font=\footnotesize},
     tick label style={font=\scriptsize}, title style={font=\footnotesize},
     every axis plot/.append style={thick, mark size=1.8pt},
     /pgf/number format/use comma]
 \nextgroupplot[title={Visibilidade}, xticklabels={{\emph{z-buf.}},{pintor}}]
-\addplot[mark=square*] coordinates {(0,32.172) (1,19.509)};
-\addplot[mark=*] coordinates {(0,37.272) (1,22.280)};
-\addplot[mark=triangle*] coordinates {(0,38.380) (1,22.119)};
+\addplot[mark=square*] coordinates {(0,32.576) (1,19.509)};
+\addplot[mark=*] coordinates {(0,38.584) (1,22.280)};
+\addplot[mark=triangle*] coordinates {(0,38.703) (1,22.119)};
 \addplot[mark=diamond*] coordinates {(0,30.001) (1,19.855)};
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \nextgroupplot[title={Rasterização}, xticklabels={{aresta},{\emph{scanl.}}}]
-\addplot[mark=square*] coordinates {(0,29.394) (1,26.894)};
-\addplot[mark=*] coordinates {(0,31.943) (1,37.203)};
-\addplot[mark=triangle*] coordinates {(0,32.642) (1,38.638)};
+\addplot[mark=square*] coordinates {(0,29.901) (1,26.894)};
+\addplot[mark=*] coordinates {(0,33.770) (1,37.203)};
+\addplot[mark=triangle*] coordinates {(0,33.201) (1,38.638)};
 \addplot[mark=diamond*] coordinates {(0,27.023) (1,28.494)};
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \nextgroupplot[title={Sombreamento}, xticklabels={{plano},{Gour.}}]
-\addplot[mark=square*] coordinates {(0,26.777) (1,31.224)};
-\addplot[mark=*] coordinates {(0,32.541) (1,34.533)};
-\addplot[mark=triangle*] coordinates {(0,33.682) (1,35.643)};
+\addplot[mark=square*] coordinates {(0,26.777) (1,31.954)};
+\addplot[mark=*] coordinates {(0,32.541) (1,37.249)};
+\addplot[mark=triangle*] coordinates {(0,33.682) (1,36.451)};
 \addplot[mark=diamond*] coordinates {(0,26.721) (1,28.579)};
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \nextgroupplot[title={Aritmética}, xticklabels={{\texttt{float}},{Q16.16}}]
-\addplot[mark=square*] coordinates {(0,26.089) (1,39.791)};
-\addplot[mark=*] coordinates {(0,31.413) (1,43.535)};
-\addplot[mark=triangle*] coordinates {(0,32.801) (1,42.814)};
+\addplot[mark=square*] coordinates {(0,26.089) (1,40.380)};
+\addplot[mark=*] coordinates {(0,31.413) (1,45.966)};
+\addplot[mark=triangle*] coordinates {(0,32.801) (1,43.520)};
 \addplot[mark=diamond*] coordinates {(0,25.975) (1,35.903)};
 \addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \nextgroupplot[legend to name=leg:efeitos, legend columns=4, legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=0.4cm}}, title={\emph{Culling}}, xticklabels={{lig.},{desl.}}]
-\addplot[mark=square*] coordinates {(0,24.072) (1,33.890)};
+\addplot[mark=square*] coordinates {(0,24.948) (1,33.890)};
 \addlegendentry{Cubo}
-\addplot[mark=*] coordinates {(0,25.846) (1,40.808)};
+\addplot[mark=*] coordinates {(0,29.253) (1,40.808)};
 \addlegendentry{Esfera}
-\addplot[mark=triangle*] coordinates {(0,26.872) (1,42.396)};
+\addplot[mark=triangle*] coordinates {(0,27.916) (1,42.396)};
 \addlegendentry{Modelo}
 \addplot[mark=diamond*] coordinates {(0,22.350) (1,32.579)};
 \addlegendentry{Composta}
