@@ -329,12 +329,12 @@ def main():
         res = [num(100 * eta[c].loc["Residual", "eta2"], 4) if c in eta else "--" for c in cenas]
         linhas.append(["Resíduo (entre repetições)"] + res)
         tabela_latex(SAIDA / "anova.tex",
-                     "Proporção da variação do tempo por quadro explicada por cada termo "
-                     "da ANOVA fatorial ($\\eta^2$, \\%)",
+                     "Fração da variação do tempo por quadro explicada por cada termo "
+                     "da ANOVA fatorial",
                      "tab:anova", ["Termo"] + [nome_cena(c) for c in cenas],
                      linhas, "l" + "r" * len(cenas),
-                     nota="Termos com $\\eta^2 \\geq 1\\%$ em alguma cena. Todos os termos "
-                          "listados têm $p < 0{,}001$.")
+                     nota="Valores de $\\eta^2$, em \\%. Termos com $\\eta^2 \\geq 1\\%$ em alguma "
+                          "cena; todos os termos listados têm $p < 0{,}001$.")
 
     # ---------------------------------------------------------------------------
     # 4. Memória e tamanho do binário

@@ -8,68 +8,52 @@ Contexto do projeto para agentes de IA e colaboradores.
 - **Orientador:** Prof. Chauã Queirolo
 - **Instituição:** Universidade Tuiuti do Paraná (UTP)
 - **Curso:** Ciência da Computação
-- **Disciplina atual:** Projeto de Graduação I (PG I)
+- **Disciplina atual:** Projeto de Graduação II (PG II) — 2º semestre de 2026
 - **Tema:** Desenvolvimento de uma engine 3D baseada em rasterização por software para sistemas embarcados, com foco no ESP32
 
 ## Prazos
 
-| Data | Etapa |
-|---|---|
-| ~~21/03~~ | Proposta entregue (OK) |
-| **09/05** | Checkpoint PG I — entrega do documento escrito |
-| 13/06 | Entrega final PG I |
+O cronograma institucional em `Documentos/` é o de 2026-1. Pelo Quadro de cronograma do `main.tex`, o PG II tem checkpoint por volta da semana 11 (outubro/2026: metodologia e implementação documentadas) e entrega para banca na semana 16 (fim de novembro/2026), seguida de apresentação oral (15–20 min) e arguição. Após a banca: correções em até 7 dias e Apêndice CC4 (autorização de publicação). Confirmar as datas exatas de 2026-2 com o curso.
 
 ## Estrutura de arquivos
 
 ```
 TCC/
-├── main.tex              ← documento LaTeX principal (ÚNICO arquivo a editar)
+├── main.tex              ← documento LaTeX principal
 ├── referencias.bib       ← referências em BibLaTeX
 ├── main.pdf              ← saída compilada
-├── CLAUDE.md             ← este arquivo
-└── Documentos/
-    ├── guia_TCC1.md                      ← guia interno de conteúdo (montado pelo autor)
-    └── NormasTecnicasTuiuti-Ed-4.pdf     ← normas oficiais UTP (151 páginas)
+├── checa_inicio_linha.sh ← lista linhas do PDF que começam com símbolo/número
+├── figuras/              ← figuras externas (Pineda, traduzidas)
+├── Documentos/           ← normas UTP, guia, cronograma, PDF corrigido pelo orientador
+└── engine/               ← o artefato (C++17), ver engine/README.md e engine/PLANO.md
+    ├── dados/            ← CSVs da campanha; dados/analise/ é GERADO (não editar à mão)
+    └── tools/            ← run_experiments.py, analyze.py, imagens.py
 ```
 
-Os demais arquivos na raiz (`main.aux`, `main.bcf`, `main.log`, etc.) são artefatos de compilação — podem ser regenerados.
+Os demais arquivos na raiz (`main.aux`, `main.bcf`, `main.log`, etc.) são artefatos de compilação.
 
 ## Como compilar
 
-TinyTeX com biber. Da raiz do projeto:
+No macOS (MacTeX em `/Library/TeX/texbin`), da raiz do projeto:
 
 ```bash
-export PATH="/home/vinicius/.TinyTeX/bin/x86_64-linux:$PATH"
 latexmk -pdf main.tex
 ```
 
-Para limpar e recompilar do zero:
+As tabelas e gráficos do Cap. 6 e do Apêndice B vêm de `engine/dados/analise/` por `\input`. Para regenerá-los:
 
 ```bash
-latexmk -C main.tex && latexmk -pdf main.tex
+engine/tools/.venv/bin/python engine/tools/analyze.py   # tabelas e gráficos (pgfplots)
+python3 engine/tools/imagens.py                         # figuras de qualidade (PNG)
 ```
-
-O pacote `courier` foi instalado manualmente via `tlmgr install courier` — é dependência do `listings` para pseudocódigo.
 
 ## Estrutura do documento
 
-Ordem final (ABNT/UTP):
-
-1. Capa
-2. Folha de rosto
-3. Resumo + palavras-chave (PT)
-4. Abstract + keywords (EN)
-5. Lista de ilustrações
-6. Sumário
-7. **Capítulo 1** — Introdução
-8. **Capítulo 2** — Fundamentação Teórica (5 seções)
-   - 2.1 Computação Gráfica Tridimensional
-   - 2.2 Rasterização por Software (inclui Paint Order)
-   - 2.3 Matemática para Computação Gráfica
-   - 2.4 Sistemas Embarcados
-   - 2.5 Otimização para Hardware Limitado (inclui backface culling)
-9. **Capítulo 3** — Trabalhos Relacionados (5 trabalhos + quadro comparativo)
-10. Referências
+1. Capa, folha de rosto, **folha de aprovação** (exigida para banca, UTP p.33–34)
+2. Resumo, Abstract, Listas de Figuras, de Quadros e de **Tabelas**, Sumário
+3. Cap. 1 Introdução · Cap. 2 Fundamentação Teórica · Cap. 3 Trabalhos Relacionados
+4. Cap. 4 Metodologia · Cap. 5 Desenvolvimento do Artefato · **Cap. 6 Resultados e Discussão** · Cap. 7 Considerações Finais
+5. Referências · Apêndice A (compilação e reprodução) · Apêndice B (resultados por configuração)
 
 ## Normas UTP aplicadas
 
@@ -81,46 +65,38 @@ O documento segue a 4ª edição das Normas Técnicas UTP (2024). Principais dec
 - **Parágrafo:** recuo de 1,25 cm (p.17)
 - **Paginação:** Times 10pt, canto superior direito, visível a partir da Introdução (p.17)
 - **Títulos:** mesmo tamanho do corpo (12pt); chapter negrito + MAIÚSCULAS; section MAIÚSCULAS sem negrito; subsection inicial maiúscula sem negrito (p.16)
-- **Capa:** UNIVERSIDADE, AUTOR, TÍTULO, CIDADE, ANO — todos em MAIÚSCULAS + negrito + 12pt (p.29)
-- **Folha de rosto:** igual à capa, mais nota explicativa a 8 cm da margem esquerda, Times 10, espaçamento simples, sem negrito, contendo o orientador (p.31)
+- **Capa / folha de rosto / folha de aprovação:** p.29, p.31, p.33–34
 - **Palavras-chave:** separadas por ponto-e-vírgula, finalizadas por ponto (p.36)
-- **Figuras:** identificação acima (`Figura N – Título`), fonte abaixo em Times 10 (p.20–22)
-- **Tabelas:** mesmas regras das figuras (p.24–25)
-- **Referências:** centralizado, 12pt negrito; entradas em ordem alfabética, espaçamento simples, linha em branco entre entradas (p.64)
+- **Figuras:** identificação acima (`Figura N – Título`), fonte abaixo em Times 10, e chamada no texto pelo número (p.20–22)
+- **Tabela × Quadro (p.24–26):** dados com tratamento estatístico vão em **Tabela** (ambiente `tabela`, só traços horizontais: `\toprule`/`\midrule`/`\bottomrule`, sem bordas laterais); características e relações sem cálculo vão em **Quadro** (ambiente `table`, contorno completo)
+- **Referências:** centralizado, 12pt negrito; ordem alfabética, espaçamento simples (p.64)
 - **Citações:** sistema autor-data (p.52)
+
+### Exigências tipográficas do orientador (correção do PG I)
+
+- Nenhuma linha começando com símbolo ou número: unir com `~` à palavra anterior (`de~33~ms`, `quadro~---`, `Seção~\ref{}`, `pixel~\cite{}`). Conferir com `bash checa_inicio_linha.sh main.pdf` (acentos iniciais e listas numeradas são falsos positivos).
+- Não deixar espaço em branco sobrando no fim de página; evitar linhas órfãs e viúvas.
+- Rótulos de figuras traduzidos para o português.
+- Nomes de cena em fonte normal (Cubo, Esfera, Modelo, Composta), não em versalete.
+- "este trabalho" em vez de "o presente trabalho".
 
 ### Customizações no main.tex que forçam conformidade
 
-O `abntex2` por padrão **não** está em conformidade com a UTP — é mais próximo da ABNT genérica. As diferenças estão corrigidas no preâmbulo do `main.tex`, no bloco "Conformidade UTP":
-
-- `\ABNTEX*fontsize` forçado a `\normalsize` para todos os níveis (default é `\Large`/`\large`)
-- `\ABNTEXsectionfont`, `\ABNTEXsubsectionfont`, `\ABNTEXsubsubsectionfont` redefinidos para `\normalfont` (remove negrito)
-- `\cftsectionfont` etc. idem no sumário
-- `pagestyle` `abntheadings` e `plain` redefinidos para mostrar apenas o número da página (sem cabeçalho "Capítulo X")
-- `\makeheadrule{...}{\textwidth}{0pt}` remove a régua horizontal
-- `\imprimircapa` e `\folhaderostocontent` reescritos para refletir o layout UTP
-- `hyperref` com `hidelinks` (sem molduras coloridas em links internos)
-
-Qualquer mudança nessa região precisa ser checada contra o PDF renderizado (e, idealmente, contra o PDF das normas em `Documentos/NormasTecnicasTuiuti-Ed-4.pdf`).
+O `abntex2` por padrão **não** está em conformidade com a UTP. As diferenças estão corrigidas no preâmbulo do `main.tex`: tamanhos e pesos de título, sumário, cabeçalho só com número de página, capa e folha de rosto reescritas, `hidelinks`, `\urlstyle{same}`, penalidades de órfãs/viúvas, o float `tabela` (pacote `newfloat`) e a folha de aprovação (`\imprimirfolhadeaprovacaoUTP`). Atenção: `\imprimirfolhaderosto*` lê um argumento obrigatório — mantenha o `{}` explícito.
 
 ## Decisões de conteúdo relevantes
 
-- **Algoritmo do Pintor (Paint Order) em vez de z-buffer:** escolhido para economizar ~150 KB de SRAM no ESP32 (resolução 320×240, 16 bits/pixel). Limitação conhecida — falha em triângulos que se intersectam ou formam ciclos de oclusão — é aceita e declarada no texto; cenas-alvo são objetos convexos simples.
-- **Aritmética de ponto fixo Q16.16:** adotada para permitir operação em MCUs sem FPU ou com FPU lenta.
-- **Backface culling:** apresentado como técnica e descrito como expectativa a ser **medida experimentalmente** em PG II. A autocitação `wiggers2026` (artigo não publicado) foi **removida** por correção da banca (Prof. Angela) — não usar trabalho do próprio autor não publicado como evidência consolidada.
-- **Plataforma-alvo:** ESP32. Arduino UNO é mencionado apenas como contraste (limite inferior de restrição).
-
-## Pendências
-
-- `referencias.bib`: a entrada `wiggers2026` foi **removida** (autocitação não publicada, vetada pela banca). Resolvido.
-- Conteúdo do Capítulo 1 (Introdução) e demais capítulos podem ser expandidos — a versão atual cumpre o mínimo exigido pelo guia para o checkpoint, mas não há limite superior.
-- Elementos opcionais **não** incluídos (a norma os permite, não exige): dedicatória, agradecimentos, epígrafe.
+- **Desenho experimental: 5 fatores, 32 configurações** (visibilidade, rasterização, sombreamento, aritmética, backface culling) × 4 cenas × 3 repetições. O orientador sugeriu reduzir o escopo no PG I e a versão corrigida chegou a fixar Q16.16; em 03/10/2026 o autor decidiu manter a aritmética como fator complementar, porque a implementação já estava pronta e o ESP32 tem FPU (Q16.16 mede ~40% mais lento).
+- **Correção da normal da face em Q16.16 (03/10/2026):** a métrica de qualidade visual revelou que o produto vetorial truncado a Q16.16 estragava a normal de triângulos pequenos (bule com sombreamento plano). `face_normal` ganhou sobrecarga fx16 em 64 bits; os binários float saíram idênticos; as execuções fx16 anteriores estão em `engine/dados/descartado_fx16_pre_correcao/`.
+- **Qualidade visual** é medida no computador (`e3d_qualidade`), porque host e ESP32 produzem o mesmo quadro bit a bit (CRC).
+- **Backface culling e algoritmo do pintor:** o pintor é exato em objetos convexos só com culling ligado. A autocitação `wiggers2026` foi removida por correção da banca — não usar trabalho do próprio autor não publicado como evidência.
+- **kim2006 foi removida** (não verificável); a base de ponto fixo é `pulli2007`, e o ganho da FPU na Espressif é `spagnolo2025`.
 
 ## Ao trabalhar neste projeto
 
-- **Nunca edite o PDF diretamente** — sempre via `main.tex`, depois recompile.
-- **Antes de alterar formatação,** consulte as páginas da norma listadas acima. O arquivo `Documentos/NormasTecnicasTuiuti-Ed-4.pdf` é a fonte autoritativa.
-- **Antes de alterar conteúdo técnico,** consulte `Documentos/guia_TCC1.md` — é o roteiro de assuntos que o autor montou com base na orientação.
+- **Nunca edite o PDF nem `engine/dados/analise/` à mão** — sempre via `main.tex` ou os scripts, depois recompile.
+- **Não altere o código da engine durante uma campanha de medição:** o `run_experiments.py` recompila a partir da árvore de trabalho a cada configuração. Para experimentar, use um `git worktree`.
+- **Antes de alterar formatação,** consulte a norma em `Documentos/NormasTecnicasTuiuti-Ed-4.pdf`.
 - **Texto em português brasileiro.** Usar `\emph{}` para termos em inglês (engine, software, pipeline, etc.).
-- **Para figuras novas:** preferir TikZ a imagens externas (mantém o projeto autocontido).
-- **Após qualquer edição em main.tex,** recompilar com `latexmk -pdf main.tex` e conferir visualmente. Zero warnings de refs/citações pendentes é a meta.
+- **Para figuras novas:** preferir TikZ/pgfplots a imagens externas.
+- **Após qualquer edição em main.tex,** recompilar e conferir: zero avisos de referência, citação ou overfull é a meta.

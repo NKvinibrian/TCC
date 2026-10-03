@@ -44,6 +44,33 @@ binário de medição (documento, §4.7). Por isso são dois executáveis:
 ./build/e3d_demo_fixed   # Q16.16
 ```
 
+### Qualidade visual
+
+```bash
+./build/e3d_qualidade dados/qualidade.csv          # 32 configurações x 4 cenas, órbita completa
+./build/e3d_qualidade --dump 3 84 /tmp/composta    # imagens de diagnóstico de um quadro
+```
+
+Compara cada configuração, quadro a quadro, com a referência de mesmo
+sombreamento (z-buffer, função de aresta, float, culling ligado). Conta como
+divergência forte a diferença de mais de um degrau em algum canal do RGB565.
+Roda no host porque host e ESP32 produzem o mesmo quadro bit a bit (verificado
+por CRC, `-D E3D_CHECKSUM` no alvo e `--crc` no viewer).
+
+## Campanha e análise
+
+```bash
+python3 tools/run_experiments.py --listar               # o que falta medir
+python3 tools/run_experiments.py --reps 3               # campanha (retoma sozinha)
+python3 tools/run_experiments.py --controle --filtro raster=edge --reps 1
+tools/.venv/bin/python tools/analyze.py                 # tabelas e gráficos LaTeX
+python3 tools/imagens.py                                # figuras de qualidade
+```
+
+A porta serial é detectada sozinha (`/dev/cu.usbserial-*`). Não altere o código
+da engine com uma campanha em curso: cada configuração é recompilada a partir da
+árvore de trabalho.
+
 `--frames` faz o viewer imprimir tempo de desenho e tempo de apresentação
 separadamente. As duas parcelas competem pelo mesmo orçamento de 33 ms no ESP32
 e precisam ser lidas em separado — ver PLANO.md, risco 1.
@@ -60,6 +87,7 @@ e precisam ser lidas em separado — ver PLANO.md, risco 1.
 | `backends/headless/` | Sem janela; base dos testes golden e do CI |
 | `backends/esp32/` | Display ST7789 por TFT_eSPI com DMA, relógio do `esp_timer` |
 | `apps/demo/` | Viewer interativo |
+| `apps/qualidade/` | Métrica de qualidade visual (divergência contra a referência) |
 | `esp32/` | Projeto PlatformIO do alvo (consome as mesmas fontes) |
 | `assets/` | Cenas em OBJ ASCII, fonte dos cabeçalhos gerados |
 | `tools/` | Conversores de malha, executor da campanha, análise estatística |

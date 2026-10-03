@@ -677,7 +677,7 @@ I_P = I_A + \sum_{i=1}^{n} I_i \left[ \max(0,\, \mathbf{N} \cdot \mathbf{L}_i) +
 \label{eq:illum}
 \end{equation}
 
-A operação $\max(0,\,\cdot)$ é necessária porque produtos escalares negativos correspondem a ângulos superiores a 90$^\circ$, situações nas quais a fonte está atrás da superfície ou o reflexo aponta para fora da câmera; ignorar esses casos evita contribuições fisicamente sem sentido sobre $I_P$ \cite{shirley2009}.
+A operação $\max(0,\,\cdot)$ é necessária porque produtos escalares negativos correspondem a ângulos superiores a 90$^\circ$, situações nas quais a fonte está atrás da superfície ou o reflexo aponta para fora da câmera; ignorar esses casos evita contribuições fisicamente sem sentido sobre $I_P$~\cite{shirley2009}.
 
 A diferença entre as três técnicas de sombreamento descritas a seguir está em \emph{onde} a Equação~\ref{eq:illum} é avaliada e em \emph{como} o resultado é propagado para o restante do triângulo, conforme ilustra a Figura~\ref{fig:shading}.
 
@@ -726,7 +726,7 @@ A técnica mais simples consiste em avaliar a iluminação uma única vez por tr
 
 \subsection{Sombreamento de Gouraud}
 
-\textcite{gouraud1971} propôs uma melhoria substancial: avaliar a Equação~\ref{eq:illum} apenas nos três vértices do triângulo e interpolar linearmente os três valores ao longo da superfície, atribuindo a cada pixel a iluminação resultante. O custo passa a ser três avaliações por triângulo, mais a interpolação --- equivalente à interpolação de um atributo escalar adicional em cada pixel \cite[p.~165--168]{gambetta2021}.
+\textcite{gouraud1971} propôs uma melhoria substancial: avaliar a Equação~\ref{eq:illum} apenas nos três vértices do triângulo e interpolar linearmente os três valores ao longo da superfície, atribuindo a cada pixel a iluminação resultante. O custo passa a ser três avaliações por triângulo, mais a interpolação --- equivalente à interpolação de um atributo escalar adicional em cada pixel~\cite[p.~165--168]{gambetta2021}.
 
 Para que essa interpolação produza superfícies aparentemente curvas, é necessário associar a cada vértice uma normal que represente a curvatura da superfície subjacente, e não a normal do triângulo plano em que ele se encontra \cite[p.~167]{gambetta2021}. Em modelos cujas faces devem permanecer planas, como cubos, mantém-se a normal por triângulo.
 
@@ -1300,9 +1300,9 @@ O Projeto de Graduação II organiza-se, conforme o calendário institucional do
     {\footnotesize FONTE: O autor.}
 \end{table}
 
-O cronograma alinhava-se aos marcos institucionais do Projeto de Graduação II: a implementação e a documentação da metodologia concluíam-se a tempo do \emph{checkpoint} intermediário~(em torno da semana~11), e os resultados, as discussões e as conclusões ficavam prontos para a entrega à banca (semana~16). O cronograma indicava apenas a quinzena em que cada atividade se tornava foco principal, assumindo execução em paralelo sempre que possível. Os experimentos (quinzena 11--12) só começariam após a validação mínima do artefato na quinzena 9--10 --- isto é, após verificar que a \emph{engine} renderiza corretamente uma cena simples ---, o que reduz o risco de medir sobre implementação incorreta. Riscos previstos --- aquisição do \emph{display}, problemas de \emph{toolchain} ou cenas que excedam a memória --- eram mitigados pela modularidade: se uma variante falhasse, a análise prosseguiria com as demais.
+O cronograma alinhava-se aos marcos institucionais do Projeto de Graduação II: a implementação e a documentação da metodologia concluíam-se a tempo do \emph{checkpoint} intermediário~(em torno da semana~11), e os resultados, as discussões e as conclusões ficavam prontos para a entrega à banca (semana~16). O cronograma indicava apenas a quinzena em que cada atividade se tornava foco principal, assumindo execução em paralelo sempre que possível. Os experimentos (quinzena 11--12) só começariam após a validação mínima do artefato na quinzena~9--10~--- isto é, após verificar que a \emph{engine} renderiza corretamente uma cena simples ---, o que reduz o risco de medir sobre implementação incorreta. Riscos previstos --- aquisição do \emph{display}, problemas de \emph{toolchain} ou cenas que excedam a memória --- eram mitigados pela modularidade: se uma variante falhasse, a análise prosseguiria com as demais.
 
-Na execução, a implementação adiantou-se ao previsto. As atividades das quinzenas 1 a~10, inclusive a validação mínima no dispositivo, concluíram-se na primeira quinzena de setembro, e a campanha experimental começou antes do \emph{checkpoint}. Nenhuma variante precisou ser abandonada; a folga obtida é o que permitiu executar o desenho fatorial completo, com os cinco fatores, sem recorrer ao desenho fracionado admitido na Seção~\ref{sec:variaveis}.
+Na execução, a implementação adiantou-se ao previsto. As atividades das quinzenas~1 a~10, inclusive a validação mínima no dispositivo, concluíram-se na primeira quinzena de setembro, e a campanha experimental começou antes do \emph{checkpoint}. Nenhuma variante precisou ser abandonada; a folga obtida é o que permitiu executar o desenho fatorial completo, com os cinco fatores, sem recorrer ao desenho fracionado admitido na Seção~\ref{sec:variaveis}.
 
 % ------------------------------------------------------------
 \chapter{Desenvolvimento do Artefato}
@@ -1402,7 +1402,7 @@ Um \emph{framebuffer} de quadro inteiro a $320\times240$ com 16 bits por pixel o
 
 \subsection{Barramento}
 
-A segunda restrição só se tornou visível porque as duas parcelas do tempo de quadro --- o desenho e a transferência --- são medidas separadamente. A primeira medição no alvo, com transferência bloqueante, produziu 15,8~ms de desenho e 18,0~ms de transferência: 54\% do orçamento de quadro era barramento, e não computação. O valor de 18,0~ms mostrou-se rigorosamente constante entre quadros, o que confirma tratar-se do custo de transferir 153.600 bytes a 80~MHz, e não de variação de cena.
+A segunda restrição só se tornou visível porque as duas parcelas do tempo de quadro~--- o desenho e a transferência~--- são medidas separadamente. A primeira medição no alvo, com transferência bloqueante, produziu 15,8~ms de desenho e 18,0~ms de transferência: 54\% do orçamento de quadro era barramento, e não computação. O valor de 18,0~ms mostrou-se rigorosamente constante entre quadros, o que confirma tratar-se do custo de transferir 153.600 bytes a 80~MHz, e não de variação de cena.
 
 Somadas em um único número, as duas parcelas dariam 33,8~ms por quadro, e a leitura natural seria que a \emph{engine} está no limite do orçamento. A leitura correta é outra: a \emph{engine} usava 15,8~ms e o barramento, 18,0. A separação das métricas, portanto, não é detalhe de instrumentação --- é o que permite distinguir uma hipótese da outra, e é o que apontou a correção.
 
@@ -1433,7 +1433,7 @@ A altura da faixa é variável de controle, mantida idêntica nas 32 configuraç
 
 \begin{tabela}[H]
     \centering
-    \caption{Custo de desenho em função da altura da faixa (cena Modelo, 512 quadros)}
+    \caption{Custo de desenho em função da altura da faixa na cena Modelo}
     \label{tab:faixa}
     {\footnotesize
     \begin{tabular}{rrrrr}
@@ -1449,10 +1449,10 @@ A altura da faixa é variável de controle, mantida idêntica nas 32 configuraç
     }
 
     \vspace{2pt}
-    {\footnotesize FONTE: O autor. Medido no computador de desenvolvimento; preparações: triângulos preparados para rasterização por quadro, somados sobre as faixas.}
+    {\footnotesize FONTE: O autor. Medido no computador de desenvolvimento, sobre os 512 quadros da órbita; preparações: triângulos preparados para rasterização por quadro, somados sobre as faixas.}
 \end{tabela}
 
-O resultado contraria a expectativa: o quadro inteiro é o caso mais lento, não o mais rápido. A explicação é a hierarquia de memória --- uma faixa de 10 a 25~KB permanece em \emph{cache} durante toda a sua rasterização, enquanto um \emph{framebuffer} de 150~KB não. A redução de 40 para 16 linhas custa 6,6\% de tempo de desenho e devolve 38~KB de memória estática, o que é o que viabiliza a cena de aproximadamente mil triângulos no alvo.
+O resultado contraria a expectativa: o quadro inteiro é o caso mais lento, não o mais rápido. A explicação é a hierarquia de memória --- uma faixa de 10 a 25~KB permanece em \emph{cache} durante toda a sua rasterização, enquanto um \emph{framebuffer} de 150~KB não. A redução de~40 para~16 linhas custa 6,6\% de tempo de desenho e devolve 38~KB de memória estática, o que é o que viabiliza a cena de aproximadamente mil triângulos no alvo.
 
 \section{O Contrato de Rasterização}
 \label{sec:contrato}
@@ -1470,14 +1470,14 @@ O tipo \texttt{fx16} implementa o formato Q16.16 descrito na Seção~\ref{sec:po
 
 Três operações mereceram tratamento específico. A raiz quadrada, necessária à normalização de vetores, é implementada por raiz inteira restauradora sobre 64 bits, sem tabela e sem ponto flutuante. Os ângulos usam medida binária, em que a circunferência inteira corresponde à faixa de um inteiro de 16 bits sem sinal, de modo que a soma de ângulos nunca precisa de normalização --- o transbordo é a operação módulo $2\pi$. O seno é lido de uma tabela que cobre um quadrante com 1.024 entradas em Q1.15, construída em tempo de compilação por série de Taylor, com espelhamento de quadrante e interpolação linear entre entradas; o erro total resultante é de aproximadamente $6{,}2 \times 10^{-5}$, ou cerca de dois bits menos significativos.
 
-A adoção do ponto fixo revelou, em três pontos do \emph{pipeline}, operações cuja faixa de valores é incompatível com Q16.16: a conversão de profundidade, que manipula valores até 65.535; o cálculo de coordenadas baricêntricas, em que a área dobrada de um triângulo chega a $3 \times 10^{8}$; e a interpolação do recorte. Nos três casos a solução foi a mesma: expressar a operação como razão de inteiros, cujo resultado está em faixa segura, em vez de converter cada operando ao tipo escalar e depois dividir.
+A adoção do ponto fixo revelou, em três pontos do \emph{pipeline}, operações cuja faixa de valores é incompatível com Q16.16: a conversão de profundidade, que manipula valores até 65.535; o cálculo de coordenadas baricêntricas, em que a área dobrada de um triângulo chega a~$3 \times 10^{8}$; e a interpolação do recorte. Nos três casos a solução foi a mesma: expressar a operação como razão de inteiros, cujo resultado está em faixa segura, em vez de converter cada operando ao tipo escalar e depois dividir.
 
 \section{As Cenas-Teste}
 \label{sec:cenas-impl}
 
 As quatro cenas previstas na Seção~\ref{sec:cenas} foram construídas e reunidas em um registro único, que define para cada uma a malha, a trajetória de câmera, a rotação do modelo e a paleta de cores. Manter essa definição em um só lugar não é organização, é validade: se o visualizador do computador e o binário de medição descrevessem a mesma cena com parâmetros ligeiramente diferentes, a diferença apareceria nos resultados como se fosse efeito de fator.
 
-As cenas Cubo, Esfera e Composta são geradas por funções avaliadas em tempo de compilação, e não lidas de arquivos OBJ, como previa a Seção~\ref{sec:cenas}: o resultado tem a mesma forma final --- uma malha constante gravada na memória \emph{flash} ---, sem a etapa de conversão. A Esfera é construída por paralelos e meridianos (12 e 18 divisões, 396 triângulos), e não por subdivisão de icosaedro, porque a subdivisão exige normalizar vértices e a raiz quadrada não é avaliável em tempo de compilação em C++17: a malha teria de ser construída em tempo de execução, ocupando SRAM em vez de \emph{flash}. A normal de cada vértice da Esfera é a própria posição na esfera unitária, isto é, representa a curvatura da superfície, e não a do triângulo plano --- a condição que a Seção~\ref{sec:shading} aponta para que a interpolação de Gouraud produza superfícies aparentemente curvas. A Composta reúne quatro cubos com sobreposição parcial, em cores distintas, de modo que um erro de ordenação apareça como a cor de um cubo invadindo a de outro.
+As cenas Cubo, Esfera e Composta são geradas por funções avaliadas em tempo de compilação, e não lidas de arquivos OBJ, como previa a Seção~\ref{sec:cenas}: o resultado tem a mesma forma final --- uma malha constante gravada na memória \emph{flash} ---, sem a etapa de conversão. A Esfera é construída por paralelos e meridianos (12 e 18 divisões, 396 triângulos), e não por subdivisão de icosaedro, porque a subdivisão exige normalizar vértices e a raiz quadrada não é avaliável em tempo de compilação em C++17: a malha teria de ser construída em tempo de execução, ocupando SRAM em vez de \emph{flash}. A normal de cada vértice da Esfera é a própria posição na esfera unitária, isto é, representa a curvatura da superfície, e não a do triângulo plano~--- a condição que a Seção~\ref{sec:shading} aponta para que a interpolação de Gouraud produza superfícies aparentemente curvas. A Composta reúne quatro cubos com sobreposição parcial, em cores distintas, de modo que um erro de ordenação apareça como a cor de um cubo invadindo a de outro.
 
 A cena Modelo exigiu uma decisão de método. As malhas de bule de Newell disponíveis prontas têm de seis a doze mil triângulos, e reduzi-las à ordem de mil exigiria um algoritmo de simplificação por métrica de erro, cuja validação estaria fora do escopo. O bule, entretanto, não é originalmente uma malha: \textcite{newell1975} o publicou como 32 retalhos de Bézier bicúbicos, dos quais toda malha de bule é uma tesselação. O artefato parte, portanto, do dado original e tessela no nível desejado, obtendo 529 vértices e 992 triângulos --- e normais analíticas, extraídas do produto vetorial das derivadas parciais dos retalhos, e não aproximadas pela média das faces vizinhas. Essa última propriedade importa porque o fator \emph{sombreamento} compara sombreamento plano com o de Gouraud: com normais aproximadas, parte da diferença observada viria do erro da aproximação e não da técnica. A malha tesselada é gravada em formato OBJ e convertida, na etapa de construção, em um cabeçalho C com os dados constantes.
 
@@ -1487,7 +1487,7 @@ A Tabela~\ref{tab:cenas-medidas} caracteriza as quatro cenas ao longo da órbita
 
 A cobertura média de tela ficou entre 9,5\% e 14,7\% nas quatro cenas. A proximidade é deliberada: com uma cena ocupando 4\% da tela e outra 15\%, o tempo de rasterização das duas não seria comparável, e a diferença entre cenas se confundiria com a diferença entre configurações. As duas últimas colunas antecipam um resultado do Capítulo~\ref{ch:resultados}: nas cenas convexas o algoritmo do pintor produz imagem idêntica à do \emph{z-buffer} em todos os quadros, e sua falha aparece justamente onde a teoria prevê --- no bule, na alça e no bico que passam sobre o bojo; na cena composta, entre objetos separados cuja ordenação por centróide é sensível à disposição.
 
-A trajetória de câmera é uma órbita cujo passo angular, expresso em medida binária, é de 128 unidades por quadro --- o que faz a volta completa fechar em exatamente 512 quadros, sem resto. A janela de coleta do aparato de medição é essa volta inteira.
+A trajetória de câmera é uma órbita cujo passo angular, expresso em medida binária, é de~128 unidades por quadro~--- o que faz a volta completa fechar em exatamente 512 quadros, sem resto. A janela de coleta do aparato de medição é essa volta inteira.
 
 \section{Instrumentação e Aparato de Medição}
 \label{sec:harness}
@@ -1716,7 +1716,7 @@ O sombreamento é o único fator em que a diferença de imagem é intencional, e
     {\footnotesize FONTE: O autor. Quadro 40 da órbita, imagens recortadas em torno da cena.}
 \end{figure}
 
-Na Esfera, o sombreamento plano produz 92,4\% de pares de pixels vizinhos idênticos e 1,87\% de saltos maiores que 32 níveis: regiões constantes separadas por degraus, que é o que a vista percebe como facetas. O de Gouraud inverte o padrão --- apenas 57,5\% de pares idênticos, porque quase todo pixel muda um pouco, e 0,01\% de saltos --- e a superfície passa a parecer curva. No Modelo, os saltos caem de 3,70\% para 1,55\%; os que restam ficam nas fronteiras reais entre partes do bule, como a tampa e o corpo, que nenhum sombreamento deve suavizar. No Cubo e na Composta, compostos de faces planas, os dois sombreamentos produzem imagens quase iguais, como a Seção~\ref{sec:shading} prevê para modelos cujas faces devem permanecer planas.
+Na Esfera, o sombreamento plano produz 92,4\% de pares de pixels vizinhos idênticos e~1,87\% de saltos maiores que 32 níveis: regiões constantes separadas por degraus, que é o que a vista percebe como facetas. O de Gouraud inverte o padrão --- apenas 57,5\% de pares idênticos, porque quase todo pixel muda um pouco, e 0,01\% de saltos --- e a superfície passa a parecer curva. No Modelo, os saltos caem de 3,70\% para 1,55\%; os que restam ficam nas fronteiras reais entre partes do bule, como a tampa e o corpo, que nenhum sombreamento deve suavizar. No Cubo e na Composta, compostos de faces planas, os dois sombreamentos produzem imagens quase iguais, como a Seção~\ref{sec:shading} prevê para modelos cujas faces devem permanecer planas.
 
 \section{Síntese: Resposta à Pergunta de Pesquisa}
 \label{sec:res-sintese}
