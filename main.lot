@@ -1,13 +1,19 @@
 \babel@toc {brazil}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Comparativo entre as técnicas de sombreamento}}{18}{table.caption.15}%
-\contentsline {table}{\numberline {2}{\ignorespaces Comparativo entre plataformas embarcadas e um PC de referência}}{24}{table.caption.18}%
-\contentsline {table}{\numberline {3}{\ignorespaces Quadro comparativo entre os trabalhos relacionados e o presente trabalho}}{28}{table.caption.19}%
-\contentsline {table}{\numberline {4}{\ignorespaces Mapeamento entre as fases da DSR e o desenvolvimento deste trabalho}}{31}{table.caption.20}%
-\contentsline {table}{\numberline {5}{\ignorespaces Fatores e níveis do experimento}}{32}{table.caption.21}%
-\contentsline {table}{\numberline {6}{\ignorespaces Cronograma previsto para o Projeto de Graduação II}}{34}{table.caption.22}%
-\contentsline {table}{\numberline {7}{\ignorespaces Efeito da sobreposição por DMA (cena \textsc {cubo}, faixa de 40 linhas)}}{38}{table.caption.26}%
-\contentsline {table}{\numberline {8}{\ignorespaces Custo de desenho em função da altura da faixa (cena \textsc {modelo}, 512 quadros)}}{38}{table.caption.27}%
-\contentsline {table}{\numberline {9}{\ignorespaces Caracterização das quatro cenas-teste}}{40}{table.caption.28}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1}{\ignorespaces Comparativo entre as técnicas de sombreamento}}{24}{table.caption.19}%
+\contentsline {table}{\numberline {2}{\ignorespaces Comparativo entre plataformas embarcadas e um PC de referência}}{30}{table.caption.22}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3}{\ignorespaces Quadro comparativo entre os trabalhos relacionados e o presente trabalho}}{34}{table.caption.23}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4}{\ignorespaces Mapeamento entre as fases da DSR e o desenvolvimento deste trabalho}}{37}{table.caption.24}%
+\contentsline {table}{\numberline {5}{\ignorespaces Fatores e níveis do experimento}}{38}{table.caption.25}%
+\contentsline {table}{\numberline {6}{\ignorespaces Cronograma previsto para o Projeto de Graduação II}}{40}{table.caption.26}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7}{\ignorespaces Versões das ferramentas de compilação e análise}}{50}{table.caption.33}%
+\contentsline {table}{\numberline {8}{\ignorespaces Organização do código da \emph {engine}}}{51}{table.caption.34}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
@@ -20,3 +26,6 @@
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {9}{\ignorespaces Ligação do \emph {display} ao ESP32}}{63}{table.caption.47}%
+\addvspace {10\p@ }

@@ -2565,15 +2565,18 @@
     <bcf:citekey order="98" intorder="1">sanglard2017</bcf:citekey>
     <bcf:citekey order="99" intorder="1">pulli2007</bcf:citekey>
     <bcf:citekey order="100" intorder="1">pulli2007</bcf:citekey>
-    <bcf:citekey order="101" intorder="1">espressif2023</bcf:citekey>
-    <bcf:citekey order="102" intorder="1">gil2008</bcf:citekey>
-    <bcf:citekey order="103" intorder="1">hevner2004</bcf:citekey>
-    <bcf:citekey order="103" intorder="2">wieringa2014</bcf:citekey>
-    <bcf:citekey order="104" intorder="1">wohlin2012</bcf:citekey>
-    <bcf:citekey order="105" intorder="1">wohlin2012</bcf:citekey>
+    <bcf:citekey order="101" intorder="1">pulli2007</bcf:citekey>
+    <bcf:citekey order="102" intorder="1">spagnolo2025</bcf:citekey>
+    <bcf:citekey order="103" intorder="1">espressif2023</bcf:citekey>
+    <bcf:citekey order="104" intorder="1">gil2008</bcf:citekey>
+    <bcf:citekey order="105" intorder="1">hevner2004</bcf:citekey>
+    <bcf:citekey order="105" intorder="2">wieringa2014</bcf:citekey>
     <bcf:citekey order="106" intorder="1">wohlin2012</bcf:citekey>
-    <bcf:citekey order="107" intorder="1">newell1975</bcf:citekey>
+    <bcf:citekey order="107" intorder="1">wohlin2012</bcf:citekey>
     <bcf:citekey order="108" intorder="1">newell1975</bcf:citekey>
+    <bcf:citekey order="109" intorder="1">newell1975</bcf:citekey>
+    <bcf:citekey order="110" intorder="1">wohlin2012</bcf:citekey>
+    <bcf:citekey order="111" intorder="1">wohlin2012</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">
