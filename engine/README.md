@@ -71,6 +71,21 @@ A porta serial é detectada sozinha (`/dev/cu.usbserial-*`). Não altere o códi
 da engine com uma campanha em curso: cada configuração é recompilada a partir da
 árvore de trabalho.
 
+O tempo de quadro tem três parcelas, medidas pelo relógio do alvo: **geometria**
+(o estágio geométrico, uma vez por quadro), **desenho** (o laço de faixas) e
+**apresentação** (a espera pelo barramento). A medição de controle mede o desenho
+sem rasterização, isto é, a limpeza das faixas:
+
+```bash
+python3 tools/run_experiments.py --controle --reps 1 \
+    --filtro escalar=float raster=edge vis=zbuffer shade=flat cull=on
+python3 tools/run_experiments.py --dados /tmp/faixa --extra "-D E3D_BAND_H=24" \
+    --reps 1 --cenas cubo --filtro escalar=float raster=edge vis=zbuffer shade=flat cull=on
+```
+
+A segunda linha é uma medição auxiliar: `--extra` acrescenta macros a todas as
+combinações e `--dados` grava fora da campanha.
+
 `--frames` faz o viewer imprimir tempo de desenho e tempo de apresentação
 separadamente. As duas parcelas competem pelo mesmo orçamento de 33 ms no ESP32
 e precisam ser lidas em separado — ver PLANO.md, risco 1.
@@ -170,5 +185,12 @@ torna uma medição antiga reproduzível.
 
 ## Estado
 
-Fases F0 a F8 concluídas — ver o roadmap em PLANO.md §7. Falta a campanha (F9) e
-os capítulos de resultados (F10).
+Fases F0 a F9 concluídas — ver o roadmap em PLANO.md §7. A campanha foi refeita
+em 03/10/2026, depois de três correções que não mudaram nenhuma imagem além do
+arredondamento:
+
+1. a geometria passou a ser cronometrada;
+2. o estágio geométrico ilumina depois do culling e uma vez por vértice;
+3. as baricêntricas usam o recíproco da área, e não mais uma divisão por pixel.
+
+Os dados anteriores estão em `dados/descartado_*`, cada um com um LEIA-ME.

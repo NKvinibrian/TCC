@@ -1,0 +1,22 @@
+\begin{tabela}[H]
+    \centering
+    \caption{Variação de cada parcela do tempo de quadro ao trocar o nível de cada fator}
+    \label{tab:parcelas}
+    {\footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{llrrrr}
+        \toprule
+        \textbf{Fator} & \textbf{Mudança de nível} & \textbf{Geometria} & \textbf{Desenho} & \textbf{Apresentação} & \textbf{Total} \\
+        \midrule
+        Visibilidade & \emph{z-buffer} $\to$ pintor & 1,4 & $-$8,4 & 2,8 & $-$4,3 \\
+        Rasterização & aresta $\to$ \emph{scanline} & 0,0 & $-$1,2 & 0,6 & $-$0,6 \\
+        Sombreamento & plano $\to$ Gouraud & $-$0,4 & 4,9 & $-$1,3 & 3,2 \\
+        Aritmética & \texttt{float} $\to$ Q16.16 & 4,2 & 4,5 & $-$0,4 & 8,3 \\
+        \emph{Backface culling} & ligado $\to$ desligado & 2,7 & 7,5 & $-$1,3 & 8,9 \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. Diferença média, em ms, entre as 16 configurações com o nível alternativo e as 16 com o de referência, na média das quatro cenas. Valores negativos: o nível alternativo é mais rápido naquela parcela.}
+\end{tabela}

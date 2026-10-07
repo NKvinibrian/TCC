@@ -24,6 +24,7 @@
 
 #include <cstdint>
 
+#include "e3d/core/assert.hpp"
 #include "e3d/core/framebuffer.hpp"
 #include "e3d/raster/tri.hpp"
 
@@ -35,13 +36,23 @@ namespace e3d {
 // subpixel, o que é irrelevante para interpolação de atributos mas
 // significativo para cobertura — por isso ele vive no teste de cobertura e não
 // aqui.
-// Calculada como RAZÃO DE INTEIROS, não convertendo cada operando para escalar
-// e depois dividindo. Os valores de aresta e a área dobrada chegam a 3e8 (ver o
-// orçamento de bits em clip.hpp); em Q16.16, cuja faixa é +-32768, converter
-// qualquer um dos dois estouraria. O quociente, esse sim, está em [0, 1].
+//
+// MULTIPLICAÇÃO PELO RECÍPROCO, NÃO DIVISÃO. É o laço mais quente do sistema:
+// o z-buffer interpola a profundidade e o Gouraud a intensidade em cada pixel
+// coberto. Com uma divisão por coordenada, eram três divisões por fragmento —
+// sequência de software em float no ESP32, divisão de 64 bits em Q16.16 —, e o
+// custo medido do z-buffer e do Gouraud era, em boa parte, o dessas divisões, e
+// não o dos algoritmos. O recíproco vem pronto do setup do triângulo
+// (RasterTri::inv_area2).
+//
+// Os valores de aresta e a área dobrada chegam a 3e8 (ver o orçamento de bits
+// em clip.hpp); em Q16.16, cuja faixa é +-32768, converter qualquer um dos dois
+// estouraria. Por isso a operação é do tipo escalar (bary), que em Q16.16 faz a
+// conta em 64 bits; o resultado, esse sim, está em [0, 1].
 template <class S>
 inline void barycentric(const RasterTri<S>& t, const std::int32_t w[3], S out[3]) noexcept {
-    for (int i = 0; i < 3; ++i) out[i] = ScalarTraits<S>::ratio(w[i] - t.bias[i], t.area2);
+    E3D_ASSERT(t.inv_area2 != typename ScalarTraits<S>::AreaRecip{});  // prepare_barycentric
+    for (int i = 0; i < 3; ++i) out[i] = ScalarTraits<S>::bary(w[i] - t.bias[i], t.inv_area2);
 }
 
 // Profundidade interpolada, em NDC. É o valor que o z-buffer (F4) compara.

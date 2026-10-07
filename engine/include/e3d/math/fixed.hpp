@@ -180,6 +180,25 @@ struct ScalarTraits<fx16> {
             (static_cast<std::int64_t>(num) * fx16::kOne) / static_cast<std::int64_t>(den)));
     }
 
+    // Coordenada baricêntrica sem divisão por pixel: o recíproco da área é
+    // calculado uma vez por triângulo, e cada pixel paga uma multiplicação de 64
+    // bits em vez de uma divisão de 64 bits, que no Xtensa é rotina de software.
+    //
+    // ESCALA 2^60. Um recíproco em Q0.32 perderia precisão justamente nos
+    // triângulos grandes: com área dobrada de 3e8, 2^32/área vale ~14, e o
+    // truncamento erraria a baricêntrica em até 7%. Com 2^60 o erro relativo
+    // fica abaixo de 1e-9. E o produto não estoura: para um pixel coberto, o
+    // numerador não passa de área + 3 (o viés top-left), então num * recip <=
+    // (área + 3) * 2^60 / área <= 2^62. O deslocamento de 44 leva de 2^60 a
+    // Q16.16. Difere de ratio() em no máximo um LSB, por truncamento.
+    using AreaRecip = std::int64_t;
+    static constexpr std::int64_t area_recip(std::int32_t area2) noexcept {
+        return area2 > 0 ? (std::int64_t{1} << 60) / area2 : 0;
+    }
+    static constexpr fx16 bary(std::int32_t num, std::int64_t recip) noexcept {
+        return fx16::raw(static_cast<std::int32_t>((static_cast<std::int64_t>(num) * recip) >> 44));
+    }
+
     static constexpr fx16 div(fx16 a, fx16 b) noexcept { return a / b; }
 
     static constexpr std::uint16_t to_unit16(fx16 t) noexcept {

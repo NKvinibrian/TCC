@@ -1,0 +1,5 @@
+execucao,escalar,raster,vis,shade,cull,cena,rep,quadros,geometria_us_media,geometria_us_dp,desenho_us_media,desenho_us_dp,apresentacao_us_media,apresentacao_us_dp,total_us_media,fps,perdidos_33ms,estatico_b,heap_pico_b,ram_link_b,flash_b,estouro_total
+float-scanline-paint-flat-on-modelo-r1,float,scanline,paint,flat,on,modelo,1,512,7334.8,98.2,5348.4,77.2,11074.3,81.4,23757.5,42.09,0.0,84760,7472,106940,332064,0
+float-edge-paint-flat-on-modelo-r1,float,edge,paint,flat,on,modelo,1,512,7316.0,99.0,6538.0,128.2,9952.6,156.8,23806.6,42.01,0.0,84760,7472,106940,331968,0
+float-scanline-zbuffer-gouraud-on-esfera-r1,float,scanline,zbuffer,gouraud,on,esfera,1,512,1907.9,10.7,11203.2,35.6,7299.1,23.3,20410.3,48.99,0.0,57864,7476,80044,321168,0
+float-edge-zbuffer-gouraud-on-esfera-r1,float,edge,zbuffer,gouraud,on,esfera,1,512,1911.5,12.2,12497.6,26.4,7233.0,17.6,21642.2,46.21,0.0,57864,7476,80044,321088,0

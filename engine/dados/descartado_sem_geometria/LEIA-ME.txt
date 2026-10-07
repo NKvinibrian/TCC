@@ -1,0 +1,19 @@
+Campanha interrompida em 03/10/2026, às 20h45, com 260 das 384 execuções:
+132 das 192 em float e 128 das 192 em Q16.16 (já com a normal da face
+corrigida). As duas parcelas registradas aqui são válidas, mas o tempo de
+quadro está incompleto.
+
+O binário de medição cronometrava o laço de faixas (desenho) e a espera pelo
+barramento (apresentação), mas não o estágio geométrico. Câmera,
+transformação, iluminação, recorte, backface culling e a ordenação do
+algoritmo do pintor rodam em Renderer::begin_frame, antes de render_banded,
+e ficavam fora da região cronometrada. Assim, o custo próprio do pintor (a
+ordenação), a iluminação por vértice do Gouraud e a transformação em ponto
+fixo não entravam em nenhuma métrica.
+
+A correção (esp32/src/main.cpp) mede essa terceira parcela em cada quadro, e
+a campanha foi refeita do início com as três parcelas. Estes dados ficam como
+registro. Como a plataforma é determinística, eles também permitem conferir
+que as parcelas de desenho e de apresentação não mudaram com a correção.
+
+quadros.csv.gz: uma linha por quadro, compactado.

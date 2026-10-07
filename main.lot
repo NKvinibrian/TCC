@@ -4,15 +4,16 @@
 \contentsline {table}{\numberline {1}{\ignorespaces Comparativo entre as técnicas de sombreamento}}{24}{table.caption.19}%
 \contentsline {table}{\numberline {2}{\ignorespaces Comparativo entre plataformas embarcadas e um PC de referência}}{30}{table.caption.22}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3}{\ignorespaces Quadro comparativo entre os trabalhos relacionados e o presente trabalho}}{34}{table.caption.23}%
+\contentsline {table}{\numberline {3}{\ignorespaces Quadro comparativo entre os trabalhos relacionados e este trabalho}}{34}{table.caption.23}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {4}{\ignorespaces Mapeamento entre as fases da DSR e o desenvolvimento deste trabalho}}{37}{table.caption.24}%
 \contentsline {table}{\numberline {5}{\ignorespaces Fatores e níveis do experimento}}{38}{table.caption.25}%
 \contentsline {table}{\numberline {6}{\ignorespaces Cronograma previsto para o Projeto de Graduação II}}{40}{table.caption.26}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {7}{\ignorespaces Versões das ferramentas de compilação e análise}}{50}{table.caption.33}%
-\contentsline {table}{\numberline {8}{\ignorespaces Organização do código da \emph {engine}}}{51}{table.caption.34}%
+\contentsline {table}{\numberline {7}{\ignorespaces Versões das ferramentas de compilação e análise}}{52}{table.caption.33}%
+\contentsline {table}{\numberline {8}{\ignorespaces Organização do código da \emph {engine}}}{53}{table.caption.34}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {9}{\ignorespaces Configurações recomendadas por perfil de cena}}{67}{table.caption.49}%
 \addvspace {10\p@ }
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
@@ -27,5 +28,5 @@
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {9}{\ignorespaces Ligação do \emph {display} ao ESP32}}{63}{table.caption.47}%
+\contentsline {table}{\numberline {10}{\ignorespaces Ligação do \emph {display} ao ESP32}}{73}{table.caption.53}%
 \addvspace {10\p@ }

@@ -3,29 +3,29 @@
     \caption{Tempo por quadro da melhor, da pior e da configuração de referência}
     \label{tab:resumo}
     {\footnotesize
-    \begin{tabular}{llp{6.6cm}rrr}
+    \begin{tabular}{lllrr}
         \toprule
-        \textbf{Cena} & \textbf{} & \textbf{Configuração} & \textbf{ms} & \textbf{FPS} & \textbf{$>$33~ms} \\
+        \textbf{Cena} & \textbf{} & \textbf{Configuração} & \textbf{Total (ms)} & \textbf{FPS} \\
         \midrule
-        Cubo & melhor & pintor, aresta, plano, \texttt{float}, desligado & 16,1 & 62,2 & 0\% \\
-         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 22,8 & 43,9 & 0\% \\
-         & pior & \emph{z-buffer}, aresta, plano, Q16.16, desligado & 47,3 & 21,1 & 100\% \\
+        Cubo & melhor & pintor, aresta, plano, \texttt{float}, ligado & 16,2 & 61,6 \\
+         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 16,7 & 59,8 \\
+         & pior & \emph{z-buffer}, aresta, Gouraud, Q16.16, desligado & 34,2 & 29,2 \\
         \midrule
-        Esfera & melhor & pintor, aresta, plano, \texttt{float}, ligado & 16,3 & 61,5 & 0\% \\
-         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 25,6 & 39,1 & 0\% \\
-         & pior & \emph{z-buffer}, aresta, plano, Q16.16, desligado & 54,8 & 18,3 & 100\% \\
+        Esfera & melhor & pintor, aresta, plano, \texttt{float}, ligado & 18,5 & 54,1 \\
+         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 19,5 & 51,2 \\
+         & pior & \emph{z-buffer}, aresta, Gouraud, Q16.16, desligado & 46,0 & 21,7 \\
         \midrule
-        Modelo & melhor & pintor, aresta, plano, \texttt{float}, ligado & 16,4 & 60,8 & 0\% \\
-         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 26,3 & 38,0 & 0\% \\
-         & pior & \emph{z-buffer}, aresta, plano, Q16.16, desligado & 53,5 & 18,7 & 100\% \\
+        Modelo & melhor & pintor, aresta, plano, \texttt{float}, ligado & 23,7 & 42,2 \\
+         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 24,3 & 41,2 \\
+         & pior & \emph{z-buffer}, \emph{scanline}, plano, Q16.16, desligado & 62,6 & 16,0 \\
         \midrule
-        Composta & melhor & pintor, aresta, plano, \texttt{float}, ligado & 16,1 & 62,1 & 0\% \\
-         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 22,2 & 45,0 & 0\% \\
-         & pior & \emph{z-buffer}, aresta, plano, Q16.16, desligado & 44,2 & 22,6 & 100\% \\
+        Composta & melhor & pintor, aresta, plano, \texttt{float}, ligado & 16,5 & 60,5 \\
+         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 17,4 & 57,4 \\
+         & pior & \emph{z-buffer}, aresta, Gouraud, Q16.16, desligado & 32,5 & 30,8 \\
         \bottomrule
     \end{tabular}
     }
 
     \vspace{2pt}
-    {\footnotesize FONTE: O autor. Configuração: visibilidade, rasterização, sombreamento, aritmética e \emph{backface culling}. Tempo total por quadro (desenho e apresentação), média das repetições.}
+    {\footnotesize FONTE: O autor. Configuração: visibilidade, rasterização, sombreamento, aritmética e \emph{backface culling}. Tempo total por quadro (geometria, desenho e apresentação), média das repetições.}
 \end{tabela}

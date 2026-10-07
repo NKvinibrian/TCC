@@ -7,6 +7,17 @@ gráficos de interação. Tudo o que sai daqui vai para dados/analise/ em LaTeX
 pronto para \\input, no formato das Normas UTP — nenhum número é transcrito à
 mão, que é onde erros de banca aparecem.
 
+TRÊS PARCELAS. O tempo de quadro medido no alvo é a soma da geometria (o
+estágio geométrico, uma vez por quadro), do desenho (o laço de faixas) e da
+apresentação (a espera pelo barramento). O total é o que o usuário vê, e é
+sobre ele que se contam a taxa de quadros e o orçamento de 33 ms. Os efeitos
+dos fatores, porém, são analisados sobre o TEMPO DE PROCESSAMENTO — geometria
+mais desenho, o trabalho da CPU —, porque o total tem um piso: abaixo do tempo
+de transferência do quadro pelo barramento, a CPU termina antes e espera, e
+configurações de custo muito diferente empatam. Esse piso é uma não
+linearidade do tipo máximo, que a ANOVA leria como interação espúria entre
+fatores que nada têm a ver com o barramento.
+
 TABELA, NÃO QUADRO. A norma (p. 24–26) reserva a tabela aos dados oriundos de
 tratamento estatístico e a delimita só por traços horizontais, sem bordas
 laterais nem traços entre linhas. É o ambiente `tabela` do documento, com
@@ -25,11 +36,13 @@ ENTRADAS (dados/):
     qualidade.csv          divergência e suavidade por configuração (e3d_qualidade)
     controle/execucoes.csv medição de controle -D E3D_SO_LIMPEZA (opcional)
 
+SAÍDA (dados/analise/): tabelas .tex, figuras pgfplots .tex, CSVs intermediários
+e numeros.tex, com os números citados no texto como macros.
+
 Uso:
     tools/.venv/bin/python tools/analyze.py
 """
 import argparse
-import itertools
 import pathlib
 import sys
 
@@ -52,7 +65,10 @@ NIVEL = {"float": "\\texttt{float}", "fx16": "Q16.16", "edge": "aresta",
 # então "P" é pintor na de visibilidade e plano na de sombreamento sem ambiguidade.
 CURTO = {"float": "F", "fx16": "Q", "edge": "A", "scanline": "S", "zbuffer": "Z",
          "paint": "P", "flat": "P", "gouraud": "G", "on": "L", "off": "D"}
+REF = dict(vis="zbuffer", raster="edge", shade="flat", escalar="float", cull="on")
 ORCAMENTO_MS = 33.0
+METRICAS = {"proc": "proc_ms", "total": "total_ms", "desenho": "desenho_ms",
+            "geometria": "geo_ms"}
 
 
 def exigir_venv():
@@ -92,11 +108,6 @@ def nome_cena(c):
     return c.capitalize()
 
 
-def config_curta(r):
-    """Rótulo compacto de uma configuração, na ordem do Quadro de fatores."""
-    return "/".join(CURTO[getattr(r, f)] for f in FATORES)
-
-
 def tabela_latex(caminho, titulo, rotulo, colunas, linhas, alinhamento, nota=None,
                  grupos=None, fonte="O autor", colsep=None):
     """Tabela no formato das Normas UTP: título acima, fonte abaixo em 10 pt,
@@ -123,14 +134,20 @@ def tabela_latex(caminho, titulo, rotulo, colunas, linhas, alinhamento, nota=Non
     caminho.write_text("\n".join(L))
 
 
+def descricao(r):
+    """Configuração por extenso, na ordem do Quadro de fatores."""
+    return ", ".join(NIVEL[getattr(r, f)] for f in FATORES)
+
+
 # --- análise -------------------------------------------------------------------
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dados", default=None, help="diretório de dados alternativo")
-    ap.add_argument("--metrica", default="total_us_media",
-                    choices=["total_us_media", "desenho_us_media", "apresentacao_us_media"])
+    ap.add_argument("--metrica", default="proc", choices=list(METRICAS),
+                    help="variável dependente da ANOVA e dos efeitos (padrão: tempo de "
+                         "processamento, geometria + desenho)")
     args = ap.parse_args()
 
     global DADOS, SAIDA
@@ -148,14 +165,20 @@ def main():
     if execs.empty:
         sys.exit("dados/execucoes.csv vazio — rode tools/run_experiments.py antes")
     SAIDA.mkdir(parents=True, exist_ok=True)
-    execs["ms"] = execs[args.metrica] / 1000.0
+    execs["geo_ms"] = execs["geometria_us_media"] / 1000.0
     execs["desenho_ms"] = execs["desenho_us_media"] / 1000.0
     execs["apres_ms"] = execs["apresentacao_us_media"] / 1000.0
+    execs["total_ms"] = execs["total_us_media"] / 1000.0
+    execs["proc_ms"] = execs["geo_ms"] + execs["desenho_ms"]
+    execs["laco_ms"] = execs["desenho_ms"] + execs["apres_ms"]
+    execs["ms"] = execs[METRICAS[args.metrica]]
     cenas = [c for c in CENAS if c in set(execs["cena"])]
 
     qual = None
     if (DADOS / "qualidade.csv").exists():
         qual = pd.read_csv(DADOS / "qualidade.csv")
+
+    macros = {}  # nome -> texto; vão todos para numeros.tex
 
     print(f"{len(execs)} execuções · {len(cenas)} cenas · "
           f"{execs.groupby(FATORES).ngroups} combinações\n")
@@ -164,26 +187,18 @@ def main():
     # 1. Completude e repetibilidade — a validade da campanha antes dos números
     # ---------------------------------------------------------------------------
     reps = execs.groupby(FATORES + ["cena"]).size()
-    variacao = (execs.groupby(FATORES + ["cena"])["ms"]
+    variacao = (execs.groupby(FATORES + ["cena"])["total_ms"]
                 .agg(lambda v: (v.max() - v.min()) / v.mean() * 100 if len(v) > 1 else 0.0))
-    completude = {
-        "execucoes": len(execs),
-        "celulas": int(reps.size),
-        "reps_min": int(reps.min()),
-        "reps_max": int(reps.max()),
-        "variacao_max_pct": float(variacao.max()),
-        "variacao_media_pct": float(variacao.mean()),
-        "estouro": int(execs["estouro_total"].sum()),
-    }
-    print("completude:", completude)
-    (SAIDA / "completude.tex").write_text(
-        "% gerado por tools/analyze.py — não editar\n"
-        f"\\newcommand{{\\NumExecucoes}}{{{completude['execucoes']}}}\n"
-        f"\\newcommand{{\\NumCelulas}}{{{completude['celulas']}}}\n"
-        f"\\newcommand{{\\RepsMin}}{{{completude['reps_min']}}}\n"
-        f"\\newcommand{{\\VariacaoMax}}{{{num(completude['variacao_max_pct'], 3)}\\%}}\n"
-        f"\\newcommand{{\\VariacaoMedia}}{{{num(completude['variacao_media_pct'], 4)}\\%}}\n"
-        f"\\newcommand{{\\EstouroTotal}}{{{completude['estouro']}}}\n")
+    macros.update({
+        "NumExecucoes": str(len(execs)),
+        "NumCelulas": str(int(reps.size)),
+        "RepsMin": str(int(reps.min())),
+        "VariacaoMax": num(float(variacao.max()), 3) + "\\%",
+        "VariacaoMedia": num(float(variacao.mean()), 4) + "\\%",
+        "EstouroTotal": str(int(execs["estouro_total"].sum())),
+    })
+    print("completude:", {k: macros[k] for k in ("NumExecucoes", "NumCelulas", "RepsMin",
+                                                  "VariacaoMax", "EstouroTotal")})
 
     # ---------------------------------------------------------------------------
     # 2. Descritivas por configuração (apêndice) e resumo por cena (capítulo)
@@ -192,11 +207,13 @@ def main():
     for cena in cenas:
         d = execs[execs["cena"] == cena]
         desc = (d.groupby(FATORES)
-                 .agg(ms=("ms", "mean"), dp=("ms", "std"), desenho=("desenho_ms", "mean"),
-                      apres=("apres_ms", "mean"), fps=("fps", "mean"),
+                 .agg(total=("total_ms", "mean"), dp=("total_ms", "std"),
+                      geo=("geo_ms", "mean"), desenho=("desenho_ms", "mean"),
+                      apres=("apres_ms", "mean"), proc=("proc_ms", "mean"),
+                      laco=("laco_ms", "mean"), fps=("fps", "mean"),
                       perdidos=("perdidos_33ms", "mean"), sram=("estatico_b", "max"),
-                      flash=("flash_b", "max"), n=("ms", "size"))
-                 .reset_index().sort_values("ms"))
+                      flash=("flash_b", "max"), n=("total_ms", "size"))
+                 .reset_index().sort_values("total"))
         desc["cena"] = cena
         if qual is not None:
             q = qual[qual["cena"] == cena][FATORES + ["forte_media_pct", "forte_max_pct"]]
@@ -208,51 +225,153 @@ def main():
         for r in desc.itertuples():
             forte = num(r.forte_media_pct, 3) if hasattr(r, "forte_media_pct") else "--"
             linhas.append([CURTO[r.vis], CURTO[r.raster], CURTO[r.shade], CURTO[r.escalar],
-                           CURTO[r.cull], num(r.desenho, 2), num(r.apres, 2), num(r.ms, 2),
-                           num(r.fps, 1), num(100 * r.perdidos, 0), forte,
+                           CURTO[r.cull], num(r.geo, 2), num(r.desenho, 2), num(r.apres, 2),
+                           num(r.total, 2), num(r.fps, 1), num(100 * r.perdidos, 0), forte,
                            num(r.sram / 1024, 1), num(r.flash / 1024, 0)])
         tabela_latex(SAIDA / f"apendice_{cena}.tex",
                      f"Desempenho das 32 configurações na cena {nome_cena(cena)}",
                      f"tab:ap-{cena}",
-                     ["V", "R", "S", "A", "C", "Desenho", "Apres.", "Total", "FPS",
-                      "$>$33 (\\%)", "Div. (\\%)", "SRAM", "\\emph{Flash}"],
-                     linhas, "ccccc" + "r" * 8,
+                     ["V", "R", "S", "A", "C", "Geom.", "Des.", "Apres.", "Total", "FPS",
+                      "$>$33", "Div.", "SRAM", "\\emph{Flash}"],
+                     linhas, "ccccc" + "r" * 9, colsep="3.6pt",
                      nota="V: visibilidade (Z \\emph{z-buffer}, P pintor); R: rasterização "
                           "(A função de aresta, S \\emph{scanline}); S: sombreamento (P plano, "
                           "G Gouraud); A: aritmética (F \\texttt{float}, Q Q16.16); C: "
                           "\\emph{backface culling} (L ligado, D desligado). Tempos em ms, "
-                          "médias das repetições, em ordem crescente de tempo total. $>$33: "
-                          "quadros acima do orçamento. Div.: divergência forte média na órbita. "
+                          "médias das repetições, em ordem crescente de tempo total: "
+                          "geometria, desenho e apresentação. $>$33: quadros acima do "
+                          "orçamento (\\%). Div.: divergência forte média na órbita (\\%). "
                           "SRAM: memória estática (KB). \\emph{Flash}: binário (KB).")
     desc_todas = pd.concat(desc_todas, ignore_index=True)
+    desc_todas.to_csv(SAIDA / "descritivas.csv", index=False)
+
+    def linha_ref(d):
+        return d[(d[list(REF)] == pd.Series(REF)).all(axis=1)].iloc[0]
 
     # Resumo do capítulo: referência, melhor e pior configuração por cena.
     linhas, grupos = [], []
-    ref = dict(vis="zbuffer", raster="edge", shade="flat", escalar="float", cull="on")
     for cena in cenas:
         d = desc_todas[desc_todas["cena"] == cena]
-        r_ref = d[(d[list(ref)] == pd.Series(ref)).all(axis=1)].iloc[0]
         grupos.append(len(linhas))
-        for rot, r in (("melhor", d.iloc[0]), ("referência", r_ref), ("pior", d.iloc[-1])):
-            linhas.append([nome_cena(cena) if rot == "melhor" else "", rot,
-                           f"{NIVEL[r.vis]}, {NIVEL[r.raster]}, {NIVEL[r.shade]}, "
-                           f"{NIVEL[r.escalar]}, {NIVEL[r.cull]}",
-                           num(r.ms, 1), num(r.fps, 1), pct(100 * r.perdidos, 0)])
+        for rot, r in (("melhor", d.iloc[0]), ("referência", linha_ref(d)),
+                       ("pior", d.iloc[-1])):
+            linhas.append([nome_cena(cena) if rot == "melhor" else "", rot, descricao(r),
+                           num(r.total, 1), num(r.fps, 1)])
     tabela_latex(SAIDA / "resumo.tex",
                  "Tempo por quadro da melhor, da pior e da configuração de referência",
-                 "tab:resumo", ["Cena", "", "Configuração", "ms", "FPS", "$>$33~ms"],
-                 linhas, "llp{6.6cm}rrr", grupos=grupos,
+                 "tab:resumo", ["Cena", "", "Configuração", "Total (ms)", "FPS"],
+                 linhas, "lllrr", grupos=grupos,
                  nota="Configuração: visibilidade, rasterização, sombreamento, aritmética e "
-                      "\\emph{backface culling}. Tempo total por quadro (desenho e "
+                      "\\emph{backface culling}. Tempo total por quadro (geometria, desenho e "
                       "apresentação), média das repetições.")
 
-    # Quantas configurações cabem no orçamento, por cena.
-    cabem = {c: int((desc_todas[desc_todas["cena"] == c]["ms"] <= ORCAMENTO_MS).sum())
+    # Quantas configurações cabem no orçamento, por cena e nas quatro ao mesmo tempo.
+    cabem = {c: int((desc_todas[desc_todas["cena"] == c]["total"] <= ORCAMENTO_MS).sum())
              for c in cenas}
-    print("configurações dentro de 33 ms:", cabem)
+    piv = desc_todas.pivot_table(index=FATORES, columns="cena", values="total")
+    cabem_todas = int((piv[cenas] <= ORCAMENTO_MS).all(axis=1).sum())
+    for c in cenas:
+        macros[f"Cabem{nome_cena(c)}"] = str(cabem[c])
+    macros["CabemTodas"] = str(cabem_todas)
+    print("configurações dentro de 33 ms:", cabem, "· nas quatro:", cabem_todas)
+
+    # Quadros perdidos: com a trajetória fixa, uma célula perde quase nenhum ou
+    # quase todos; as intermediárias estão perto do orçamento.
+    perd = 100 * desc_todas["perdidos"]
+    meio = desc_todas[(perd > 0) & (perd < 100)]
+    macros["PerdeNenhum"] = str(int((perd == 0).sum()))
+    macros["PerdeTodos"] = str(int((perd == 100).sum()))
+    macros["PerdeParcial"] = str(len(meio))
+    if not meio.empty:
+        macros["PerdeParcialMin"] = num(meio["total"].min(), 1)
+        macros["PerdeParcialMax"] = num(meio["total"].max(), 1)
+        # As que cumprem o orçamento pela média e ainda assim perdem quadros.
+        limite = meio[meio["total"] <= ORCAMENTO_MS]
+        if not limite.empty:
+            macros["PerdeLimiteMin"] = num(100 * limite["perdidos"].min(), 0) + "\\%"
+            macros["PerdeLimiteMax"] = num(100 * limite["perdidos"].max(), 0) + "\\%"
+
+    # O piso do barramento: o menor tempo de laço de faixas (desenho +
+    # apresentação) entre todas as células, e as taxas extremas.
+    macros["PisoLaco"] = num(desc_todas["laco"].min(), 1)
+    macros["FpsMax"] = num(desc_todas["fps"].max(), 1)
+    macros["FpsMin"] = num(desc_todas["fps"].min(), 1)
+    macros["TotalMin"] = num(desc_todas["total"].min(), 1)
+    macros["TotalMax"] = num(desc_todas["total"].max(), 1)
+    # Configurações em que o desenho excede o tempo de barramento: ali a
+    # apresentação é só a parte da transferência que não se sobrepôs.
+    lentas = desc_todas[desc_todas["desenho"] > 2 * desc_todas["laco"].min()]
+    if not lentas.empty:
+        macros["ApresLentaMin"] = num(lentas["apres"].min(), 1)
+        macros["ApresLentaMax"] = num(lentas["apres"].max(), 1)
 
     # ---------------------------------------------------------------------------
-    # 3. ANOVA fatorial por cena; η² de todos os termos relevantes numa tabela
+    # 3. Composição do tempo de quadro: as três parcelas, e a limpeza (controle)
+    # ---------------------------------------------------------------------------
+    limpeza = None
+    controle = DADOS / "controle" / "execucoes.csv"
+    if controle.exists():
+        ctl = pd.read_csv(controle)
+        limpeza = (ctl.groupby("cena")["desenho_us_media"].mean() / 1000.0).to_dict()
+        macros["LimpezaMs"] = num(sum(limpeza.values()) / len(limpeza), 2)
+        # Sem rasterização, o laço de faixas é a limpeza mais a espera pelo
+        # barramento: é o tempo de transferência do quadro, medido diretamente.
+        macros["ControleApres"] = num(ctl["apresentacao_us_media"].mean() / 1000.0, 1)
+        laco_ctl = (ctl["desenho_us_media"] + ctl["apresentacao_us_media"]).mean() / 1000.0
+        macros["ControleLaco"] = num(laco_ctl, 1)
+        macros["FaixaTransfMs"] = num(laco_ctl / 15, 2)  # 15 faixas de 16 linhas
+    linhas = []
+    for cena in cenas:
+        d = desc_todas[desc_todas["cena"] == cena]
+        geo, des, apr, tot = (d[c].mean() for c in ("geo", "desenho", "apres", "total"))
+        lin = [nome_cena(cena), num(geo, 1)]
+        if limpeza is not None and cena in limpeza:
+            lin += [num(limpeza[cena], 1), num(des - limpeza[cena], 1)]
+        else:
+            lin += ["--", num(des, 1)]
+        lin += [num(apr, 1), num(tot, 1), pct(100 * (geo + des) / tot, 0)]
+        linhas.append(lin)
+    tabela_latex(SAIDA / "decomposicao.tex",
+                 "Composição do tempo de quadro, média das 32 configurações",
+                 "tab:decomposicao",
+                 ["Cena", "Geometria", "Limpeza", "Rasterização", "Apresentação", "Total",
+                  "CPU"], linhas, "lrrrrrr",
+                 nota="Tempos em ms. Limpeza: limpeza das faixas e laço de faixas, medidos "
+                      "com a rasterização desligada (\\texttt{E3D\\_SO\\_LIMPEZA}); "
+                      "Rasterização: o restante do tempo de desenho, que inclui visibilidade "
+                      "e sombreamento por pixel. CPU: fração do total gasta em geometria "
+                      "e desenho; o restante é espera pelo barramento.")
+
+    # Onde cada fator atua: variação média de cada parcela ao trocar o nível de
+    # referência pelo alternativo, sobre os 16 pares de configurações e as cenas.
+    linhas = []
+    parcelas = []
+    for f in FATORES:
+        base, alt = NIVEIS[f]
+        if desc_todas[f].nunique() < 2:
+            continue  # dados parciais: o fator ainda não variou
+        dd = {}
+        for col in ("geo", "desenho", "apres", "total"):
+            m = desc_todas.groupby([f, "cena"])[col].mean().unstack("cena")
+            dd[col] = (m.loc[alt] - m.loc[base])
+        parcelas.append((f, dd))
+        lin = [ROTULO[f], f"{NIVEL[base]} $\\to$ {NIVEL[alt]}"]
+        lin += [num(dd[c].mean(), 1) for c in ("geo", "desenho", "apres", "total")]
+        linhas.append(lin)
+    tabela_latex(SAIDA / "parcelas.tex",
+                 "Variação de cada parcela do tempo de quadro ao trocar o nível de cada fator",
+                 "tab:parcelas",
+                 ["Fator", "Mudança de nível", "Geometria", "Desenho", "Apresentação",
+                  "Total"], linhas, "llrrrr", colsep="4pt",
+                 nota="Diferença média, em ms, entre as 16 configurações com o nível "
+                      "alternativo e as 16 com o de referência, na média das quatro cenas. "
+                      "Valores negativos: o nível alternativo é mais rápido naquela parcela.")
+    pd.DataFrame([{"fator": f, "parcela": c, "cena": cena, "delta_ms": v}
+                  for f, dd in parcelas for c, s in dd.items() for cena, v in s.items()]
+                 ).to_csv(SAIDA / "parcelas.csv", index=False)
+
+    # ---------------------------------------------------------------------------
+    # 4. ANOVA fatorial por cena; η² de todos os termos relevantes numa tabela
     # ---------------------------------------------------------------------------
     eta = {}
     resumo_efeitos = []
@@ -291,8 +410,18 @@ def main():
                 "delta_pct": 100 * (m[alt] - m[base]) / m[base], "p_kw": kw.pvalue,
                 "eta2": aov.loc[f"C({f})", "eta2"] if f"C({f})" in aov.index else 0.0})
 
+    if normalidade:
+        rejeita = sum(1 for W, p in normalidade.values() if p < 0.05)
+        macros["ShapiroRejeita"] = str(rejeita)
+        macros["ShapiroWmin"] = num(min(W for W, _ in normalidade.values()), 3)
+        macros["ShapiroWmax"] = num(max(W for W, _ in normalidade.values()), 3)
+        pd.DataFrame([{"cena": c, "W": W, "p": p} for c, (W, p) in normalidade.items()]
+                     ).to_csv(SAIDA / "normalidade.csv", index=False)
+
     ef = pd.DataFrame(resumo_efeitos)
     ef.to_csv(SAIDA / "efeitos.csv", index=False)
+    if not ef.empty:
+        macros["KruskalPmax"] = num(ef["p_kw"].max(), 3)
 
     # Efeitos principais: fator nas linhas, cenas nas colunas, Δ% (η²).
     linhas = []
@@ -304,12 +433,13 @@ def main():
                        f"{num(r.iloc[0].delta_pct, 1)}\\% ({num(100 * r.iloc[0].eta2, 1)})")
         linhas.append(lin)
     tabela_latex(SAIDA / "efeitos.tex",
-                 "Efeito principal de cada fator sobre o tempo por quadro",
+                 "Efeito de cada fator no tempo de processamento",
                  "tab:efeitos", ["Fator", "Mudança de nível"] + [nome_cena(c) for c in cenas],
                  linhas, "ll" + "r" * len(cenas), colsep="4pt",
-                 nota="Variação percentual do tempo médio por quadro ao trocar o nível de "
-                      "referência pelo alternativo, sobre as 16 configurações de cada "
-                      "nível; entre parênteses, $\\eta^2$ do efeito principal (\\%).")
+                 nota="Variação percentual do tempo de processamento (geometria e desenho) "
+                      "ao trocar o nível de referência pelo alternativo, sobre as 16 "
+                      "configurações de cada nível; entre parênteses, $\\eta^2$ do efeito "
+                      "principal (\\%).")
 
     # η² por termo e cena: termos com η² >= 1% em alguma cena.
     if eta:
@@ -318,7 +448,8 @@ def main():
             termos |= set(aov[(aov.index != "Residual") & (aov["eta2"] >= 0.01)].index)
 
         def ordem(t):
-            return (t.count(":"), FATORES.index(t.split(":")[0].replace("C(", "").replace(")", "")))
+            return (t.count(":"), [FATORES.index(x.replace("C(", "").replace(")", ""))
+                                   for x in t.split(":")])
 
         linhas = []
         for t in sorted(termos, key=ordem):
@@ -333,17 +464,20 @@ def main():
         res = [num(100 * eta[c].loc["Residual", "eta2"], 4) if c in eta else "--" for c in cenas]
         linhas.append(["Resíduo (entre repetições)"] + res)
         tabela_latex(SAIDA / "anova.tex",
-                     "Fração da variação do tempo por quadro explicada por cada termo "
-                     "da ANOVA fatorial",
+                     "Fração da variação explicada por cada termo da ANOVA",
                      "tab:anova", ["Termo"] + [nome_cena(c) for c in cenas],
                      linhas, "l" + "r" * len(cenas),
-                     nota="Valores de $\\eta^2$, em \\%. Termos com $\\eta^2 \\geq 1\\%$ em alguma "
+                     nota="Valores de $\\eta^2$, em \\%, sobre o tempo de processamento "
+                          "(geometria e desenho). Termos com $\\eta^2 \\geq 1\\%$ em alguma "
                           "cena; todos os termos listados têm $p < 0{,}001$.")
+        pmax = max(float(aov.loc[t, "PR(>F)"]) for aov in eta.values() for t in termos
+                   if t in aov.index and aov.loc[t, "eta2"] >= 0.01)
+        print(f"maior p entre os termos listados: {pmax:.2e}")
 
     # ---------------------------------------------------------------------------
-    # 4. Memória e tamanho do binário
+    # 5. Memória e tamanho do binário
     # ---------------------------------------------------------------------------
-    mem = (execs.groupby(["cena", "vis"])
+    mem = (execs.groupby(["cena", "vis", "shade"])
                 .agg(sram=("estatico_b", "max"), heap=("heap_pico_b", "max"),
                      ram=("ram_link_b", "max"), fmin=("flash_b", "min"),
                      fmax=("flash_b", "max"))
@@ -355,30 +489,56 @@ def main():
             r = mem[(mem["cena"] == cena) & (mem["vis"] == v)]
             if r.empty:
                 continue
-            r = r.iloc[0]
+            sram = {sh: r[r["shade"] == sh]["sram"].max() for sh in NIVEIS["shade"]}
             linhas.append([nome_cena(cena) if v == "zbuffer" else "", NIVEL[v],
-                           num(r.sram / 1024, 1), num(r.heap / 1024, 1), num(r.ram / 1024, 1),
-                           f"{num(r.fmin / 1024, 0)}--{num(r.fmax / 1024, 0)}"])
-    tabela_latex(SAIDA / "memoria.tex", "Uso de memória por cena e política de visibilidade",
+                           num(sram["flat"] / 1024, 1), num(sram["gouraud"] / 1024, 1),
+                           num(r["heap"].max() / 1024, 1), num(r["ram"].max() / 1024, 1),
+                           f"{num(r['fmin'].min() / 1024, 0)}--{num(r['fmax'].max() / 1024, 0)}"])
+    tabela_latex(SAIDA / "memoria.tex",
+                 "Uso de memória por cena, política de visibilidade e sombreamento",
                  "tab:memoria",
-                 ["Cena", "Visibilidade", "Estática", "Pico de \\emph{heap}", "RAM total",
-                  "\\emph{Flash}"], linhas, "llrrrr", grupos=grupos,
+                 ["Cena", "Visibilidade", "Estática (plano)", "Estática (Gouraud)",
+                  "Pico de \\emph{heap}", "RAM total", "\\emph{Flash}"],
+                 linhas, "llrrrrr", grupos=grupos, colsep="4pt",
                  nota="Valores em KB. Estática: \\emph{buffers} da \\emph{engine}; RAM total: "
                       "segmento de dados do binário, incluindo o ambiente de execução; "
-                      "\\emph{flash}: faixa de tamanho do binário entre as 16 configurações.")
+                      "\\emph{flash}: faixa de tamanho do binário entre as configurações.")
+    macros["SramMax"] = num(execs["estatico_b"].max(), 0)
+    macros["SramMaxKB"] = num(execs["estatico_b"].max() / 1024, 1)
+    macros["HeapMaxKB"] = num(execs["heap_pico_b"].max() / 1024, 1)
 
-    # Efeito de cada fator sobre o tamanho do binário (bytes, média dos pares).
+    # Efeito de cada fator sobre o tamanho do binário e a memória estática.
     flash_ef = []
     for f in FATORES:
+        if execs[f].nunique() < 2:
+            continue
         m = execs.groupby(f)["flash_b"].mean()
-        flash_ef.append((f, m[NIVEIS[f][1]] - m[NIVEIS[f][0]]))
+        s = execs.groupby(f)["estatico_b"].mean()
+        flash_ef.append((f, m[NIVEIS[f][1]] - m[NIVEIS[f][0]],
+                         s[NIVEIS[f][1]] - s[NIVEIS[f][0]]))
+        nome = {"vis": "Pintor", "raster": "Scanline", "shade": "Gouraud",
+                "escalar": "Fixo", "cull": "SemCull"}[f]
+        macros[f"Flash{nome}"] = num((m[NIVEIS[f][1]] - m[NIVEIS[f][0]]) / 1024, 1)
     (SAIDA / "flash_efeitos.csv").write_text(
-        "fator,delta_bytes\n" + "\n".join(f"{f},{v:.0f}" for f, v in flash_ef) + "\n")
+        "fator,delta_flash_b,delta_estatico_b\n" +
+        "\n".join(f"{f},{v:.0f},{e:.0f}" for f, v, e in flash_ef) + "\n")
+    macros["FlashMinKB"] = num(execs["flash_b"].min() / 1024, 0)
+    macros["FlashMaxKB"] = num(execs["flash_b"].max() / 1024, 0)
 
     # ---------------------------------------------------------------------------
-    # 5. Cenas: caracterização medida sobre a órbita
+    # 6. Cenas: caracterização medida sobre a órbita
     # ---------------------------------------------------------------------------
     quadros = pd.read_csv(DADOS / "quadros.csv")
+    # Média e mediana do tempo de quadro em cada execução: o protocolo (§4.7)
+    # pede as duas; as tabelas usam a média, e isto mede quanto a escolha importa.
+    quadros["total_us"] = (quadros["geometria_us"] + quadros["desenho_us"] +
+                           quadros["apresentacao_us"])
+    porexec = quadros.groupby("execucao")["total_us"].agg(["mean", "median"])
+    dif = 100 * (porexec["median"] - porexec["mean"]).abs() / porexec["mean"]
+    cv = 100 * quadros.groupby("execucao")["total_us"].std() / porexec["mean"]
+    macros["OrbitaCV"] = num(cv.median(), 1) + "\\%"
+    macros["MedianaDifMax"] = num(dif.max(), 1) + "\\%"
+    macros["MedianaDifMedia"] = num(dif.mean(), 1) + "\\%"
     q_ref = quadros[(quadros["escalar"] == "float") & (quadros["cull"] == "on")]
     descart = (q_ref.assign(f=q_ref["cortados"] / q_ref["submetidos"])
                     .groupby("cena")["f"].mean())
@@ -407,8 +567,14 @@ def main():
                       "por mais de um degrau de quantização, média e máximo por quadro.")
 
     # ---------------------------------------------------------------------------
-    # 6. Qualidade visual: cada alternativa contra a referência
+    # 7. Qualidade visual: cada alternativa contra a referência
     # ---------------------------------------------------------------------------
+    if qual is not None and "faixas_vazias" in qual.columns:
+        ref_q = qual[(qual["escalar"] == "float") & (qual["raster"] == "edge") &
+                     (qual["vis"] == "zbuffer") & (qual["shade"] == "flat") &
+                     (qual["cull"] == "on")]
+        for r in ref_q.itertuples():
+            macros[f"FaixasVazias{nome_cena(r.cena)}"] = num(r.faixas_vazias, 1)
     if qual is not None:
         casos = [("Pintor, \\emph{culling} ligado", dict(vis="paint"), "flat"),
                  ("Pintor, \\emph{culling} desligado", dict(vis="paint", cull="off"), "flat"),
@@ -455,50 +621,19 @@ def main():
                           "(escala de 8 bits). Médias sobre a órbita.")
 
     # ---------------------------------------------------------------------------
-    # 7. Medição de controle: o que é constante dentro do tempo de desenho
-    # ---------------------------------------------------------------------------
-    controle = DADOS / "controle" / "execucoes.csv"
-    if controle.exists():
-        ctl = pd.read_csv(controle)
-        ctl["ctl_ms"] = ctl["desenho_us_media"] / 1000.0
-        chave = ["cena", "vis", "shade", "escalar", "cull"]
-        ctl_m = ctl.groupby(chave)["ctl_ms"].mean().reset_index()
-        cheio = (execs.groupby(chave + ["raster"])["desenho_ms"].mean().reset_index()
-                      .merge(ctl_m, on=chave, how="inner"))
-        cheio["pixel_ms"] = cheio["desenho_ms"] - cheio["ctl_ms"]
-        cheio.to_csv(SAIDA / "decomposicao.csv", index=False)
-        linhas = []
-        for cena in cenas:
-            c = cheio[cheio["cena"] == cena]
-            if c.empty:
-                continue
-            lin = [nome_cena(cena), num(c["desenho_ms"].mean(), 2), num(c["ctl_ms"].mean(), 2),
-                   num(c["pixel_ms"].mean(), 2),
-                   pct(100 * (c["ctl_ms"] / c["desenho_ms"]).mean(), 0)]
-            linhas.append(lin)
-        if linhas:
-            tabela_latex(SAIDA / "decomposicao.tex",
-                         "Decomposição do tempo de desenho: etapa por quadro e etapa por pixel",
-                         "tab:decomposicao",
-                         ["Cena", "Desenho", "Por quadro", "Por pixel", "Fração por quadro"],
-                         linhas, "lrrrr",
-                         nota="Tempos em ms, médias sobre as 32 configurações. Por quadro: "
-                              "limpeza das faixas, laço de faixas e estágio geométrico, medidos "
-                              "com a rasterização desligada (\\texttt{E3D\\_SO\\_LIMPEZA}). Por "
-                              "pixel: a diferença, que é o custo de rasterização, visibilidade "
-                              "e sombreamento.")
-
-    # ---------------------------------------------------------------------------
-    # 8. Gráficos (pgfplots): efeitos principais e interações relevantes
+    # 8. Gráficos (pgfplots)
     # ---------------------------------------------------------------------------
     estilos = {"cubo": "mark=square*", "esfera": "mark=*", "modelo": "mark=triangle*",
                "composta": "mark=diamond*"}
+
+    # 8a. Efeitos principais sobre o tempo de processamento, um painel por fator.
     L = ["% gerado por tools/analyze.py — não editar",
          "\\begin{tikzpicture}",
          "\\begin{groupplot}[group style={group size=5 by 1, horizontal sep=0.35cm,"
          " y descriptions at=edge left},",
          "    width=3.6cm, height=5.6cm, ymin=0, ymax=YMAX, xmin=-0.35, xmax=1.35,",
-         "    xtick={0,1}, ylabel={tempo por quadro (ms)}, ylabel style={font=\\footnotesize},",
+         "    xtick={0,1}, ylabel={tempo de processamento (ms)},",
+         "    ylabel style={font=\\footnotesize},",
          "    tick label style={font=\\scriptsize}, title style={font=\\footnotesize},",
          "    every axis plot/.append style={thick, mark size=1.8pt},",
          "    /pgf/number format/use comma]"]
@@ -522,10 +657,8 @@ def main():
             L.append(f"\\addplot[{estilos[cena]}] coordinates {{{pts}}};")
             if f == FATORES[-1]:
                 L.append(f"\\addlegendentry{{{nome_cena(cena)}}}")
-        L.append(f"\\addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] "
-                 f"{{{ORCAMENTO_MS}}};")
     L += ["\\end{groupplot}", "\\end{tikzpicture}", ""]
-    texto = "\n".join(L).replace("YMAX", f"{max(ymax * 1.1, ORCAMENTO_MS * 1.15):.0f}")
+    texto = "\n".join(L).replace("YMAX", f"{ymax * 1.12:.0f}")
     # A legenda vai abaixo dos painéis, em uma linha, para não roubar largura.
     texto = texto.replace("\\nextgroupplot[title={\\emph{Culling}}",
                           "\\nextgroupplot[legend to name=leg:efeitos, legend columns=4, "
@@ -536,7 +669,34 @@ def main():
                           "\\ref{leg:efeitos}")
     (SAIDA / "fig_efeitos.tex").write_text(texto)
 
-    # Interações de dois fatores com η² >= 2% em alguma cena.
+    # 8b. O laço de faixas contra o desenho: o piso do barramento e a parte da
+    # transferência que a sobreposição não esconde. Um ponto por célula.
+    xmax = desc_todas["desenho"].max() * 1.05
+    ymax = desc_todas["laco"].max() * 1.05
+    piso = desc_todas["laco"].min()
+    L = ["% gerado por tools/analyze.py — não editar",
+         "\\begin{tikzpicture}",
+         f"\\begin{{axis}}[width=0.82\\textwidth, height=6.4cm, xmin=0, xmax={xmax:.0f}, "
+         f"ymin=0, ymax={ymax:.0f},",
+         "    xlabel={tempo de desenho (ms)}, ylabel={desenho + apresentação (ms)},",
+         "    label style={font=\\footnotesize}, tick label style={font=\\scriptsize},",
+         "    legend style={font=\\scriptsize, at={(0.02,0.98)}, anchor=north west, "
+         "draw=none, fill=none},",
+         "    legend cell align=left, /pgf/number format/use comma]"]
+    for cena in cenas:
+        d = desc_todas[desc_todas["cena"] == cena]
+        pts = " ".join(f"({r.desenho:.3f},{r.laco:.3f})" for r in d.itertuples())
+        L.append(f"\\addplot[only marks, {estilos[cena]}, mark size=1.6pt, "
+                 f"fill opacity=0.7] coordinates {{{pts}}};")
+        L.append(f"\\addlegendentry{{{nome_cena(cena)}}}")
+    L.append(f"\\addplot[dashed, thin, domain=0:{xmax:.0f}, samples=2] {{{piso:.3f}}};")
+    L.append("\\addlegendentry{piso do barramento}")
+    L.append(f"\\addplot[dotted, thin, domain=0:{xmax:.0f}, samples=2] {{x}};")
+    L.append("\\addlegendentry{desenho = laço}")
+    L += ["\\end{axis}", "\\end{tikzpicture}", ""]
+    (SAIDA / "fig_laco.tex").write_text("\n".join(L))
+
+    # 8c. Interações de dois fatores com η² >= 2% em alguma cena.
     inter = []
     for cena, aov in eta.items():
         for t, r in aov.iterrows():
@@ -552,34 +712,90 @@ def main():
         figs.append((a, b))
     (SAIDA / "interacoes.csv").write_text(
         "eta2,cena,a,b\n" + "\n".join(f"{e:.4f},{c},{a},{b}" for e, c, a, b in inter) + "\n")
+    for velho in SAIDA.glob("fig_interacao_*.tex"):
+        velho.unlink()
     for a, b in figs[:3]:
         L = ["% gerado por tools/analyze.py — não editar", "\\begin{tikzpicture}",
              f"\\begin{{groupplot}}[group style={{group size={len(cenas)} by 1, "
              "horizontal sep=0.3cm, y descriptions at=edge left},",
-             "    width=4.3cm, height=5cm, xmin=-0.35, xmax=1.35, xtick={0,1},",
+             "    width=4.1cm, height=5cm, xmin=-0.35, xmax=1.35, xtick={0,1}, ymin=0,",
              "    xticklabels={" + ",".join("{" + NIVEL[n] + "}" for n in NIVEIS[a]) + "},",
-             "    ylabel={tempo por quadro (ms)}, ylabel style={font=\\footnotesize},",
+             "    ylabel={tempo de processamento (ms)}, ylabel style={font=\\footnotesize},",
              "    tick label style={font=\\scriptsize}, title style={font=\\footnotesize},",
              "    every axis plot/.append style={thick, mark size=1.8pt},",
              "    /pgf/number format/use comma]"]
+        ymax = 0
         for i, cena in enumerate(cenas):
             d = execs[execs["cena"] == cena]
-            piv = d.pivot_table(index=a, columns=b, values="ms", aggfunc="mean")
+            pv = d.pivot_table(index=a, columns=b, values="ms", aggfunc="mean")
+            ymax = max(ymax, float(pv.max().max()))
             extra = ""
             if i == len(cenas) - 1:
-                extra = (", legend style={font=\\scriptsize, at={(1.05,1)}, anchor=north west, "
-                         "draw=none}")
+                extra = (", legend to name=leg:int-" + a + "-" + b + ", legend columns=2, "
+                         "legend style={font=\\scriptsize, draw=none, "
+                         "/tikz/every even column/.append style={column sep=0.4cm}}")
             L.append(f"\\nextgroupplot[title={{{nome_cena(cena)}}}{extra}]")
             for nb, est in zip(NIVEIS[b], ("mark=*", "mark=square*, dashed")):
-                if nb not in piv.columns:
+                if nb not in pv.columns:
                     continue
-                pts = " ".join(f"({k},{piv.loc[n, nb]:.3f})" for k, n in enumerate(NIVEIS[a])
-                               if n in piv.index)
+                pts = " ".join(f"({k},{pv.loc[n, nb]:.3f})" for k, n in enumerate(NIVEIS[a])
+                               if n in pv.index)
                 L.append(f"\\addplot[{est}] coordinates {{{pts}}};")
                 if i == len(cenas) - 1:
                     L.append(f"\\addlegendentry{{{ROTULO[b]}: {NIVEL[nb]}}}")
-        L += ["\\end{groupplot}", "\\end{tikzpicture}", ""]
-        (SAIDA / f"fig_interacao_{a}_{b}.tex").write_text("\n".join(L))
+        L += ["\\end{groupplot}", "\\end{tikzpicture}", "", "\\vspace{2pt}",
+              f"\\ref{{leg:int-{a}-{b}}}", ""]
+        texto = "\n".join(L).replace("ymin=0,", f"ymin=0, ymax={ymax * 1.1:.0f},")
+        (SAIDA / f"fig_interacao_{a}_{b}.tex").write_text(texto)
+
+    # ---------------------------------------------------------------------------
+    # 9. Altura da faixa: medição auxiliar no alvo, fora do desenho fatorial
+    #    (dados/faixa/hNN/, uma configuração por cena, run_experiments --extra)
+    # ---------------------------------------------------------------------------
+    faixa = DADOS / "faixa"
+    regs = []
+    for sub in sorted(faixa.glob("h*")) if faixa.exists() else []:
+        arq = sub / "execucoes.csv"
+        if not arq.exists():
+            continue
+        h = int(sub.name[1:])
+        for r in pd.read_csv(arq).itertuples():
+            regs.append(dict(h=h, cena=r.cena, geo=r.geometria_us_media / 1000,
+                             des=r.desenho_us_media / 1000, apr=r.apresentacao_us_media / 1000,
+                             tot=r.total_us_media / 1000, sram=r.estatico_b))
+    if regs:
+        fx = pd.DataFrame(regs).groupby(["cena", "h"]).mean().reset_index()
+        fx.to_csv(SAIDA / "faixa.csv", index=False)
+        linhas, grupos = [], []
+        for cena in [c for c in CENAS if c in set(fx["cena"])]:
+            d = fx[fx["cena"] == cena].sort_values("h")
+            base = d[d["h"] == 16]["tot"]
+            grupos.append(len(linhas))
+            for i, r in enumerate(d.itertuples()):
+                rel = num(r.tot / base.iloc[0], 2) if not base.empty else "--"
+                linhas.append([nome_cena(cena) if i == 0 else "", str(r.h),
+                               str(-(-240 // r.h)), num(r.des, 1), num(r.apr, 1),
+                               num(r.tot, 1), rel, num(r.sram / 1024, 1)])
+        tabela_latex(SAIDA / "faixa.tex",
+                     "Tempo de quadro em função da altura da faixa, no ESP32",
+                     "tab:faixa",
+                     ["Cena", "Altura", "Faixas", "Desenho", "Apresentação", "Total",
+                      "Relativo", "SRAM"], linhas, "lrrrrrrr", grupos=grupos,
+                     nota="Configuração de referência (\\emph{z-buffer}, função de aresta, "
+                          "plano, \\texttt{float}, \\emph{culling} ligado), uma execução por "
+                          "altura sobre a órbita completa. Tempos em ms; Relativo: tempo total "
+                          "dividido pelo da faixa de 16 linhas; SRAM: memória estática (KB). "
+                          "As alturas vão até a maior que cabe na memória em cada cena.")
+
+    # ---------------------------------------------------------------------------
+    # 10. Números citados no texto
+    # ---------------------------------------------------------------------------
+    L = ["% gerado por tools/analyze.py — não editar"]
+    L += [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in macros.items()]
+    (SAIDA / "numeros.tex").write_text("\n".join(L) + "\n")
+    velho = SAIDA / "completude.tex"
+    if velho.exists():
+        velho.unlink()  # substituído por numeros.tex
 
     try:
         onde = SAIDA.relative_to(RAIZ)

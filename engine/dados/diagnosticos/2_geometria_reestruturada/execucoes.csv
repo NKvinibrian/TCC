@@ -1,0 +1,7 @@
+execucao,escalar,raster,vis,shade,cull,cena,rep,quadros,geometria_us_media,geometria_us_dp,desenho_us_media,desenho_us_dp,apresentacao_us_media,apresentacao_us_dp,total_us_media,fps,perdidos_33ms,estatico_b,heap_pico_b,ram_link_b,flash_b,estouro_total
+float-edge-zbuffer-flat-on-modelo-r1,float,edge,zbuffer,flat,on,modelo,1,512,4822.5,49.3,18608.8,434.6,7773.4,118.6,31204.7,32.05,0.0,95000,7476,117180,331776,0
+float-edge-zbuffer-gouraud-on-modelo-r1,float,edge,zbuffer,gouraud,on,modelo,1,512,5072.8,37.3,20141.7,492.2,7803.0,125.0,33017.5,30.29,0.5195,97116,7480,119292,331856,0
+float-edge-paint-flat-on-modelo-r1,float,edge,paint,flat,on,modelo,1,512,7265.2,99.1,6221.2,107.1,10196.7,128.5,23683.2,42.22,0.0,84760,7472,106940,331776,0
+fx16-edge-zbuffer-flat-on-modelo-r1,fx16,edge,zbuffer,flat,on,modelo,1,512,14168.6,133.2,24470.9,624.6,7780.9,146.9,46420.5,21.54,1.0,95000,7476,117176,336928,0
+fx16-edge-zbuffer-gouraud-on-modelo-r1,fx16,edge,zbuffer,gouraud,on,modelo,1,512,15043.0,67.7,40033.4,1156.5,7550.2,243.8,62626.6,15.97,1.0,97116,7480,119288,337360,0
+float-edge-paint-gouraud-off-modelo-r1,float,edge,paint,gouraud,off,modelo,1,512,13768.0,52.6,31431.6,1127.4,7900.9,194.7,53100.4,18.83,1.0,86876,7476,109052,332048,0

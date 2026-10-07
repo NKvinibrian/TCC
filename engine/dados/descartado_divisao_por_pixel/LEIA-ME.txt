@@ -1,0 +1,20 @@
+Segunda campanha, interrompida em 03/10/2026, às 22h45, com 195 das 384
+execuções: as 192 em float (menos a célula float/scanline/pintor/Gouraud/
+culling desligado/Modelo, perdida numa desconexão USB) e as primeiras em
+Q16.16. Já mede as três parcelas do quadro (geometria, desenho e
+apresentação), com o estágio geométrico reestruturado. controle/ é a medição
+com -D E3D_SO_LIMPEZA desta mesma versão.
+
+Foi descartada porque o laço por pixel calculava as coordenadas baricêntricas
+com TRÊS DIVISÕES por pixel (ScalarTraits::ratio(w_i, area2)), na
+interpolação de profundidade do z-buffer e na de intensidade do Gouraud. Em
+float, a divisão é sequência de software no ESP32; em Q16.16, divisão de 64
+bits. Isso respondia por boa parte do custo do z-buffer (~300 ciclos por pixel
+no Cubo) e do Gouraud, e não pesava no pintor com sombreamento plano, que não
+interpola nada — a comparação entre as variantes media a divisão, não os
+algoritmos. A correção calcula o recíproco da área uma vez por triângulo e
+multiplica por pixel (RasterTri::inv_area2).
+
+Estes dados ficam como registro do efeito da correção.
+
+quadros.csv.gz: uma linha por quadro, compactado.

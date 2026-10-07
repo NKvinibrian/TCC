@@ -21,12 +21,18 @@ Retomada automática: execuções já presentes em execucoes.csv são puladas, d
 modo que a campanha pode ser interrompida e continuada sem perder o que já foi
 medido.
 
+O TEMPO DE QUADRO TEM TRÊS PARCELAS, medidas pelo relógio do alvo e somadas
+aqui: a geometria (begin_frame: transformação, iluminação, recorte, culling e
+a ordenação do pintor), o desenho (o laço de faixas) e a apresentação (a
+espera pelo barramento). O total, a taxa de quadros e os quadros perdidos são
+calculados sobre a soma das três.
+
 Medição de controle (--controle): o mesmo binário com -D E3D_SO_LIMPEZA, que
-pula a rasterização e mede só o que antecede o primeiro pixel — limpeza das
-faixas, laço de bandas e a geometria de begin_frame. Grava em dados/controle/,
-separado da campanha. O fator rasterização não entra nesse binário, então basta
-um nível dele:
-    python3 tools/run_experiments.py --controle --filtro raster=edge --reps 1
+pula a rasterização; o tempo de desenho passa a ser só a limpeza das faixas e o
+laço de bandas, que não dependem da configuração. Grava em dados/controle/,
+separado da campanha. Basta a configuração de referência em cada cena:
+    python3 tools/run_experiments.py --controle --reps 1 \
+        --filtro escalar=float raster=edge vis=zbuffer shade=flat cull=on
 
 Uso:
     python3 tools/run_experiments.py --reps 3
@@ -64,12 +70,13 @@ MACRO = {"escalar": "E3D_SCALAR", "raster": "E3D_RASTER", "vis": "E3D_VISIBILITY
 CENAS = ["cubo", "esfera", "modelo", "composta"]
 
 COLUNAS_QUADRO = ["execucao", "escalar", "raster", "vis", "shade", "cull", "cena", "rep",
-                  "quadro", "desenho_us", "apresentacao_us", "submetidos", "cortados",
-                  "rasterizados", "estouro"]
+                  "quadro", "geometria_us", "desenho_us", "apresentacao_us", "submetidos",
+                  "cortados", "rasterizados", "estouro"]
 COLUNAS_EXEC = ["execucao", "escalar", "raster", "vis", "shade", "cull", "cena", "rep",
-                "quadros", "desenho_us_media", "desenho_us_dp", "apresentacao_us_media",
-                "apresentacao_us_dp", "total_us_media", "fps", "perdidos_33ms",
-                "estatico_b", "heap_pico_b", "ram_link_b", "flash_b", "estouro_total"]
+                "quadros", "geometria_us_media", "geometria_us_dp", "desenho_us_media",
+                "desenho_us_dp", "apresentacao_us_media", "apresentacao_us_dp",
+                "total_us_media", "fps", "perdidos_33ms", "estatico_b", "heap_pico_b",
+                "ram_link_b", "flash_b", "estouro_total"]
 
 
 # --- pyserial vive no Python do PlatformIO; reexecuta lá se preciso ----------
@@ -201,8 +208,10 @@ def coletar(porta, espera=180.0):
                         chave, valor = campo.split("=", 1)
                         meta[chave] = valor
                 continue
+            # quadro, geometria, desenho, apresentação, submetidos, cortados,
+            # rasterizados, estouro — o "#csv" do alvo
             partes = linha.split(",")
-            if len(partes) == 7:
+            if len(partes) == 8:
                 try:
                     linhas.append([int(x) for x in partes])
                 except ValueError:
@@ -211,13 +220,16 @@ def coletar(porta, espera=180.0):
 
 
 def descritivas(linhas):
-    desenho = [l[1] for l in linhas]
-    apres = [l[2] for l in linhas]
-    total = [a + b for a, b in zip(desenho, apres)]
+    geo = [l[1] for l in linhas]
+    desenho = [l[2] for l in linhas]
+    apres = [l[3] for l in linhas]
+    total = [g + d + a for g, d, a in zip(geo, desenho, apres)]
     dp = lambda v: statistics.stdev(v) if len(v) > 1 else 0.0
     media_total = statistics.mean(total)
     return {
         "quadros": len(linhas),
+        "geometria_us_media": round(statistics.mean(geo), 1),
+        "geometria_us_dp": round(dp(geo), 1),
         "desenho_us_media": round(statistics.mean(desenho), 1),
         "desenho_us_dp": round(dp(desenho), 1),
         "apresentacao_us_media": round(statistics.mean(apres), 1),
@@ -228,7 +240,7 @@ def descritivas(linhas):
         "fps": round(1e6 / media_total, 2) if media_total else 0,
         # Métrica 5: fração de quadros que estouram o orçamento de 33 ms.
         "perdidos_33ms": round(sum(1 for t in total if t > 33000) / len(total), 4),
-        "estouro_total": sum(l[6] for l in linhas),
+        "estouro_total": sum(l[7] for l in linhas),
     }
 
 
@@ -264,14 +276,22 @@ def main():
                          "descobrir antes da campanha se alguma estoura a SRAM")
     ap.add_argument("--controle", action="store_true",
                     help="medição de controle com -D E3D_SO_LIMPEZA, gravada em dados/controle/")
+    ap.add_argument("--dados", default=None,
+                    help="diretório de saída alternativo, para medições de diagnóstico que "
+                         "não fazem parte da campanha")
+    ap.add_argument("--extra", default="",
+                    help="macros de compilação acrescentadas a todas as combinações, ex.: "
+                         "\"-D E3D_BAND_H=24\" (medições auxiliares; use com --dados)")
     ap.add_argument("--verboso", action="store_true")
     args = ap.parse_args()
 
     global DADOS
-    extra = ""
+    if args.dados:
+        DADOS = pathlib.Path(args.dados).resolve()
+    extra = (" " + args.extra) if args.extra else ""
     if args.controle:
         DADOS = DADOS / "controle"
-        extra = " -D E3D_SO_LIMPEZA"
+        extra += " -D E3D_SO_LIMPEZA"
 
     restricao = dict(f.split("=", 1) for f in args.filtro)
     DADOS.mkdir(parents=True, exist_ok=True)
@@ -372,7 +392,7 @@ def main():
             # checagem, uma gravação silenciosamente falha produziria dados da
             # configuração anterior, com o rótulo da nova.
             esperado = {"escalar": cfg["escalar"], "raster": cfg["raster"],
-                        "vis": cfg["vis"], "cena": cena,
+                        "vis": cfg["vis"], "shade": cfg["shade"], "cena": cena,
                         "cull": "1" if cfg["cull"] == "on" else "0"}
             divergente = [k for k, v in esperado.items() if meta.get(k) != v]
             if divergente:
@@ -384,7 +404,8 @@ def main():
             anexar(DADOS / "quadros.csv", COLUNAS_QUADRO,
                    [[eid] + comum + l for l in linhas])
             anexar(DADOS / "execucoes.csv", COLUNAS_EXEC, [[eid] + comum + [
-                d["quadros"], d["desenho_us_media"], d["desenho_us_dp"],
+                d["quadros"], d["geometria_us_media"], d["geometria_us_dp"],
+                d["desenho_us_media"], d["desenho_us_dp"],
                 d["apresentacao_us_media"], d["apresentacao_us_dp"], d["total_us_media"],
                 d["fps"], d["perdidos_33ms"], int(meta.get("estatico", 0)),
                 int(meta.get("heap_pico_uso", 0)), ram, flash, d["estouro_total"]]])
@@ -392,7 +413,8 @@ def main():
             feito += 1
             decorrido = time.time() - inicio
             resta = decorrido / feito * (total - feito)
-            print(f"   rep {rep}: {d['fps']:.1f} fps · desenho "
+            print(f"   rep {rep}: {d['fps']:.1f} fps · geometria "
+                  f"{d['geometria_us_media']/1000:.2f} ms · desenho "
                   f"{d['desenho_us_media']/1000:.2f} ms · apresentação "
                   f"{d['apresentacao_us_media']/1000:.2f} ms · perdidos "
                   f"{d['perdidos_33ms']*100:.1f}% · estático {meta.get('estatico')} B "

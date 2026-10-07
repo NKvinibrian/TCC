@@ -1,22 +1,27 @@
 \begin{tabela}[H]
     \centering
-    \caption{Fração da variação do tempo por quadro explicada por cada termo da ANOVA fatorial}
+    \caption{Fração da variação explicada por cada termo da ANOVA}
     \label{tab:anova}
     {\footnotesize
     \begin{tabular}{lrrrr}
         \toprule
         \textbf{Termo} & \textbf{Cubo} & \textbf{Esfera} & \textbf{Modelo} & \textbf{Composta} \\
         \midrule
-        Visibilidade & 13,0 & 12,7 & 13,1 & 16,9 \\
-        Rasterização & 0,1 & 0,9 & 3,0 & 0,0 \\
-        Sombreamento & 11,1 & 10,2 & 6,8 & 6,8 \\
-        Aritmética & 27,7 & 22,3 & 13,3 & 14,5 \\
-        \emph{Backface culling} & 33,0 & 39,2 & 51,3 & 47,6 \\
-        Resíduo (entre repetições) & 15,0761 & 14,7020 & 12,4676 & 14,1809 \\
+        Visibilidade & 40,5 & 17,5 & 3,3 & 38,4 \\
+        Rasterização & 4,4 & 0,2 & 0,0 & 1,2 \\
+        Sombreamento & 13,1 & 7,0 & 2,1 & 14,3 \\
+        Aritmética & 12,7 & 24,9 & 41,8 & 16,1 \\
+        \emph{Backface culling} & 18,6 & 43,4 & 48,4 & 19,9 \\
+        Visibilidade $\times$ Sombreamento & 1,3 & 1,5 & 0,9 & 1,6 \\
+        Visibilidade $\times$ Aritmética & 1,4 & 1,0 & 0,7 & 1,2 \\
+        Visibilidade $\times$ \emph{Backface culling} & 2,0 & 0,4 & 0,0 & 1,7 \\
+        Sombreamento $\times$ Aritmética & 2,2 & 0,8 & 0,0 & 2,3 \\
+        Aritmética $\times$ \emph{Backface culling} & 1,1 & 1,8 & 1,8 & 1,1 \\
+        Resíduo (entre repetições) & 0,0000 & 0,0000 & 0,0000 & 0,0000 \\
         \bottomrule
     \end{tabular}
     }
 
     \vspace{2pt}
-    {\footnotesize FONTE: O autor. Valores de $\eta^2$, em \%. Termos com $\eta^2 \geq 1\%$ em alguma cena; todos os termos listados têm $p < 0{,}001$.}
+    {\footnotesize FONTE: O autor. Valores de $\eta^2$, em \%, sobre o tempo de processamento (geometria e desenho). Termos com $\eta^2 \geq 1\%$ em alguma cena; todos os termos listados têm $p < 0{,}001$.}
 \end{tabela}

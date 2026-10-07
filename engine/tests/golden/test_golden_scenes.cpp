@@ -61,6 +61,7 @@ std::vector<Color> render(scenes::Id id, RenderStats& stats, int frame = kFrame)
     headless::HeadlessDisplay    disp(kW, kH);
     std::vector<Color>           band(static_cast<std::size_t>(kW) * kH);
     std::vector<CameraVertex<S>> verts(mesh.vertex_count);
+    std::vector<S>               inten(mesh.vertex_count);
     std::vector<ScreenTri<S>>    tris(static_cast<std::size_t>(mesh.triangle_count) *
                                    kMaxTrisPerInput);
     std::vector<Depth>           depth(static_cast<std::size_t>(kW) * kH);
@@ -70,6 +71,7 @@ std::vector<Color> render(scenes::Id id, RenderStats& stats, int frame = kFrame)
     b.triangles    = tris.data();
     b.tri_capacity = static_cast<int>(tris.size());
     b.depth        = depth.data();
+    b.intensity    = inten.data();
 
     Renderer<C> r(b);
     stats.reset();

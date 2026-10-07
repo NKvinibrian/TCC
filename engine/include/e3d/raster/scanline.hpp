@@ -37,7 +37,13 @@ namespace detail {
 // Divisões inteiras com arredondamento definido também para operandos
 // negativos. A divisão de C++ trunca em direção a zero, o que daria o intervalo
 // errado do lado esquerdo da tela.
-constexpr std::int64_t div_floor(std::int64_t a, std::int64_t b) noexcept {
+//
+// EM 32 BITS, de propósito. São até três por linha de cada triângulo, e no
+// Xtensa a divisão de 64 bits é rotina de software, enquanto a de 32 bits é
+// instrução do processador. Os operandos cabem: os valores de aresta não passam
+// de ~3e8 e os incrementos, de ~2e5 (orçamento de bits em clip.hpp), de modo
+// que a + b - 1 também não estoura.
+constexpr std::int32_t div_floor(std::int32_t a, std::int32_t b) noexcept {
     if (b < 0) {
         a = -a;
         b = -b;
@@ -45,7 +51,7 @@ constexpr std::int64_t div_floor(std::int64_t a, std::int64_t b) noexcept {
     return (a >= 0) ? a / b : -((-a + b - 1) / b);
 }
 
-constexpr std::int64_t div_ceil(std::int64_t a, std::int64_t b) noexcept {
+constexpr std::int32_t div_ceil(std::int32_t a, std::int32_t b) noexcept {
     if (b < 0) {
         a = -a;
         b = -b;
@@ -87,11 +93,11 @@ struct ScanlineRaster {
                 }
                 // x >= x0 - w/a  (a > 0)   ou   x <= x0 - w/a  (a < 0)
                 if (a > 0) {
-                    const std::int64_t lim = x0 + detail::div_ceil(-w[i], a);
-                    if (lim > xa) xa = static_cast<int>(lim);
+                    const std::int32_t lim = x0 + detail::div_ceil(-w[i], a);
+                    if (lim > xa) xa = lim;
                 } else {
-                    const std::int64_t lim = x0 + detail::div_floor(-w[i], a);
-                    if (lim < xb) xb = static_cast<int>(lim);
+                    const std::int32_t lim = x0 + detail::div_floor(-w[i], a);
+                    if (lim < xb) xb = lim;
                 }
             }
             if (vazio || xa > xb) continue;

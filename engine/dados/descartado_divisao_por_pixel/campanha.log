@@ -1,0 +1,365 @@
+=== 2026-10-03 21:10 campanha completa: geometria cronometrada, estágio geométrico reestruturado
+base: 84346f5 + alterações não versionadas:
+ engine/esp32/src/main.cpp                |  63 ++++++++++-----
+ engine/include/e3d/pipeline/geometry.hpp |  63 ++++++++++-----
+ engine/include/e3d/pipeline/renderer.hpp | 134 +++++++++++++++++++++----------
+ engine/tools/run_experiments.py          |  55 ++++++++-----
+ 4 files changed, 218 insertions(+), 97 deletions(-)
+=== 2026-10-03 21:10 controle (-D E3D_SO_LIMPEZA)
+4 combinações a gravar, 4 execuções a medir (0 já feitas)
+4 combinações a gravar, 4 execuções a medir (0 já feitas)
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=on cena=cubo
+   rep 1: 61.8 fps · geometria 0.14 ms · desenho 0.65 ms · apresentação 15.40 ms · perdidos 0.0% · estático 31920 B · flash 312416 B  [1/4, faltam 1 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=on cena=esfera
+   rep 1: 56.5 fps · geometria 1.55 ms · desenho 0.65 ms · apresentação 15.48 ms · perdidos 0.0% · estático 56928 B · flash 319376 B  [2/4, faltam 1 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=on cena=modelo
+   rep 1: 48.0 fps · geometria 4.63 ms · desenho 0.65 ms · apresentação 15.56 ms · perdidos 0.0% · estático 95000 B · flash 330032 B  [3/4, faltam 0 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=on cena=composta
+   rep 1: 61.1 fps · geometria 0.30 ms · desenho 0.65 ms · apresentação 15.41 ms · perdidos 0.0% · estático 35520 B · flash 313984 B  [4/4, faltam 0 min]
+
+concluído: 4 execuções em 1.8 min
+=== 2026-10-03 21:12 campanha (3 repetições)
+128 combinações a gravar, 384 execuções a medir (0 já feitas)
+128 combinações a gravar, 384 execuções a medir (0 já feitas)
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=on cena=cubo
+   rep 1: 43.3 fps · geometria 0.12 ms · desenho 15.61 ms · apresentação 7.35 ms · perdidos 0.0% · estático 31920 B · flash 314160 B  [1/384, faltam 192 min]
+   rep 2: 43.3 fps · geometria 0.12 ms · desenho 15.61 ms · apresentação 7.35 ms · perdidos 0.0% · estático 31920 B · flash 314160 B  [2/384, faltam 147 min]
+   rep 3: 43.3 fps · geometria 0.12 ms · desenho 15.61 ms · apresentação 7.35 ms · perdidos 0.0% · estático 31920 B · flash 314160 B  [3/384, faltam 132 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=on cena=esfera
+   rep 1: 36.5 fps · geometria 1.67 ms · desenho 18.65 ms · apresentação 7.09 ms · perdidos 0.0% · estático 56928 B · flash 321088 B  [4/384, faltam 151 min]
+   rep 2: 36.5 fps · geometria 1.67 ms · desenho 18.65 ms · apresentação 7.09 ms · perdidos 0.0% · estático 56928 B · flash 321088 B  [5/384, faltam 145 min]
+   rep 3: 36.5 fps · geometria 1.67 ms · desenho 18.65 ms · apresentação 7.09 ms · perdidos 0.0% · estático 56928 B · flash 321088 B  [6/384, faltam 140 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=on cena=modelo
+   rep 1: 32.0 fps · geometria 4.82 ms · desenho 18.61 ms · apresentação 7.77 ms · perdidos 0.0% · estático 95000 B · flash 331776 B  [7/384, faltam 152 min]
+   rep 2: 32.0 fps · geometria 4.82 ms · desenho 18.61 ms · apresentação 7.77 ms · perdidos 0.0% · estático 95000 B · flash 331776 B  [8/384, faltam 149 min]
+   rep 3: 32.0 fps · geometria 4.82 ms · desenho 18.61 ms · apresentação 7.77 ms · perdidos 0.0% · estático 95000 B · flash 331776 B  [9/384, faltam 147 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=on cena=composta
+   rep 1: 44.0 fps · geometria 0.34 ms · desenho 14.32 ms · apresentação 8.08 ms · perdidos 0.0% · estático 35520 B · flash 315744 B  [10/384, faltam 151 min]
+   rep 2: 44.0 fps · geometria 0.34 ms · desenho 14.32 ms · apresentação 8.08 ms · perdidos 0.0% · estático 35520 B · flash 315744 B  [11/384, faltam 146 min]
+   rep 3: 44.0 fps · geometria 0.34 ms · desenho 14.32 ms · apresentação 8.08 ms · perdidos 0.0% · estático 35520 B · flash 315744 B  [12/384, faltam 142 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=off cena=cubo
+   rep 1: 28.1 fps · geometria 0.18 ms · desenho 28.49 ms · apresentação 6.98 ms · perdidos 100.0% · estático 31920 B · flash 314176 B  [13/384, faltam 148 min]
+   rep 2: 28.1 fps · geometria 0.18 ms · desenho 28.49 ms · apresentação 6.98 ms · perdidos 100.0% · estático 31920 B · flash 314176 B  [14/384, faltam 148 min]
+   rep 3: 28.1 fps · geometria 0.18 ms · desenho 28.49 ms · apresentação 6.98 ms · perdidos 100.0% · estático 31920 B · flash 314176 B  [15/384, faltam 148 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=off cena=esfera
+   rep 1: 22.2 fps · geometria 3.62 ms · desenho 35.20 ms · apresentação 6.29 ms · perdidos 100.0% · estático 56928 B · flash 321104 B  [16/384, faltam 155 min]
+   rep 2: 22.2 fps · geometria 3.62 ms · desenho 35.19 ms · apresentação 6.29 ms · perdidos 100.0% · estático 56928 B · flash 321104 B  [17/384, faltam 156 min]
+   rep 3: 22.2 fps · geometria 3.62 ms · desenho 35.19 ms · apresentação 6.29 ms · perdidos 100.0% · estático 56928 B · flash 321104 B  [18/384, faltam 158 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=off cena=modelo
+   rep 1: 19.7 fps · geometria 8.82 ms · desenho 35.01 ms · apresentação 6.84 ms · perdidos 100.0% · estático 95000 B · flash 331776 B  [19/384, faltam 164 min]
+   rep 2: 19.7 fps · geometria 8.82 ms · desenho 35.01 ms · apresentação 6.84 ms · perdidos 100.0% · estático 95000 B · flash 331776 B  [20/384, faltam 166 min]
+   rep 3: 19.7 fps · geometria 8.82 ms · desenho 35.01 ms · apresentação 6.84 ms · perdidos 100.0% · estático 95000 B · flash 331776 B  [21/384, faltam 167 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=flat cull=off cena=composta
+   rep 1: 29.5 fps · geometria 0.52 ms · desenho 25.84 ms · apresentação 7.50 ms · perdidos 67.2% · estático 35520 B · flash 315760 B  [22/384, faltam 169 min]
+   rep 2: 29.5 fps · geometria 0.52 ms · desenho 25.84 ms · apresentação 7.51 ms · perdidos 67.2% · estático 35520 B · flash 315760 B  [23/384, faltam 168 min]
+   rep 3: 29.5 fps · geometria 0.52 ms · desenho 25.84 ms · apresentação 7.51 ms · perdidos 67.2% · estático 35520 B · flash 315760 B  [24/384, faltam 166 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=gouraud cull=on cena=cubo
+   rep 1: 40.3 fps · geometria 0.17 ms · desenho 17.37 ms · apresentação 7.28 ms · perdidos 0.0% · estático 32016 B · flash 314304 B  [25/384, faltam 166 min]
+   rep 2: 40.3 fps · geometria 0.17 ms · desenho 17.37 ms · apresentação 7.28 ms · perdidos 0.0% · estático 32016 B · flash 314304 B  [26/384, faltam 163 min]
+   rep 3: 40.3 fps · geometria 0.17 ms · desenho 17.37 ms · apresentação 7.28 ms · perdidos 0.0% · estático 32016 B · flash 314304 B  [27/384, faltam 161 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=gouraud cull=on cena=esfera
+   rep 1: 34.2 fps · geometria 1.91 ms · desenho 20.21 ms · apresentação 7.08 ms · perdidos 0.0% · estático 57864 B · flash 321168 B  [28/384, faltam 162 min]
+   rep 2: 34.2 fps · geometria 1.91 ms · desenho 20.21 ms · apresentação 7.08 ms · perdidos 0.0% · estático 57864 B · flash 321168 B  [29/384, faltam 160 min]
+   rep 3: 34.2 fps · geometria 1.91 ms · desenho 20.21 ms · apresentação 7.08 ms · perdidos 0.0% · estático 57864 B · flash 321168 B  [30/384, faltam 158 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=gouraud cull=on cena=modelo
+   rep 1: 30.3 fps · geometria 5.07 ms · desenho 20.14 ms · apresentação 7.80 ms · perdidos 51.8% · estático 97116 B · flash 331856 B  [31/384, faltam 159 min]
+   rep 2: 30.3 fps · geometria 5.07 ms · desenho 20.14 ms · apresentação 7.80 ms · perdidos 51.9% · estático 97116 B · flash 331856 B  [32/384, faltam 158 min]
+   rep 3: 30.3 fps · geometria 5.07 ms · desenho 20.14 ms · apresentação 7.80 ms · perdidos 51.8% · estático 97116 B · flash 331856 B  [33/384, faltam 157 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=gouraud cull=on cena=composta
+   rep 1: 41.4 fps · geometria 0.52 ms · desenho 15.63 ms · apresentação 8.01 ms · perdidos 0.0% · estático 35904 B · flash 315856 B  [34/384, faltam 157 min]
+   rep 2: 41.4 fps · geometria 0.52 ms · desenho 15.63 ms · apresentação 8.01 ms · perdidos 0.0% · estático 35904 B · flash 315856 B  [35/384, faltam 155 min]
+   rep 3: 41.4 fps · geometria 0.52 ms · desenho 15.63 ms · apresentação 8.01 ms · perdidos 0.0% · estático 35904 B · flash 315856 B  [36/384, faltam 153 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=gouraud cull=off cena=cubo
+   rep 1: 26.1 fps · geometria 0.23 ms · desenho 31.17 ms · apresentação 6.97 ms · perdidos 100.0% · estático 32016 B · flash 314208 B  [37/384, faltam 155 min]
+   rep 2: 26.1 fps · geometria 0.23 ms · desenho 31.17 ms · apresentação 6.97 ms · perdidos 100.0% · estático 32016 B · flash 314208 B  [38/384, faltam 154 min]
+   rep 3: 26.1 fps · geometria 0.23 ms · desenho 31.17 ms · apresentação 6.97 ms · perdidos 100.0% · estático 32016 B · flash 314208 B  [39/384, faltam 153 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=gouraud cull=off cena=esfera
+   rep 1: 21.6 fps · geometria 3.32 ms · desenho 36.59 ms · apresentação 6.32 ms · perdidos 100.0% · estático 57864 B · flash 321072 B  [40/384, faltam 156 min]
+   rep 2: 21.6 fps · geometria 3.32 ms · desenho 36.59 ms · apresentação 6.32 ms · perdidos 100.0% · estático 57864 B · flash 321072 B  [41/384, faltam 156 min]
+   rep 3: 21.6 fps · geometria 3.32 ms · desenho 36.59 ms · apresentação 6.31 ms · perdidos 100.0% · estático 57864 B · flash 321072 B  [42/384, faltam 156 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=gouraud cull=off cena=modelo
+   rep 1: 19.4 fps · geometria 7.84 ms · desenho 36.85 ms · apresentação 6.88 ms · perdidos 100.0% · estático 97116 B · flash 331760 B  [43/384, faltam 158 min]
+   rep 2: 19.4 fps · geometria 7.84 ms · desenho 36.85 ms · apresentação 6.88 ms · perdidos 100.0% · estático 97116 B · flash 331760 B  [44/384, faltam 158 min]
+   rep 3: 19.4 fps · geometria 7.84 ms · desenho 36.85 ms · apresentação 6.88 ms · perdidos 100.0% · estático 97116 B · flash 331760 B  [45/384, faltam 159 min]
+
+=== escalar=float raster=edge vis=zbuffer shade=gouraud cull=off cena=composta
+   rep 1: 27.9 fps · geometria 0.63 ms · desenho 27.74 ms · apresentação 7.43 ms · perdidos 92.2% · estático 35904 B · flash 315760 B  [46/384, faltam 159 min]
+   rep 2: 27.9 fps · geometria 0.63 ms · desenho 27.74 ms · apresentação 7.43 ms · perdidos 92.2% · estático 35904 B · flash 315760 B  [47/384, faltam 159 min]
+   rep 3: 27.9 fps · geometria 0.63 ms · desenho 27.74 ms · apresentação 7.43 ms · perdidos 92.2% · estático 35904 B · flash 315760 B  [48/384, faltam 158 min]
+
+=== escalar=float raster=edge vis=paint shade=flat cull=on cena=cubo
+   rep 1: 61.6 fps · geometria 0.16 ms · desenho 3.05 ms · apresentação 13.03 ms · perdidos 0.0% · estático 21680 B · flash 314336 B  [49/384, faltam 157 min]
+   rep 2: 61.6 fps · geometria 0.16 ms · desenho 3.05 ms · apresentação 13.03 ms · perdidos 0.0% · estático 21680 B · flash 314336 B  [50/384, faltam 155 min]
+   rep 3: 61.6 fps · geometria 0.16 ms · desenho 3.05 ms · apresentação 13.03 ms · perdidos 0.0% · estático 21680 B · flash 314336 B  [51/384, faltam 152 min]
+
+=== escalar=float raster=edge vis=paint shade=flat cull=on cena=esfera
+   rep 1: 53.9 fps · geometria 2.28 ms · desenho 4.56 ms · apresentação 11.70 ms · perdidos 0.0% · estático 46688 B · flash 321120 B  [52/384, faltam 152 min]
+   rep 2: 53.9 fps · geometria 2.28 ms · desenho 4.56 ms · apresentação 11.70 ms · perdidos 0.0% · estático 46688 B · flash 321120 B  [53/384, faltam 150 min]
+   rep 3: 53.9 fps · geometria 2.28 ms · desenho 4.56 ms · apresentação 11.70 ms · perdidos 0.0% · estático 46688 B · flash 321120 B  [54/384, faltam 148 min]
+
+=== escalar=float raster=edge vis=paint shade=flat cull=on cena=modelo
+   rep 1: 42.2 fps · geometria 7.27 ms · desenho 6.22 ms · apresentação 10.20 ms · perdidos 0.0% · estático 84760 B · flash 331776 B  [55/384, faltam 148 min]
+   rep 2: 42.2 fps · geometria 7.27 ms · desenho 6.22 ms · apresentação 10.20 ms · perdidos 0.0% · estático 84760 B · flash 331776 B  [56/384, faltam 146 min]
+   rep 3: 42.2 fps · geometria 7.26 ms · desenho 6.22 ms · apresentação 10.20 ms · perdidos 0.0% · estático 84760 B · flash 331776 B  [57/384, faltam 145 min]
+
+=== escalar=float raster=edge vis=paint shade=flat cull=on cena=composta
+   rep 1: 60.5 fps · geometria 0.42 ms · desenho 2.67 ms · apresentação 13.43 ms · perdidos 0.0% · estático 25280 B · flash 315920 B  [58/384, faltam 144 min]
+   rep 2: 60.5 fps · geometria 0.42 ms · desenho 2.67 ms · apresentação 13.43 ms · perdidos 0.0% · estático 25280 B · flash 315920 B  [59/384, faltam 143 min]
+   rep 3: 60.5 fps · geometria 0.42 ms · desenho 2.67 ms · apresentação 13.44 ms · perdidos 0.0% · estático 25280 B · flash 315920 B  [60/384, faltam 141 min]
+
+=== escalar=float raster=edge vis=paint shade=flat cull=off cena=cubo
+   rep 1: 61.3 fps · geometria 0.24 ms · desenho 5.56 ms · apresentação 10.53 ms · perdidos 0.0% · estático 21680 B · flash 314336 B  [61/384, faltam 140 min]
+   rep 2: 61.3 fps · geometria 0.24 ms · desenho 5.56 ms · apresentação 10.53 ms · perdidos 0.0% · estático 21680 B · flash 314336 B  [62/384, faltam 139 min]
+   rep 3: 61.3 fps · geometria 0.24 ms · desenho 5.56 ms · apresentação 10.53 ms · perdidos 0.0% · estático 21680 B · flash 314336 B  [63/384, faltam 137 min]
+
+=== escalar=float raster=edge vis=paint shade=flat cull=off cena=esfera
+   rep 1: 43.6 fps · geometria 5.72 ms · desenho 9.45 ms · apresentação 7.74 ms · perdidos 0.0% · estático 46688 B · flash 321120 B  [64/384, faltam 137 min]
+   rep 2: 43.6 fps · geometria 5.72 ms · desenho 9.45 ms · apresentação 7.74 ms · perdidos 0.0% · estático 46688 B · flash 321120 B  [65/384, faltam 136 min]
+   rep 3: 43.6 fps · geometria 5.72 ms · desenho 9.45 ms · apresentação 7.74 ms · perdidos 0.0% · estático 46688 B · flash 321120 B  [66/384, faltam 135 min]
+
+=== escalar=float raster=edge vis=paint shade=flat cull=off cena=modelo
+   rep 1: 28.5 fps · geometria 14.65 ms · desenho 12.40 ms · apresentação 8.07 ms · perdidos 100.0% · estático 84760 B · flash 331792 B  [67/384, faltam 135 min]
+   rep 2: 28.5 fps · geometria 14.65 ms · desenho 12.40 ms · apresentação 8.07 ms · perdidos 100.0% · estático 84760 B · flash 331792 B  [68/384, faltam 135 min]
+   rep 3: 28.5 fps · geometria 14.65 ms · desenho 12.40 ms · apresentação 8.07 ms · perdidos 100.0% · estático 84760 B · flash 331792 B  [69/384, faltam 134 min]
+
+=== escalar=float raster=edge vis=paint shade=flat cull=off cena=composta
+   rep 1: 59.4 fps · geometria 0.71 ms · desenho 4.72 ms · apresentação 11.41 ms · perdidos 0.0% · estático 25280 B · flash 315920 B  [70/384, faltam 134 min]
+   rep 2: 59.4 fps · geometria 0.71 ms · desenho 4.72 ms · apresentação 11.41 ms · perdidos 0.0% · estático 25280 B · flash 315920 B  [71/384, faltam 132 min]
+   rep 3: 59.4 fps · geometria 0.71 ms · desenho 4.72 ms · apresentação 11.41 ms · perdidos 0.0% · estático 25280 B · flash 315920 B  [72/384, faltam 131 min]
+
+=== escalar=float raster=edge vis=paint shade=gouraud cull=on cena=cubo
+   rep 1: 47.7 fps · geometria 0.23 ms · desenho 12.29 ms · apresentação 8.45 ms · perdidos 0.0% · estático 21776 B · flash 314624 B  [73/384, faltam 131 min]
+   rep 2: 47.7 fps · geometria 0.23 ms · desenho 12.29 ms · apresentação 8.45 ms · perdidos 0.0% · estático 21776 B · flash 314624 B  [74/384, faltam 130 min]
+   rep 3: 47.7 fps · geometria 0.23 ms · desenho 12.29 ms · apresentação 8.45 ms · perdidos 0.0% · estático 21776 B · flash 314624 B  [75/384, faltam 128 min]
+
+=== escalar=float raster=edge vis=paint shade=gouraud cull=on cena=esfera
+   rep 1: 39.1 fps · geometria 2.53 ms · desenho 14.99 ms · apresentação 8.06 ms · perdidos 0.0% · estático 47624 B · flash 321456 B  [76/384, faltam 128 min]
+   rep 2: 39.1 fps · geometria 2.53 ms · desenho 14.99 ms · apresentação 8.06 ms · perdidos 0.0% · estático 47624 B · flash 321456 B  [77/384, faltam 128 min]
+   rep 3: 39.1 fps · geometria 2.53 ms · desenho 14.99 ms · apresentação 8.06 ms · perdidos 0.0% · estático 47624 B · flash 321456 B  [78/384, faltam 127 min]
+
+=== escalar=float raster=edge vis=paint shade=gouraud cull=on cena=modelo
+   rep 1: 31.2 fps · geometria 7.53 ms · desenho 15.71 ms · apresentação 8.85 ms · perdidos 0.0% · estático 86876 B · flash 332144 B  [79/384, faltam 127 min]
+   rep 2: 31.2 fps · geometria 7.53 ms · desenho 15.71 ms · apresentação 8.85 ms · perdidos 0.0% · estático 86876 B · flash 332144 B  [80/384, faltam 126 min]
+   rep 3: 31.2 fps · geometria 7.53 ms · desenho 15.71 ms · apresentação 8.85 ms · perdidos 0.0% · estático 86876 B · flash 332144 B  [81/384, faltam 126 min]
+
+=== escalar=float raster=edge vis=paint shade=gouraud cull=on cena=composta
+   rep 1: 47.3 fps · geometria 0.59 ms · desenho 11.19 ms · apresentação 9.37 ms · perdidos 0.0% · estático 25664 B · flash 316144 B  [82/384, faltam 126 min]
+   rep 2: 47.3 fps · geometria 0.59 ms · desenho 11.19 ms · apresentação 9.37 ms · perdidos 0.0% · estático 25664 B · flash 316144 B  [83/384, faltam 125 min]
+   rep 3: 47.3 fps · geometria 0.59 ms · desenho 11.19 ms · apresentação 9.37 ms · perdidos 0.0% · estático 25664 B · flash 316144 B  [84/384, faltam 124 min]
+
+=== escalar=float raster=edge vis=paint shade=gouraud cull=off cena=cubo
+   rep 1: 31.0 fps · geometria 0.29 ms · desenho 24.02 ms · apresentação 7.94 ms · perdidos 26.6% · estático 21776 B · flash 314528 B  [85/384, faltam 124 min]
+   rep 2: 31.0 fps · geometria 0.29 ms · desenho 24.02 ms · apresentação 7.94 ms · perdidos 26.6% · estático 21776 B · flash 314528 B  [86/384, faltam 123 min]
+   rep 3: 31.0 fps · geometria 0.29 ms · desenho 24.02 ms · apresentação 7.94 ms · perdidos 26.6% · estático 21776 B · flash 314528 B  [87/384, faltam 123 min]
+
+=== escalar=float raster=edge vis=paint shade=gouraud cull=off cena=esfera
+   rep 1: 23.1 fps · geometria 5.39 ms · desenho 30.52 ms · apresentação 7.32 ms · perdidos 100.0% · estático 47624 B · flash 321360 B  [88/384, faltam 123 min]
+   rep 2: 23.1 fps · geometria 5.39 ms · desenho 30.52 ms · apresentação 7.32 ms · perdidos 100.0% · estático 47624 B · flash 321360 B  [89/384, faltam 123 min]
+   rep 3: 23.1 fps · geometria 5.39 ms · desenho 30.52 ms · apresentação 7.32 ms · perdidos 100.0% · estático 47624 B · flash 321360 B  [90/384, faltam 123 min]
+
+=== escalar=float raster=edge vis=paint shade=gouraud cull=off cena=modelo
+   rep 1: 18.8 fps · geometria 13.77 ms · desenho 31.43 ms · apresentação 7.90 ms · perdidos 100.0% · estático 86876 B · flash 332048 B  [91/384, faltam 124 min]
+   rep 2: 18.8 fps · geometria 13.77 ms · desenho 31.43 ms · apresentação 7.90 ms · perdidos 100.0% · estático 86876 B · flash 332048 B  [92/384, faltam 124 min]
+   rep 3: 18.8 fps · geometria 13.77 ms · desenho 31.43 ms · apresentação 7.90 ms · perdidos 100.0% · estático 86876 B · flash 332048 B  [93/384, faltam 124 min]
+
+=== escalar=float raster=edge vis=paint shade=gouraud cull=off cena=composta
+   rep 1: 32.1 fps · geometria 0.80 ms · desenho 21.71 ms · apresentação 8.64 ms · perdidos 17.0% · estático 25664 B · flash 316048 B  [94/384, faltam 124 min]
+   rep 2: 32.1 fps · geometria 0.80 ms · desenho 21.71 ms · apresentação 8.64 ms · perdidos 17.0% · estático 25664 B · flash 316048 B  [95/384, faltam 123 min]
+   rep 3: 32.1 fps · geometria 0.80 ms · desenho 21.71 ms · apresentação 8.64 ms · perdidos 17.0% · estático 25664 B · flash 316048 B  [96/384, faltam 123 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=flat cull=on cena=cubo
+   rep 1: 46.6 fps · geometria 0.13 ms · desenho 13.78 ms · apresentação 7.54 ms · perdidos 0.0% · estático 31920 B · flash 314432 B  [97/384, faltam 122 min]
+   rep 2: 46.6 fps · geometria 0.13 ms · desenho 13.78 ms · apresentação 7.54 ms · perdidos 0.0% · estático 31920 B · flash 314432 B  [98/384, faltam 121 min]
+   rep 3: 46.6 fps · geometria 0.13 ms · desenho 13.78 ms · apresentação 7.54 ms · perdidos 0.0% · estático 31920 B · flash 314432 B  [99/384, faltam 121 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=flat cull=on cena=esfera
+   rep 1: 35.6 fps · geometria 1.67 ms · desenho 19.38 ms · apresentação 7.04 ms · perdidos 0.0% · estático 56928 B · flash 321328 B  [100/384, faltam 120 min]
+   rep 2: 35.6 fps · geometria 1.67 ms · desenho 19.38 ms · apresentação 7.04 ms · perdidos 0.0% · estático 56928 B · flash 321328 B  [101/384, faltam 120 min]
+   rep 3: 35.6 fps · geometria 1.67 ms · desenho 19.38 ms · apresentação 7.04 ms · perdidos 0.0% · estático 56928 B · flash 321328 B  [102/384, faltam 119 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=flat cull=on cena=modelo
+   rep 1: 29.8 fps · geometria 4.89 ms · desenho 20.98 ms · apresentação 7.73 ms · perdidos 99.6% · estático 95000 B · flash 331984 B  [103/384, faltam 119 min]
+   rep 2: 29.8 fps · geometria 4.89 ms · desenho 20.98 ms · apresentação 7.73 ms · perdidos 99.6% · estático 95000 B · flash 331984 B  [104/384, faltam 119 min]
+   rep 3: 29.8 fps · geometria 4.89 ms · desenho 20.98 ms · apresentação 7.73 ms · perdidos 99.6% · estático 95000 B · flash 331984 B  [105/384, faltam 118 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=flat cull=on cena=composta
+   rep 1: 45.0 fps · geometria 0.30 ms · desenho 13.84 ms · apresentação 8.10 ms · perdidos 0.0% · estático 35520 B · flash 316016 B  [106/384, faltam 118 min]
+   rep 2: 45.0 fps · geometria 0.30 ms · desenho 13.84 ms · apresentação 8.10 ms · perdidos 0.0% · estático 35520 B · flash 316016 B  [107/384, faltam 117 min]
+   rep 3: 45.0 fps · geometria 0.30 ms · desenho 13.84 ms · apresentação 8.10 ms · perdidos 0.0% · estático 35520 B · flash 316016 B  [108/384, faltam 116 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=flat cull=off cena=cubo
+   rep 1: 30.9 fps · geometria 0.19 ms · desenho 25.07 ms · apresentação 7.14 ms · perdidos 30.3% · estático 31920 B · flash 314448 B  [109/384, faltam 116 min]
+   rep 2: 30.9 fps · geometria 0.19 ms · desenho 25.07 ms · apresentação 7.14 ms · perdidos 30.5% · estático 31920 B · flash 314448 B  [110/384, faltam 116 min]
+   rep 3: 30.9 fps · geometria 0.19 ms · desenho 25.07 ms · apresentação 7.14 ms · perdidos 30.3% · estático 31920 B · flash 314448 B  [111/384, faltam 115 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=flat cull=off cena=esfera
+   rep 1: 20.6 fps · geometria 3.63 ms · desenho 38.63 ms · apresentação 6.19 ms · perdidos 100.0% · estático 56928 B · flash 321344 B  [112/384, faltam 115 min]
+   rep 2: 20.6 fps · geometria 3.63 ms · desenho 38.63 ms · apresentação 6.19 ms · perdidos 100.0% · estático 56928 B · flash 321344 B  [113/384, faltam 115 min]
+   rep 3: 20.6 fps · geometria 3.63 ms · desenho 38.63 ms · apresentação 6.19 ms · perdidos 100.0% · estático 56928 B · flash 321344 B  [114/384, faltam 115 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=flat cull=off cena=modelo
+   rep 1: 17.7 fps · geometria 8.87 ms · desenho 40.99 ms · apresentação 6.72 ms · perdidos 100.0% · estático 95000 B · flash 332000 B  [115/384, faltam 116 min]
+   rep 2: 17.7 fps · geometria 8.87 ms · desenho 40.99 ms · apresentação 6.72 ms · perdidos 100.0% · estático 95000 B · flash 332000 B  [116/384, faltam 116 min]
+   rep 3: 17.7 fps · geometria 8.87 ms · desenho 40.99 ms · apresentação 6.72 ms · perdidos 100.0% · estático 95000 B · flash 332000 B  [117/384, faltam 116 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=flat cull=off cena=composta
+   rep 1: 30.2 fps · geometria 0.50 ms · desenho 25.10 ms · apresentação 7.53 ms · perdidos 52.1% · estático 35520 B · flash 316032 B  [118/384, faltam 116 min]
+   rep 2: 30.2 fps · geometria 0.50 ms · desenho 25.10 ms · apresentação 7.53 ms · perdidos 52.3% · estático 35520 B · flash 316032 B  [119/384, faltam 115 min]
+   rep 3: 30.2 fps · geometria 0.50 ms · desenho 25.10 ms · apresentação 7.53 ms · perdidos 52.5% · estático 35520 B · flash 316032 B  [120/384, faltam 115 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=gouraud cull=on cena=cubo
+   rep 1: 42.4 fps · geometria 0.18 ms · desenho 15.94 ms · apresentação 7.46 ms · perdidos 0.0% · estático 32016 B · flash 314592 B  [121/384, faltam 114 min]
+   rep 2: 42.4 fps · geometria 0.18 ms · desenho 15.94 ms · apresentação 7.46 ms · perdidos 0.0% · estático 32016 B · flash 314592 B  [122/384, faltam 114 min]
+   rep 3: 42.4 fps · geometria 0.18 ms · desenho 15.94 ms · apresentação 7.46 ms · perdidos 0.0% · estático 32016 B · flash 314592 B  [123/384, faltam 113 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=gouraud cull=on cena=esfera
+   rep 1: 32.2 fps · geometria 1.89 ms · desenho 22.16 ms · apresentação 6.98 ms · perdidos 0.0% · estático 57864 B · flash 321472 B  [124/384, faltam 113 min]
+   rep 2: 32.2 fps · geometria 1.89 ms · desenho 22.16 ms · apresentação 6.98 ms · perdidos 0.0% · estático 57864 B · flash 321472 B  [125/384, faltam 112 min]
+   rep 3: 32.2 fps · geometria 1.89 ms · desenho 22.16 ms · apresentação 6.98 ms · perdidos 0.0% · estático 57864 B · flash 321472 B  [126/384, faltam 111 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=gouraud cull=on cena=modelo
+   rep 1: 27.7 fps · geometria 5.06 ms · desenho 23.38 ms · apresentação 7.70 ms · perdidos 100.0% · estático 97116 B · flash 332128 B  [127/384, faltam 111 min]
+   rep 2: 27.7 fps · geometria 5.06 ms · desenho 23.38 ms · apresentação 7.70 ms · perdidos 100.0% · estático 97116 B · flash 332128 B  [128/384, faltam 111 min]
+   rep 3: 27.7 fps · geometria 5.06 ms · desenho 23.38 ms · apresentação 7.70 ms · perdidos 100.0% · estático 97116 B · flash 332128 B  [129/384, faltam 110 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=gouraud cull=on cena=composta
+   rep 1: 41.3 fps · geometria 0.50 ms · desenho 15.70 ms · apresentação 8.00 ms · perdidos 0.0% · estático 35904 B · flash 316160 B  [130/384, faltam 110 min]
+   rep 2: 41.3 fps · geometria 0.50 ms · desenho 15.70 ms · apresentação 8.00 ms · perdidos 0.0% · estático 35904 B · flash 316160 B  [131/384, faltam 109 min]
+   rep 3: 41.3 fps · geometria 0.50 ms · desenho 15.70 ms · apresentação 8.00 ms · perdidos 0.0% · estático 35904 B · flash 316160 B  [132/384, faltam 109 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=gouraud cull=off cena=cubo
+   rep 1: 27.7 fps · geometria 0.22 ms · desenho 28.82 ms · apresentação 7.08 ms · perdidos 100.0% · estático 32016 B · flash 314512 B  [133/384, faltam 109 min]
+   rep 2: 27.7 fps · geometria 0.22 ms · desenho 28.82 ms · apresentação 7.08 ms · perdidos 100.0% · estático 32016 B · flash 314512 B  [134/384, faltam 108 min]
+   rep 3: 27.7 fps · geometria 0.22 ms · desenho 28.82 ms · apresentação 7.08 ms · perdidos 100.0% · estático 32016 B · flash 314512 B  [135/384, faltam 108 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=gouraud cull=off cena=esfera
+   rep 1: 19.3 fps · geometria 3.28 ms · desenho 42.36 ms · apresentação 6.13 ms · perdidos 100.0% · estático 57864 B · flash 321376 B  [136/384, faltam 108 min]
+   rep 2: 19.3 fps · geometria 3.28 ms · desenho 42.36 ms · apresentação 6.13 ms · perdidos 100.0% · estático 57864 B · flash 321376 B  [137/384, faltam 108 min]
+   rep 3: 19.3 fps · geometria 3.28 ms · desenho 42.36 ms · apresentação 6.13 ms · perdidos 100.0% · estático 57864 B · flash 321376 B  [138/384, faltam 108 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=gouraud cull=off cena=modelo
+   rep 1: 16.8 fps · geometria 7.86 ms · desenho 44.80 ms · apresentação 6.73 ms · perdidos 100.0% · estático 97116 B · flash 332048 B  [139/384, faltam 108 min]
+   rep 2: 16.8 fps · geometria 7.86 ms · desenho 44.80 ms · apresentação 6.73 ms · perdidos 100.0% · estático 97116 B · flash 332048 B  [140/384, faltam 108 min]
+   rep 3: 16.8 fps · geometria 7.86 ms · desenho 44.80 ms · apresentação 6.73 ms · perdidos 100.0% · estático 97116 B · flash 332048 B  [141/384, faltam 108 min]
+
+=== escalar=float raster=scanline vis=zbuffer shade=gouraud cull=off cena=composta
+   rep 1: 27.6 fps · geometria 0.61 ms · desenho 28.23 ms · apresentação 7.42 ms · perdidos 95.7% · estático 35904 B · flash 316064 B  [142/384, faltam 108 min]
+   rep 2: 27.6 fps · geometria 0.61 ms · desenho 28.23 ms · apresentação 7.42 ms · perdidos 95.7% · estático 35904 B · flash 316064 B  [143/384, faltam 107 min]
+   rep 3: 27.6 fps · geometria 0.61 ms · desenho 28.23 ms · apresentação 7.42 ms · perdidos 95.7% · estático 35904 B · flash 316064 B  [144/384, faltam 107 min]
+
+=== escalar=float raster=scanline vis=paint shade=flat cull=on cena=cubo
+   rep 1: 61.5 fps · geometria 0.17 ms · desenho 1.66 ms · apresentação 14.45 ms · perdidos 0.0% · estático 21680 B · flash 314688 B  [145/384, faltam 106 min]
+   rep 2: 61.5 fps · geometria 0.17 ms · desenho 1.66 ms · apresentação 14.45 ms · perdidos 0.0% · estático 21680 B · flash 314688 B  [146/384, faltam 105 min]
+   rep 3: 61.5 fps · geometria 0.17 ms · desenho 1.66 ms · apresentação 14.45 ms · perdidos 0.0% · estático 21680 B · flash 314688 B  [147/384, faltam 105 min]
+
+=== escalar=float raster=scanline vis=paint shade=flat cull=on cena=esfera
+   rep 1: 54.0 fps · geometria 2.28 ms · desenho 6.72 ms · apresentação 9.54 ms · perdidos 0.0% · estático 46688 B · flash 321488 B  [148/384, faltam 104 min]
+   rep 2: 54.0 fps · geometria 2.28 ms · desenho 6.72 ms · apresentação 9.54 ms · perdidos 0.0% · estático 46688 B · flash 321488 B  [149/384, faltam 103 min]
+   rep 3: 54.0 fps · geometria 2.28 ms · desenho 6.72 ms · apresentação 9.54 ms · perdidos 0.0% · estático 46688 B · flash 321488 B  [150/384, faltam 103 min]
+
+=== escalar=float raster=scanline vis=paint shade=flat cull=on cena=modelo
+   rep 1: 37.5 fps · geometria 7.34 ms · desenho 10.30 ms · apresentação 9.01 ms · perdidos 0.0% · estático 84760 B · flash 332160 B  [151/384, faltam 102 min]
+   rep 2: 37.5 fps · geometria 7.34 ms · desenho 10.30 ms · apresentação 9.01 ms · perdidos 0.0% · estático 84760 B · flash 332160 B  [152/384, faltam 102 min]
+   rep 3: 37.5 fps · geometria 7.34 ms · desenho 10.30 ms · apresentação 9.01 ms · perdidos 0.0% · estático 84760 B · flash 332160 B  [153/384, faltam 101 min]
+
+=== escalar=float raster=scanline vis=paint shade=flat cull=on cena=composta
+   rep 1: 60.5 fps · geometria 0.43 ms · desenho 2.50 ms · apresentação 13.61 ms · perdidos 0.0% · estático 25280 B · flash 316256 B  [154/384, faltam 101 min]
+   rep 2: 60.5 fps · geometria 0.43 ms · desenho 2.50 ms · apresentação 13.61 ms · perdidos 0.0% · estático 25280 B · flash 316256 B  [155/384, faltam 100 min]
+   rep 3: 60.5 fps · geometria 0.43 ms · desenho 2.50 ms · apresentação 13.61 ms · perdidos 0.0% · estático 25280 B · flash 316256 B  [156/384, faltam 99 min]
+
+=== escalar=float raster=scanline vis=paint shade=flat cull=off cena=cubo
+   rep 1: 61.1 fps · geometria 0.25 ms · desenho 2.92 ms · apresentação 13.18 ms · perdidos 0.0% · estático 21680 B · flash 314688 B  [157/384, faltam 98 min]
+   rep 2: 61.1 fps · geometria 0.25 ms · desenho 2.92 ms · apresentação 13.18 ms · perdidos 0.0% · estático 21680 B · flash 314688 B  [158/384, faltam 98 min]
+   rep 3: 61.1 fps · geometria 0.25 ms · desenho 2.92 ms · apresentação 13.18 ms · perdidos 0.0% · estático 21680 B · flash 314688 B  [159/384, faltam 97 min]
+
+=== escalar=float raster=scanline vis=paint shade=flat cull=off cena=esfera
+   rep 1: 34.3 fps · geometria 5.73 ms · desenho 15.84 ms · apresentação 7.55 ms · perdidos 0.0% · estático 46688 B · flash 321504 B  [160/384, faltam 97 min]
+   rep 2: 34.3 fps · geometria 5.73 ms · desenho 15.84 ms · apresentação 7.55 ms · perdidos 0.0% · estático 46688 B · flash 321504 B  [161/384, faltam 96 min]
+   rep 3: 34.3 fps · geometria 5.73 ms · desenho 15.84 ms · apresentação 7.55 ms · perdidos 0.0% · estático 46688 B · flash 321504 B  [162/384, faltam 96 min]
+
+=== escalar=float raster=scanline vis=paint shade=flat cull=off cena=modelo
+   rep 1: 22.5 fps · geometria 14.72 ms · desenho 21.82 ms · apresentação 7.91 ms · perdidos 100.0% · estático 84760 B · flash 332160 B  [163/384, faltam 96 min]
+   rep 2: 22.5 fps · geometria 14.72 ms · desenho 21.82 ms · apresentação 7.91 ms · perdidos 100.0% · estático 84760 B · flash 332160 B  [164/384, faltam 95 min]
+   rep 3: 22.5 fps · geometria 14.72 ms · desenho 21.82 ms · apresentação 7.91 ms · perdidos 100.0% · estático 84760 B · flash 332160 B  [165/384, faltam 95 min]
+
+=== escalar=float raster=scanline vis=paint shade=flat cull=off cena=composta
+   rep 1: 59.4 fps · geometria 0.71 ms · desenho 4.50 ms · apresentação 11.63 ms · perdidos 0.0% · estático 25280 B · flash 316256 B  [166/384, faltam 94 min]
+   rep 2: 59.4 fps · geometria 0.71 ms · desenho 4.50 ms · apresentação 11.63 ms · perdidos 0.0% · estático 25280 B · flash 316256 B  [167/384, faltam 94 min]
+   rep 3: 59.4 fps · geometria 0.71 ms · desenho 4.50 ms · apresentação 11.63 ms · perdidos 0.0% · estático 25280 B · flash 316256 B  [168/384, faltam 93 min]
+
+=== escalar=float raster=scanline vis=paint shade=gouraud cull=on cena=cubo
+   rep 1: 51.0 fps · geometria 0.23 ms · desenho 10.69 ms · apresentação 8.69 ms · perdidos 0.0% · estático 21776 B · flash 315264 B  [169/384, faltam 93 min]
+   rep 2: 51.0 fps · geometria 0.23 ms · desenho 10.69 ms · apresentação 8.69 ms · perdidos 0.0% · estático 21776 B · flash 315264 B  [170/384, faltam 92 min]
+   rep 3: 51.0 fps · geometria 0.23 ms · desenho 10.69 ms · apresentação 8.69 ms · perdidos 0.0% · estático 21776 B · flash 315264 B  [171/384, faltam 91 min]
+
+=== escalar=float raster=scanline vis=paint shade=gouraud cull=on cena=esfera
+   rep 1: 36.7 fps · geometria 2.51 ms · desenho 16.75 ms · apresentação 7.96 ms · perdidos 0.0% · estático 47624 B · flash 321776 B  [172/384, faltam 91 min]
+   rep 2: 36.7 fps · geometria 2.51 ms · desenho 16.75 ms · apresentação 7.96 ms · perdidos 0.0% · estático 47624 B · flash 321776 B  [173/384, faltam 90 min]
+   rep 3: 36.7 fps · geometria 2.51 ms · desenho 16.75 ms · apresentação 7.96 ms · perdidos 0.0% · estático 47624 B · flash 321776 B  [174/384, faltam 90 min]
+
+=== escalar=float raster=scanline vis=paint shade=gouraud cull=on cena=modelo
+   rep 1: 28.3 fps · geometria 7.59 ms · desenho 18.96 ms · apresentação 8.78 ms · perdidos 100.0% · estático 86876 B · flash 332464 B  [175/384, faltam 90 min]
+   rep 2: 28.3 fps · geometria 7.59 ms · desenho 18.96 ms · apresentação 8.78 ms · perdidos 100.0% · estático 86876 B · flash 332464 B  [176/384, faltam 89 min]
+   rep 3: 28.3 fps · geometria 7.59 ms · desenho 18.96 ms · apresentação 8.78 ms · perdidos 100.0% · estático 86876 B · flash 332464 B  [177/384, faltam 89 min]
+
+=== escalar=float raster=scanline vis=paint shade=gouraud cull=on cena=composta
+   rep 1: 47.6 fps · geometria 0.61 ms · desenho 11.01 ms · apresentação 9.40 ms · perdidos 0.0% · estático 25664 B · flash 316432 B  [178/384, faltam 88 min]
+   rep 2: 47.6 fps · geometria 0.61 ms · desenho 11.01 ms · apresentação 9.40 ms · perdidos 0.0% · estático 25664 B · flash 316432 B  [179/384, faltam 88 min]
+   rep 3: 47.6 fps · geometria 0.61 ms · desenho 11.01 ms · apresentação 9.40 ms · perdidos 0.0% · estático 25664 B · flash 316432 B  [180/384, faltam 87 min]
+
+=== escalar=float raster=scanline vis=paint shade=gouraud cull=off cena=cubo
+   rep 1: 33.9 fps · geometria 0.30 ms · desenho 21.04 ms · apresentação 8.14 ms · perdidos 0.0% · estático 21776 B · flash 314784 B  [181/384, faltam 87 min]
+   rep 2: 33.9 fps · geometria 0.30 ms · desenho 21.04 ms · apresentação 8.14 ms · perdidos 0.0% · estático 21776 B · flash 314784 B  [182/384, faltam 86 min]
+   rep 3: 33.9 fps · geometria 0.30 ms · desenho 21.04 ms · apresentação 8.14 ms · perdidos 0.0% · estático 21776 B · flash 314784 B  [183/384, faltam 86 min]
+
+=== escalar=float raster=scanline vis=paint shade=gouraud cull=off cena=esfera
+   rep 1: 20.6 fps · geometria 5.38 ms · desenho 35.91 ms · apresentação 7.18 ms · perdidos 100.0% · estático 47624 B · flash 321680 B  [184/384, faltam 86 min]
+   rep 2: 20.6 fps · geometria 5.38 ms · desenho 35.91 ms · apresentação 7.18 ms · perdidos 100.0% · estático 47624 B · flash 321680 B  [185/384, faltam 85 min]
+   rep 3: 20.6 fps · geometria 5.38 ms · desenho 35.91 ms · apresentação 7.18 ms · perdidos 100.0% · estático 47624 B · flash 321680 B  [186/384, faltam 85 min]
+
+=== escalar=float raster=scanline vis=paint shade=gouraud cull=off cena=modelo
+   rep 1: tentativa 1 — read failed: [Errno 6] Device not configured
+   rep 1: tentativa 2 — [Errno 2] could not open port /dev/cu.usbserial-110: [Errno 2] No such file or directory: '/dev/cu.usbserial-110'
+   rep 2: tentativa 1 — [Errno 2] could not open port /dev/cu.usbserial-110: [Errno 2] No such file or directory: '/dev/cu.usbserial-110'
+   rep 2: tentativa 2 — [Errno 2] could not open port /dev/cu.usbserial-110: [Errno 2] No such file or directory: '/dev/cu.usbserial-110'
+   rep 3: tentativa 1 — [Errno 2] could not open port /dev/cu.usbserial-110: [Errno 2] No such file or directory: '/dev/cu.usbserial-110'
+   rep 3: tentativa 2 — [Errno 2] could not open port /dev/cu.usbserial-110: [Errno 2] No such file or directory: '/dev/cu.usbserial-110'
+
+=== escalar=float raster=scanline vis=paint shade=gouraud cull=off cena=composta
+
+!! /dev/cu.usbserial-110 sumiu — reconecte a placa (aguardando até 10 min)
+!! porta de volta (/dev/cu.usbserial-110), retomando
+   rep 1: 32.2 fps · geometria 0.82 ms · desenho 21.52 ms · apresentação 8.68 ms · perdidos 7.8% · estático 25664 B · flash 316336 B  [187/384, faltam 85 min]
+   rep 2: 32.2 fps · geometria 0.82 ms · desenho 21.52 ms · apresentação 8.68 ms · perdidos 7.8% · estático 25664 B · flash 316336 B  [188/384, faltam 85 min]
+   rep 3: 32.2 fps · geometria 0.82 ms · desenho 21.52 ms · apresentação 8.68 ms · perdidos 7.8% · estático 25664 B · flash 316336 B  [189/384, faltam 84 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=on cena=cubo
+   rep 1: 34.1 fps · geometria 0.37 ms · desenho 21.65 ms · apresentação 7.31 ms · perdidos 0.0% · estático 31920 B · flash 319296 B  [190/384, faltam 84 min]
+   rep 2: 34.1 fps · geometria 0.37 ms · desenho 21.65 ms · apresentação 7.31 ms · perdidos 0.0% · estático 31920 B · flash 319296 B  [191/384, faltam 83 min]
+   rep 3: 34.1 fps · geometria 0.37 ms · desenho 21.65 ms · apresentação 7.31 ms · perdidos 0.0% · estático 31920 B · flash 319296 B  [192/384, faltam 83 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=on cena=esfera
+   rep 1: 27.1 fps · geometria 4.47 ms · desenho 25.52 ms · apresentação 6.95 ms · perdidos 100.0% · estático 56928 B · flash 326240 B  [193/384, faltam 83 min]
+   rep 2: 27.1 fps · geometria 4.47 ms · desenho 25.52 ms · apresentação 6.95 ms · perdidos 100.0% · estático 56928 B · flash 326240 B  [194/384, faltam 82 min]
+   rep 3: 27.1 fps · geometria 4.47 ms · desenho 25.52 ms · apresentação 6.95 ms · perdidos 100.0% · estático 56928 B · flash 326240 B  [195/384, faltam 82 min]
+
+=== escalar=fx16 raster=edge vis=zbuffer shade=flat cull=on cena=modelo

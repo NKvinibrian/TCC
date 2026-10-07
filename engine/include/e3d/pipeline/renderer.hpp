@@ -17,6 +17,7 @@
 
 #include <cstdint>
 
+#include "e3d/core/assert.hpp"
 #include "e3d/core/depth.hpp"
 #include "e3d/core/framebuffer.hpp"
 #include "e3d/core/mesh.hpp"
@@ -63,6 +64,14 @@ struct FragmentSink {
 // raia sobre a chave de 16 bits seria O(n) e é uma otimização óbvia, mas mudaria
 // a complexidade que o documento usa na comparação com o z-buffer; fica como
 // discussão para o Cap. 6, não como atalho silencioso aqui.
+//
+// PENEIRAMENTO COM BURACO. O elemento que desce fica numa variável local, com a
+// chave calculada uma vez; a cada nível, o filho escolhido sobe para o buraco, e
+// o elemento só é escrito no fim. As comparações são exatamente as da versão
+// com trocas — a permutação final é a mesma, bit a bit —, mas cada nível custa
+// uma cópia de ScreenTri em vez de três, e a chave do elemento que desce não é
+// recalculada. Medido no alvo, na cena Modelo, a versão com trocas custava
+// 4,2 ms por quadro.
 template <class S>
 void sort_back_to_front(ScreenTri<S>* tris, int n) noexcept {
     // Soma dos z dos vértices: proporcional ao z do centróide, e a constante 1/3
@@ -71,29 +80,36 @@ void sort_back_to_front(ScreenTri<S>* tris, int n) noexcept {
         return t.pos[0].z + t.pos[1].z + t.pos[2].z;
     };
 
-    // A heap é ordenada pelo MENOR z na raiz, para que as trocas sucessivas
-    // deixem o array em ordem decrescente — o mais distante na frente.
-    auto sift = [&](int raiz, int fim) noexcept {
+    // A heap é ordenada pelo MENOR z na raiz, para que as extrações sucessivas
+    // deixem o array em ordem decrescente — o mais distante na frente. `item`
+    // desce a partir de `buraco`, dentro de [0, fim).
+    auto sift = [&](int buraco, int fim, const ScreenTri<S>& item) noexcept {
+        const S k = key(item);
         for (;;) {
-            int       alvo = raiz;
-            const int e    = 2 * raiz + 1;
+            const int e    = 2 * buraco + 1;
             const int d    = e + 1;
-            if (e < fim && key(tris[e]) < key(tris[alvo])) alvo = e;
-            if (d < fim && key(tris[d]) < key(tris[alvo])) alvo = d;
-            if (alvo == raiz) return;
-            const ScreenTri<S> tmp = tris[raiz];
-            tris[raiz]             = tris[alvo];
-            tris[alvo]             = tmp;
-            raiz                   = alvo;
+            int       alvo = -1;  // -1: o próprio item é o menor
+            S         ka   = k;
+            if (e < fim) {
+                const S ke = key(tris[e]);
+                if (ke < ka) alvo = e, ka = ke;
+            }
+            if (d < fim && key(tris[d]) < ka) alvo = d;
+            if (alvo < 0) break;
+            tris[buraco] = tris[alvo];
+            buraco       = alvo;
         }
+        tris[buraco] = item;
     };
 
-    for (int i = n / 2 - 1; i >= 0; --i) sift(i, n);
+    for (int i = n / 2 - 1; i >= 0; --i) {
+        const ScreenTri<S> item = tris[i];
+        sift(i, n, item);
+    }
     for (int fim = n - 1; fim > 0; --fim) {
-        const ScreenTri<S> tmp = tris[0];
-        tris[0]                = tris[fim];
-        tris[fim]              = tmp;
-        sift(0, fim);
+        const ScreenTri<S> item = tris[fim];
+        tris[fim]               = tris[0];
+        sift(0, fim, item);
     }
 }
 
@@ -114,12 +130,16 @@ public:
     using Raster = typename Cfg::Raster;
 
     // Buffers do chamador. `depth` só é usado quando a política o exige — com
-    // paint order o ponteiro pode ser nulo e nada é lido.
+    // paint order o ponteiro pode ser nulo e nada é lido. `intensity`, do mesmo
+    // modo, só existe no sombreamento por vértice: é onde a iluminação de cada
+    // vértice fica guardada entre o estágio de vértices e a montagem dos
+    // triângulos, que a leem por índice.
     struct Buffers {
         CameraVertex<S>* vertices     = nullptr;
         ScreenTri<S>*    triangles    = nullptr;
         int              tri_capacity = 0;
         Depth*           depth        = nullptr;  // largura * altura_da_banda
+        S*               intensity    = nullptr;  // um por vértice (Gouraud)
     };
 
     explicit Renderer(const Buffers& b) noexcept : buf_(b) {}
@@ -129,29 +149,62 @@ public:
                      const Mat4<S>& projection, int screen_w, int screen_h,
                      const Lighting<S>& lighting, RenderStats& stats) noexcept {
         count_ = 0;
-        transform_vertices(mesh, modelview, buf_.vertices);
+
+        // AQUI mora a diferença entre os dois níveis do fator "Sombreamento"
+        // (documento, §2.3.1 e §2.3.2):
+        //
+        //   plano    UMA avaliação da eq. 2 por face, no centróide, com a normal
+        //            da face, e só nas faces que sobrevivem ao culling. Todos os
+        //            pixels recebem o mesmo valor.
+        //   Gouraud  UMA avaliação por VÉRTICE, com a normal do vértice, no
+        //            estágio de vértices. Os triângulos leem os valores por
+        //            índice, e o valor varia por pixel, por interpolação.
+        //
+        // Nos dois casos a equação é avaliada antes da rasterização, nunca por
+        // pixel — é o de Phong que avaliaria por pixel, e está fora do escopo
+        // (§4.2). Iluminar o Gouraud por canto de triângulo, e não por vértice,
+        // repetiria cada avaliação em todos os triângulos que compartilham o
+        // vértice: seis vezes na esfera e no bule.
+        if constexpr (Cfg::Shader::kPerVertex) {
+            E3D_ASSERT(buf_.intensity != nullptr);
+            transform_vertices(mesh, modelview, buf_.vertices);
+            for (std::uint16_t i = 0; i < mesh.vertex_count; ++i) {
+                buf_.intensity[i] =
+                    illuminate(lighting, buf_.vertices[i].pos, buf_.vertices[i].normal);
+            }
+        } else {
+            transform_positions(mesh, modelview, buf_.vertices);
+        }
 
         for (std::uint16_t t = 0; t < mesh.triangle_count; ++t) {
-            const CameraVertex<S>& va = buf_.vertices[mesh.index(t, 0)];
-            const CameraVertex<S>& vb = buf_.vertices[mesh.index(t, 1)];
-            const CameraVertex<S>& vc = buf_.vertices[mesh.index(t, 2)];
+            const std::uint16_t    ia = mesh.index(t, 0);
+            const std::uint16_t    ib = mesh.index(t, 1);
+            const std::uint16_t    ic = mesh.index(t, 2);
+            const CameraVertex<S>& va = buf_.vertices[ia];
+            const CameraVertex<S>& vb = buf_.vertices[ib];
+            const CameraVertex<S>& vc = buf_.vertices[ic];
+            ++stats.geometry.submitted;
 
-            // AQUI mora a diferença entre os dois níveis do fator
-            // "Sombreamento" (documento, §2.3.1 e §2.3.2):
-            //
-            //   plano    UMA avaliação da eq. 2, no centróide, com a normal da
-            //            face. Todos os pixels recebem o mesmo valor.
-            //   Gouraud  TRÊS avaliações, nos vértices, com as normais dos
-            //            vértices. O valor varia por pixel, por interpolação.
-            //
-            // Nos dois casos a equação é avaliada no estágio de vértices, nunca
-            // por pixel — é o de Phong que avaliaria por pixel, e está fora do
-            // escopo (§4.2).
+            // O culling vem ANTES da iluminação da face: uma face descartada não
+            // precisa de cor. A normal da face, quando as duas etapas a usam, é
+            // calculada uma vez só.
+            [[maybe_unused]] Vec3<S> nf{};
+            if constexpr (Cfg::kBackfaceCull || !Cfg::Shader::kPerVertex) {
+                nf = face_normal(va.pos, vb.pos, vc.pos);
+            }
+            if constexpr (Cfg::kBackfaceCull) {
+                // O mesmo critério de is_backface (cull.hpp), sobre a mesma normal.
+                if (dot(nf, va.pos) >= ScalarTraits<S>::zero()) {
+                    ++stats.geometry.culled;
+                    continue;
+                }
+            }
+
             S inten[3];
             if constexpr (Cfg::Shader::kPerVertex) {
-                inten[0] = illuminate(lighting, va.pos, va.normal);
-                inten[1] = illuminate(lighting, vb.pos, vb.normal);
-                inten[2] = illuminate(lighting, vc.pos, vc.normal);
+                inten[0] = buf_.intensity[ia];
+                inten[1] = buf_.intensity[ib];
+                inten[2] = buf_.intensity[ic];
             } else {
                 const S       terco = ScalarTraits<S>::recip(ScalarTraits<S>::from_int(3));
                 const Vec3<S> centro{(va.pos.x + vb.pos.x + vc.pos.x) * terco,
@@ -159,14 +212,13 @@ public:
                                      (va.pos.z + vb.pos.z + vc.pos.z) * terco};
                 // Normal da FACE, não a média das dos vértices: é isso que
                 // produz o aspecto facetado característico (§2.3.1).
-                const S valor = illuminate(
-                    lighting, centro, normalize(face_normal(va.pos, vb.pos, vc.pos)));
+                const S valor = illuminate(lighting, centro, normalize(nf));
                 inten[0] = inten[1] = inten[2] = valor;
             }
 
             ScreenTri<S> out[kMaxTrisPerInput];
-            const int    n = process_triangle<S, Cfg::kBackfaceCull>(
-                va, vb, vc, inten, projection, screen_w, screen_h, out, stats.geometry);
+            const int    n = project_triangle<S>(va, vb, vc, inten, projection, screen_w,
+                                                 screen_h, out, stats.geometry);
 
             for (int i = 0; i < n; ++i) {
                 // Degenerados são detectados aqui, em coordenadas de subpixel —
@@ -220,6 +272,9 @@ public:
 
             RasterTri<S> rt;
             if (!setup_raster_tri(st, rt)) continue;
+            if constexpr (Cfg::Visibility::kDepthTest || Cfg::Shader::kPerVertex) {
+                prepare_barycentric(rt);  // só quem interpola paga a divisão
+            }
             ++stats.setups;
 
             setup(sink.shader, st);

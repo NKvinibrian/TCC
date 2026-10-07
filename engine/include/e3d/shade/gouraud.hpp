@@ -1,8 +1,9 @@
 // e3d/shade/gouraud.hpp — sombreamento de Gouraud.
 //
-// Documento, §2.3.2: a eq. 2 é avaliada nos três vértices e o resultado é
-// interpolado linearmente ao longo da superfície. Três avaliações por triângulo,
-// mais a interpolação de um escalar por pixel.
+// Documento, §2.3.2: a eq. 2 é avaliada nos vértices e o resultado é
+// interpolado linearmente ao longo da superfície. Uma avaliação por vértice, no
+// estágio de vértices (renderer.hpp), mais a interpolação de um escalar por
+// pixel — por multiplicações, com o recíproco da área calculado por triângulo.
 //
 // O QUE É INTERPOLADO É A INTENSIDADE, NÃO A COR. Interpolar as três componentes
 // de cor custaria o triplo por pixel e daria o mesmo resultado, já que todas
@@ -28,7 +29,7 @@ template <class S>
 struct GouraudShader {
     static constexpr const char* name() noexcept { return "gouraud"; }
 
-    // Três avaliações por triângulo, nos vértices.
+    // Iluminação avaliada por vértice, não por face.
     static constexpr bool kPerVertex = true;
 
     Color base = 0;

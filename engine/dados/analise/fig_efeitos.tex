@@ -1,45 +1,41 @@
 % gerado por tools/analyze.py — não editar
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=5 by 1, horizontal sep=0.35cm, y descriptions at=edge left},
-    width=3.6cm, height=5.6cm, ymin=0, ymax=51, xmin=-0.35, xmax=1.35,
-    xtick={0,1}, ylabel={tempo por quadro (ms)}, ylabel style={font=\footnotesize},
+    width=3.6cm, height=5.6cm, ymin=0, ymax=45, xmin=-0.35, xmax=1.35,
+    xtick={0,1}, ylabel={tempo de processamento (ms)},
+    ylabel style={font=\footnotesize},
     tick label style={font=\scriptsize}, title style={font=\footnotesize},
     every axis plot/.append style={thick, mark size=1.8pt},
     /pgf/number format/use comma]
 \nextgroupplot[title={Visibilidade}, xticklabels={{\emph{z-buf.}},{pintor}}]
-\addplot[mark=square*] coordinates {(0,32.576) (1,19.509)};
-\addplot[mark=*] coordinates {(0,38.584) (1,22.280)};
-\addplot[mark=triangle*] coordinates {(0,38.703) (1,22.119)};
-\addplot[mark=diamond*] coordinates {(0,30.001) (1,19.855)};
-\addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
+\addplot[mark=square*] coordinates {(0,14.587) (1,6.376)};
+\addplot[mark=*] coordinates {(0,24.134) (1,16.191)};
+\addplot[mark=triangle*] coordinates {(0,33.682) (1,29.130)};
+\addplot[mark=diamond*] coordinates {(0,14.317) (1,6.885)};
 \nextgroupplot[title={Rasterização}, xticklabels={{aresta},{\emph{scanl.}}}]
-\addplot[mark=square*] coordinates {(0,29.901) (1,26.894)};
-\addplot[mark=*] coordinates {(0,33.770) (1,37.203)};
-\addplot[mark=triangle*] coordinates {(0,33.201) (1,38.638)};
-\addplot[mark=diamond*] coordinates {(0,27.023) (1,28.494)};
-\addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
+\addplot[mark=square*] coordinates {(0,11.839) (1,9.123)};
+\addplot[mark=*] coordinates {(0,20.608) (1,19.717)};
+\addplot[mark=triangle*] coordinates {(0,31.394) (1,31.418)};
+\addplot[mark=diamond*] coordinates {(0,11.258) (1,9.945)};
 \nextgroupplot[title={Sombreamento}, xticklabels={{plano},{Gour.}}]
-\addplot[mark=square*] coordinates {(0,26.777) (1,31.954)};
-\addplot[mark=*] coordinates {(0,32.541) (1,37.249)};
-\addplot[mark=triangle*] coordinates {(0,33.682) (1,36.451)};
-\addplot[mark=diamond*] coordinates {(0,26.721) (1,28.579)};
-\addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
+\addplot[mark=square*] coordinates {(0,8.142) (1,12.820)};
+\addplot[mark=*] coordinates {(0,17.648) (1,22.677)};
+\addplot[mark=triangle*] coordinates {(0,29.597) (1,33.215)};
+\addplot[mark=diamond*] coordinates {(0,8.332) (1,12.871)};
 \nextgroupplot[title={Aritmética}, xticklabels={{\texttt{float}},{Q16.16}}]
-\addplot[mark=square*] coordinates {(0,26.089) (1,40.380)};
-\addplot[mark=*] coordinates {(0,31.413) (1,45.966)};
-\addplot[mark=triangle*] coordinates {(0,32.801) (1,43.520)};
-\addplot[mark=diamond*] coordinates {(0,25.975) (1,35.903)};
-\addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
+\addplot[mark=square*] coordinates {(0,8.184) (1,12.778)};
+\addplot[mark=*] coordinates {(0,15.431) (1,24.894)};
+\addplot[mark=triangle*] coordinates {(0,23.333) (1,39.479)};
+\addplot[mark=diamond*] coordinates {(0,8.198) (1,13.005)};
 \nextgroupplot[legend to name=leg:efeitos, legend columns=4, legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=0.4cm}}, title={\emph{Culling}}, xticklabels={{lig.},{desl.}}]
-\addplot[mark=square*] coordinates {(0,24.948) (1,33.890)};
+\addplot[mark=square*] coordinates {(0,7.700) (1,13.263)};
 \addlegendentry{Cubo}
-\addplot[mark=*] coordinates {(0,29.253) (1,40.808)};
+\addplot[mark=*] coordinates {(0,13.914) (1,26.411)};
 \addlegendentry{Esfera}
-\addplot[mark=triangle*] coordinates {(0,27.916) (1,42.396)};
+\addplot[mark=triangle*] coordinates {(0,22.712) (1,40.101)};
 \addlegendentry{Modelo}
-\addplot[mark=diamond*] coordinates {(0,22.350) (1,32.579)};
+\addplot[mark=diamond*] coordinates {(0,7.926) (1,13.277)};
 \addlegendentry{Composta}
-\addplot[dashed, red!70!black, thin, mark=none, domain=-0.35:1.35] {33.0};
 \end{groupplot}
 \end{tikzpicture}
 

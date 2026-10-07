@@ -1,0 +1,19 @@
+Medições de diagnóstico de 03/10/2026, feitas no ESP32 entre as campanhas, uma
+execução por configuração. São as fontes dos valores "antes" e "depois" que a
+Seção 5.9 (Verificação do Artefato) cita para cada correção. Nenhuma faz parte da
+campanha definitiva (dados/execucoes.csv).
+
+1_geometria_antes/          Geometria já cronometrada, estágio geométrico ainda
+                            original. Fonte de 6,7 ms (referência, Modelo), 4,2 ms
+                            de ordenação do pintor e 25,9 ms de geometria em Q16.16.
+2_geometria_reestruturada/  Mesmas configurações depois da reestruturação do
+                            estágio geométrico: iluminação depois do culling,
+                            Gouraud por vértice e heapsort com buraco.
+3_baricentricas_reciproco/  Desenho depois da troca das três divisões por pixel
+                            pela multiplicação pelo recíproco da área.
+4_scanline_32bits/          Scanline e função de aresta depois da troca das
+                            divisões de 64 bits por linha pelas de 32 bits.
+
+Os valores "antes" do desenho (15,6 ms no Cubo com z-buffer; 10,3 ms no Modelo
+com scanline e pintor) vêm de ../descartado_divisao_por_pixel/. Os valores
+"depois" citados no texto são os da campanha definitiva.

@@ -53,6 +53,11 @@ struct RasterTri {
     std::int32_t step_y[3];  // variação de w_i ao avançar um pixel em y
     std::int32_t bias[3];    // 0 em aresta top-left, -1 nas demais
     std::int32_t area2 = 0;  // sempre > 0 após a normalização de orientação
+
+    // Recíproco de area2, para as coordenadas baricêntricas: cada pixel
+    // multiplica em vez de dividir (ver sink.hpp). Preenchido por
+    // prepare_barycentric, e só nas configurações que interpolam algo.
+    typename ScalarTraits<S>::AreaRecip inv_area2{};
 };
 
 // Função de aresta de Pineda (documento, eq. 1). O sinal classifica p em
@@ -127,6 +132,15 @@ bool setup_raster_tri(const ScreenTri<S>& in, RasterTri<S>& out) noexcept {
     // A banda de guarda (clip.hpp) garante que area2 cabe em int32 com folga.
     out.area2 = static_cast<std::int32_t>(area2);
     return true;
+}
+
+// Recíproco da área, uma divisão por triângulo. Separado do setup porque só o
+// z-buffer e o Gouraud interpolam: o algoritmo do pintor com sombreamento plano
+// não lê baricêntrica nenhuma, e não deve pagar uma divisão por triângulo por
+// algo que não usa.
+template <class S>
+inline void prepare_barycentric(RasterTri<S>& t) noexcept {
+    t.inv_area2 = ScalarTraits<S>::area_recip(t.area2);
 }
 
 // Valores das três funções de aresta no centro do pixel (x, y), já com o viés

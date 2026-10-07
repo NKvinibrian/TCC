@@ -1,0 +1,5 @@
+execucao,escalar,raster,vis,shade,cull,cena,rep,quadros,geometria_us_media,geometria_us_dp,desenho_us_media,desenho_us_dp,apresentacao_us_media,apresentacao_us_dp,total_us_media,fps,perdidos_33ms,estatico_b,heap_pico_b,ram_link_b,flash_b,estouro_total
+float-edge-zbuffer-flat-on-cubo-r1,float,edge,zbuffer,flat,on,cubo,1,512,131.1,14.1,8646.9,469.1,8501.7,251.9,17279.7,57.87,0.0,16560,7472,38740,313984,0
+float-edge-zbuffer-flat-on-composta-r1,float,edge,zbuffer,flat,on,composta,1,512,317.6,12.8,8090.3,645.4,9610.1,647.4,18018.1,55.5,0.0,20160,7472,42340,315552,0
+float-edge-zbuffer-flat-on-esfera-r1,float,edge,zbuffer,flat,on,esfera,1,512,1691.6,15.3,11296.8,29.6,7516.3,19.2,20504.7,48.77,0.0,41568,7472,63748,320880,0
+float-edge-zbuffer-flat-on-modelo-r1,float,edge,zbuffer,flat,on,modelo,1,512,4774.1,49.9,13346.8,209.3,7673.6,149.5,25794.5,38.77,0.0,79640,7476,101820,331536,0

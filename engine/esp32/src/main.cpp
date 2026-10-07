@@ -69,6 +69,14 @@ e3d::Color g_band_b[static_cast<std::size_t>(kW) * kBand];
 e3d::Depth           g_depth[kDepthN];
 e3d::CameraVertex<S> g_verts[Cena::kVertices];
 
+// Intensidade por vértice: só o sombreamento de Gouraud a guarda, entre o
+// estágio de vértices e a montagem dos triângulos. Pela mesma razão do z-buffer,
+// o binário do sombreamento plano não a reserva — os bytes por vértice são parte
+// do custo de memória que o fator "Sombreamento" deve mostrar.
+constexpr bool        kPorVertice = e3d::Config::Shader::kPerVertex;
+constexpr std::size_t kIntenN     = kPorVertice ? static_cast<std::size_t>(Cena::kVertices) : 1;
+S                     g_inten[kIntenN];
+
 // CAPACIDADE DO BUFFER DE TRIÂNGULOS: exatamente a contagem da malha.
 //
 // O recorte pode, em geral, transformar um triângulo em até seis, e reservar
@@ -99,7 +107,7 @@ constexpr std::size_t kEstatico = sizeof(g_band_a) +
                                   sizeof(g_band_b) +
 #endif
                                   (kUsaZ ? sizeof(g_depth) : 0) + sizeof(g_verts) +
-                                  sizeof(g_tris);
+                                  (kPorVertice ? sizeof(g_inten) : 0) + sizeof(g_tris);
 constexpr std::size_t kOrcamento = 102400;
 static_assert(kEstatico <= kOrcamento,
               "orçamento estático de SRAM estourado — reduza E3D_BAND_H ou a cena");
@@ -123,6 +131,7 @@ constexpr int kQuadrosCrc = 8;
 #endif
 
 long          g_frame     = 0;
+std::uint64_t g_t_geo     = 0;
 std::uint64_t g_t_draw    = 0;
 std::uint64_t g_t_present = 0;
 long          g_win       = 0;
@@ -139,7 +148,8 @@ void cabecalho() {
                   e3d::Config::shader_name(), static_cast<int>(e3d::Config::kBackfaceCull),
                   static_cast<int>(kBand), Cena::name(), static_cast<int>(kUsaDma));
     Serial.printf("#cena vertices=%d triangulos=%d\n", Cena::kVertices, Cena::kTriangles);
-    Serial.printf("#mem estatico=%u bandas=%u z=%u vertices=%u triangulos=%u heap_livre=%u\n",
+    Serial.printf("#mem estatico=%u bandas=%u z=%u vertices=%u intensidade=%u triangulos=%u "
+                  "heap_livre=%u\n",
                   static_cast<unsigned>(kEstatico),
 #if defined(E3D_SEM_DMA)
                   static_cast<unsigned>(sizeof(g_band_a)),
@@ -147,7 +157,9 @@ void cabecalho() {
                   static_cast<unsigned>(sizeof(g_band_a) + sizeof(g_band_b)),
 #endif
                   static_cast<unsigned>(kUsaZ ? sizeof(g_depth) : 0),
-                  static_cast<unsigned>(sizeof(g_verts)), static_cast<unsigned>(sizeof(g_tris)),
+                  static_cast<unsigned>(sizeof(g_verts)),
+                  static_cast<unsigned>(kPorVertice ? sizeof(g_inten) : 0),
+                  static_cast<unsigned>(sizeof(g_tris)),
                   g_heap_ini);
 }
 
@@ -168,8 +180,8 @@ void setup() {
                   static_cast<int>(e3d::Config::kBackfaceCull), static_cast<int>(kBand));
 #elif defined(E3D_BENCH)
     Serial.printf("#protocolo aquecimento=%d coleta=%d\n", kAquecimento, kColeta);
-    Serial.println("#csv quadro,desenho_us,apresentacao_us,submetidos,cortados,rasterizados,"
-                   "estouro");
+    Serial.println("#csv quadro,geometria_us,desenho_us,apresentacao_us,submetidos,cortados,"
+                   "rasterizados,estouro");
 #else
     Serial.println("#modo visual — reinicie com -D E3D_BENCH para medir");
 #endif
@@ -189,6 +201,14 @@ void loop() {
 #else
     const int f = static_cast<int>(g_frame);
 #endif
+    // TERCEIRA PARCELA DO QUADRO: o estágio geométrico. Câmera, transformação,
+    // iluminação, recorte, backface culling e — com o algoritmo do pintor — a
+    // ordenação rodam uma vez por quadro, em begin_frame, ANTES do laço de
+    // faixas, e por isso fora do FrameStats que render_banded preenche. Sem esta
+    // medição, o custo próprio do pintor, a iluminação por vértice do Gouraud e
+    // a transformação em ponto fixo não entrariam em métrica nenhuma.
+    const std::uint64_t t_geo0 = g_clock.micros();
+
     const S aspecto = e3d::ScalarTraits<S>::from_float(static_cast<float>(kW) / kH);
     const e3d::Camera<S> cam = e3d::scenes::camera<S, e3d::scenes::kSelected>(f, aspecto);
     const e3d::Mat4<S>   modelo = e3d::scenes::model<S, e3d::scenes::kSelected>(f);
@@ -198,6 +218,7 @@ void loop() {
     b.triangles    = g_tris;
     b.tri_capacity = static_cast<int>(sizeof(g_tris) / sizeof(g_tris[0]));
     b.depth        = kUsaZ ? g_depth : nullptr;
+    b.intensity    = kPorVertice ? g_inten : nullptr;
 
     e3d::Renderer<e3d::Config> renderer(b);
     e3d::RenderStats           stats;
@@ -205,6 +226,7 @@ void loop() {
 
     renderer.begin_frame(Cena::mesh(), cam.view() * modelo, cam.projection(), kW, kH,
                          e3d::default_lighting<S>(), stats);
+    const std::uint64_t geo_us = g_clock.micros() - t_geo0;
 
 #if defined(E3D_SEM_DMA)
     const e3d::BandBuffers bufs{g_band_a};
@@ -218,14 +240,13 @@ void loop() {
         g_display, bufs, kBand,
         [&](e3d::Framebuffer& fb) {
             fb.clear(e3d::rgb(12, 14, 20));
-            // MEDIÇÃO DE CONTROLE (-D E3D_SO_LIMPEZA): pula a rasterização e
-            // mede tudo o que é constante entre as 32 configurações — a limpeza
-            // das faixas, o laço de bandas e a geometria, que já rodou em
-            // begin_frame. Sendo constante, esse tempo COMPRIME as diferenças
-            // relativas entre configurações, e o Capítulo de resultados precisa
-            // do número para relatar percentuais sobre o trabalho que de fato
-            // varia. Subtraia deste o tempo de desenho de uma configuração
-            // completa para obter o custo de rasterização mais sombreamento.
+            // MEDIÇÃO DE CONTROLE (-D E3D_SO_LIMPEZA): pula a rasterização, e o
+            // tempo de desenho passa a ser só o que é constante entre as 32
+            // configurações — a limpeza das faixas e o laço de bandas. A
+            // geometria não entra aqui: ela roda antes do laço e tem parcela
+            // própria (geo_us). Subtraia este tempo do de desenho de uma
+            // configuração completa para obter o custo de rasterização,
+            // visibilidade e sombreamento.
 #if !defined(E3D_SO_LIMPEZA)
             renderer.draw_band(fb, stats,
                                [](e3d::Config::Shader& sh, const e3d::ScreenTri<S>& st) {
@@ -243,6 +264,7 @@ void loop() {
     ++g_frame;
 
 #if defined(E3D_CHECKSUM)
+    (void)geo_us;  // o modo de verificação não mede tempo
     Serial.printf("%ld %08X\n", g_frame - 1, static_cast<unsigned>(crc.value()));
     if (g_frame >= kQuadrosCrc) {
         Serial.println("#e3d-fim");
@@ -258,8 +280,8 @@ void loop() {
     // serial não entra em nenhuma métrica — e a taxa de quadros do §4.5.2 é
     // derivada do tempo por quadro, não do relógio de parede.
     if (g_frame > kAquecimento) {
-        Serial.printf("%ld,%lu,%lu,%d,%d,%d,%d\n", g_frame - kAquecimento - 1,
-                      static_cast<unsigned long>(fs.draw_us),
+        Serial.printf("%ld,%lu,%lu,%lu,%d,%d,%d,%d\n", g_frame - kAquecimento - 1,
+                      static_cast<unsigned long>(geo_us), static_cast<unsigned long>(fs.draw_us),
                       static_cast<unsigned long>(fs.present_us), stats.geometry.submitted,
                       stats.geometry.culled, stats.rasterized, stats.overflow);
     }
@@ -278,21 +300,24 @@ void loop() {
         g_fim = true;
     }
 #else
+    g_t_geo += geo_us;
     g_t_draw += fs.draw_us;
     g_t_present += fs.present_us;
     ++g_win;
 
-    // Relatório a cada segundo. As duas parcelas do orçamento de 33 ms saem
+    // Relatório a cada segundo. As parcelas do orçamento de 33 ms saem
     // SEPARADAS — no alvo, a de apresentação é a transferência SPI, e somá-las
     // esconderia o risco 1 exatamente onde ele importa.
     const std::uint64_t agora = g_clock.micros();
     if (agora - g_t_report >= 1000000ULL) {
         const double n = static_cast<double>(g_win);
-        Serial.printf("%ld fps | desenho %.2f ms | apresentacao %.2f ms | tri %d/%d | heap min %u\n",
-                      g_win, g_t_draw / (n * 1000.0), g_t_present / (n * 1000.0),
-                      stats.rasterized, stats.geometry.submitted,
+        Serial.printf("%ld fps | geometria %.2f ms | desenho %.2f ms | apresentacao %.2f ms | "
+                      "tri %d/%d | heap min %u\n",
+                      g_win, g_t_geo / (n * 1000.0), g_t_draw / (n * 1000.0),
+                      g_t_present / (n * 1000.0), stats.rasterized, stats.geometry.submitted,
                       (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_8BIT));
         g_t_report  = agora;
+        g_t_geo     = 0;
         g_t_draw    = 0;
         g_t_present = 0;
         g_win       = 0;

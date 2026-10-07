@@ -54,6 +54,7 @@ std::vector<Color> render(std::int16_t band_height, int frame) {
     std::vector<Color>               band(static_cast<std::size_t>(kW) *
                              static_cast<std::size_t>(band_height));
     std::vector<CameraVertex<float>> scratch(kCube.vertex_count);
+    std::vector<float>               inten(kCube.vertex_count);
     std::vector<ScreenTri<float>>    tris(kCube.triangle_count * kMaxTrisPerInput);
     std::vector<Depth>               depth(static_cast<std::size_t>(kW) *
                            static_cast<std::size_t>(band_height));
@@ -72,6 +73,7 @@ std::vector<Color> render(std::int16_t band_height, int frame) {
     b.triangles    = tris.data();
     b.tri_capacity = static_cast<int>(tris.size());
     b.depth        = depth.data();
+    b.intensity    = inten.data();
 
     Renderer<C> r(b);
     r.begin_frame(kCube, mv, proj, kW, kH, neutral_lighting<float>(), stats);

@@ -168,6 +168,7 @@ struct DemoCfg {
 // Buffers do renderizador, alocados uma vez (R4 — nada é alocado no laço).
 struct Recursos {
     std::vector<e3d::CameraVertex<S>> vertices;
+    std::vector<S>                    intensidade;  // por vértice (Gouraud)
     std::vector<e3d::ScreenTri<S>>    triangulos;
     std::vector<e3d::Depth>           profundidade;
 };
@@ -181,6 +182,7 @@ void render_frame(e3d::hal::IDisplay& display, const e3d::MeshView<S>& mesh, con
     b.triangles    = r.triangulos.data();
     b.tri_capacity = static_cast<int>(r.triangulos.size());
     b.depth        = r.profundidade.data();
+    b.intensity    = r.intensidade.data();
 
     e3d::Renderer<Cfg> renderer(b);
     stats.reset();
@@ -323,6 +325,7 @@ int main(int argc, char** argv) {
         const e3d::MeshView<S> mesh = malha(opt.cena);
         Recursos               r;
         r.vertices.resize(mesh.vertex_count);
+        r.intensidade.resize(mesh.vertex_count);
         r.triangulos.resize(static_cast<std::size_t>(mesh.triangle_count) *
                             e3d::kMaxTrisPerInput);
         r.profundidade.resize(static_cast<std::size_t>(kWidth) *
@@ -360,6 +363,7 @@ int main(int argc, char** argv) {
     // Toda a memória alocada uma vez, antes do laço (R4).
     Recursos r;
     r.vertices.resize(mesh.vertex_count);
+    r.intensidade.resize(mesh.vertex_count);
     r.triangulos.resize(static_cast<std::size_t>(mesh.triangle_count) * e3d::kMaxTrisPerInput);
     r.profundidade.resize(static_cast<std::size_t>(kWidth) * static_cast<std::size_t>(opt.band));
     std::vector<e3d::Color> band(static_cast<std::size_t>(kWidth) *

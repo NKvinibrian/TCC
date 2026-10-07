@@ -3,16 +3,18 @@
 // Ordem das etapas, e a razão de cada posição:
 //
 //   1. estágio de vértices   modelo -> câmera, UMA vez por vértice
-//   2. backface culling      em espaço de câmera, ANTES da projeção
+//   2. backface culling      em espaço de câmera, ANTES da iluminação da face
+//                            e da projeção
 //   3. projeção              só nos triângulos sobreviventes
 //   4. recorte no near       em clip space, antes da divisão
 //   5. divisão perspectiva   clip -> NDC
 //   6. viewport              NDC -> pixels
 //
 // A posição de (2) é a decisão que dá sentido à otimização: culling depois da
-// projeção economizaria só a rasterização; aqui economiza também a projeção e o
-// recorte. E a de (1) evita transformar de novo cada vértice compartilhado —
-// num cubo indexado cada vértice pertence a dois triângulos, numa esfera a seis.
+// projeção economizaria só a rasterização; aqui economiza também a iluminação
+// por face, a projeção e o recorte. E a de (1) evita transformar de novo cada
+// vértice compartilhado — num cubo indexado cada vértice pertence a dois
+// triângulos, numa esfera a seis.
 #pragma once
 
 #include "e3d/core/mesh.hpp"
@@ -75,6 +77,17 @@ struct GeometryStats {
     void reset() noexcept { *this = GeometryStats{}; }
 };
 
+// Etapa 1, só as posições. É o estágio de vértices do sombreamento plano, que
+// ilumina a FACE e nunca lê a normal do vértice: transformá-la e normalizá-la
+// custaria uma raiz quadrada e uma divisão por vértice, para nada.
+template <class S>
+void transform_positions(const MeshView<S>& mesh, const Mat4<S>& modelview,
+                         CameraVertex<S>* out) noexcept {
+    for (std::uint16_t i = 0; i < mesh.vertex_count; ++i) {
+        out[i].pos = xyz(transform_point(modelview, mesh.vertices[i].pos));
+    }
+}
+
 // Etapa 1. Transforma a malha inteira para espaço de câmera, uma vez.
 // `out` é do chamador e precisa de mesh.vertex_count posições (R4).
 template <class S>
@@ -94,25 +107,15 @@ void transform_vertices(const MeshView<S>& mesh, const Mat4<S>& modelview,
     }
 }
 
-// Etapas 2 a 6, para um triângulo. Devolve quantos triângulos de tela saíram
-// (0 a kMaxTrisPerInput). `out` precisa de kMaxTrisPerInput posições.
-//
-// kCull é parâmetro de template, não argumento: é um fator do experimento, e
-// com ele falso o teste desaparece do binário em vez de virar um desvio.
-template <class S, bool kCull>
-int process_triangle(const CameraVertex<S>& a, const CameraVertex<S>& b,
+// Etapas 3 a 6, para um triângulo que já passou pelo culling. Devolve quantos
+// triângulos de tela saíram (0 a kMaxTrisPerInput). `out` precisa de
+// kMaxTrisPerInput posições.
+template <class S>
+int project_triangle(const CameraVertex<S>& a, const CameraVertex<S>& b,
                      const CameraVertex<S>& c, const S intensity[3],
                      const Mat4<S>& projection, int width, int height, ScreenTri<S>* out,
                      GeometryStats& stats) noexcept {
     using T = ScalarTraits<S>;
-    ++stats.submitted;
-
-    if constexpr (kCull) {
-        if (is_backface(a.pos, b.pos, c.pos)) {
-            ++stats.culled;
-            return 0;
-        }
-    }
 
     ClipVertex<S> tri[3] = {{projection * point4(a.pos), intensity[0]},
                             {projection * point4(b.pos), intensity[1]},
@@ -148,6 +151,28 @@ int process_triangle(const CameraVertex<S>& a, const CameraVertex<S>& b,
     }
     stats.emitted += tris;
     return tris;
+}
+
+// Etapas 2 a 6, para um triângulo já iluminado. O renderizador não a usa — ele
+// faz o culling antes de iluminar a face, para não iluminar o que vai
+// descartar —, mas é a forma conveniente para os testes do estágio geométrico.
+//
+// kCull é parâmetro de template, não argumento: é um fator do experimento, e
+// com ele falso o teste desaparece do binário em vez de virar um desvio.
+template <class S, bool kCull>
+int process_triangle(const CameraVertex<S>& a, const CameraVertex<S>& b,
+                     const CameraVertex<S>& c, const S intensity[3],
+                     const Mat4<S>& projection, int width, int height, ScreenTri<S>* out,
+                     GeometryStats& stats) noexcept {
+    ++stats.submitted;
+
+    if constexpr (kCull) {
+        if (is_backface(a.pos, b.pos, c.pos)) {
+            ++stats.culled;
+            return 0;
+        }
+    }
+    return project_triangle(a, b, c, intensity, projection, width, height, out, stats);
 }
 
 }  // namespace e3d

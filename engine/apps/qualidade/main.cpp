@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include "e3d/config.hpp"
 #include "e3d/core/band_renderer.hpp"
 #include "e3d/math/fixed.hpp"
 #include "e3d/pipeline/renderer.hpp"
@@ -50,6 +51,9 @@ constexpr std::int16_t kW     = 320;
 constexpr std::int16_t kH     = 240;
 constexpr Color        kFundo = rgb(12, 14, 20);  // o mesmo do alvo e dos testes
 constexpr int          kSalto = 32;               // limiar de "salto" entre vizinhos
+// Altura da faixa do alvo. A imagem não depende dela (test_band_renderer); aqui
+// ela só define o que conta como faixa vazia.
+constexpr int          kFaixa = Config::kBandHeight;
 
 template <class Esc, class Ras, class Vis, template <class> class Sh, bool kCull>
 struct Cfg {
@@ -73,6 +77,7 @@ public:
         : id_(id),
           mesh_(scenes::mesh_of<S>(id)),
           verts_(static_cast<std::size_t>(mesh_.vertex_count)),
+          inten_(static_cast<std::size_t>(mesh_.vertex_count)),
           tris_(static_cast<std::size_t>(mesh_.triangle_count) * static_cast<std::size_t>(kMaxTrisPerInput)),
           depth_(static_cast<std::size_t>(kW) * kH),
           band_(static_cast<std::size_t>(kW) * kH),
@@ -87,6 +92,7 @@ public:
         b.triangles    = tris_.data();
         b.tri_capacity = static_cast<int>(tris_.size());
         b.depth        = depth_.data();
+        b.intensity    = inten_.data();
 
         Renderer<C> r(b);
         RenderStats stats;
@@ -106,6 +112,7 @@ private:
     scenes::Id                   id_;
     MeshView<S>                  mesh_;
     std::vector<CameraVertex<S>> verts_;
+    std::vector<S>               inten_;
     std::vector<ScreenTri<S>>    tris_;
     std::vector<Depth>           depth_;
     std::vector<Color>           band_;
@@ -151,6 +158,7 @@ struct Acumulado {
     double soma_iguais = 0.0;  // % de pares vizinhos idênticos (só pixels da cena)
     double soma_saltos = 0.0;  // % de pares vizinhos com salto > kSalto
     double soma_cob    = 0.0;  // % da tela ocupada pela cena (cobertura)
+    double soma_vazias = 0.0;  // faixas do alvo sem nenhum pixel da cena
 };
 
 void acumular(const Color* img, const Color* ref, Acumulado& a) {
@@ -170,6 +178,16 @@ void acumular(const Color* img, const Color* ref, Acumulado& a) {
     a.max_forte = std::max(a.max_forte, pct_forte);
     a.com_forte += n_forte > 0;
     a.soma_cob += 100.0 * cobertos / n;
+
+    // Faixas sem nenhum pixel da cena. No alvo, o desenho delas é só a limpeza,
+    // e a CPU espera a transferência da faixa anterior: é a parte da
+    // apresentação que o DMA não consegue sobrepor.
+    for (int y0 = 0; y0 < kH; y0 += kFaixa) {
+        bool vazia = true;
+        for (int i = y0 * kW; vazia && i < std::min(y0 + kFaixa, int{kH}) * kW; ++i)
+            vazia = img[i] == kFundo;
+        a.soma_vazias += vazia;
+    }
 
     // Suavidade: pares horizontais em que os dois pixels pertencem à cena. O
     // facetado é POUCAS mudanças, GRANDES; o contínuo, muitas e pequenas — por
@@ -206,12 +224,12 @@ void medir(scenes::Id id, std::FILE* out) {
         acumular(q.render(f), r, a);
     }
     const double n = a.quadros;
-    std::fprintf(out, "%s,%s,%s,%s,%s,%s,%d,%.4f,%.4f,%.4f,%.2f,%d,%.2f,%.3f,%.2f\n",
+    std::fprintf(out, "%s,%s,%s,%s,%s,%s,%d,%.4f,%.4f,%.4f,%.2f,%d,%.2f,%.3f,%.2f,%.3f\n",
                  scenes::name_of(id), ScalarTraits<typename C::Scalar>::name(),
                  C::Raster::name(), C::Visibility::name(), C::Shader::name(),
                  C::kBackfaceCull ? "on" : "off", a.quadros, a.soma_pct / n, a.soma_forte / n,
                  a.max_forte, 100.0 * a.com_forte / n, a.delta_max, a.soma_iguais / n,
-                 a.soma_saltos / n, a.soma_cob / n);
+                 a.soma_saltos / n, a.soma_cob / n, a.soma_vazias / n);
     std::fflush(out);
 }
 
@@ -309,7 +327,7 @@ int main(int argc, char** argv) {
     std::fprintf(out,
                  "cena,escalar,raster,vis,shade,cull,quadros,div_media_pct,forte_media_pct,"
                  "forte_max_pct,quadros_forte_pct,delta_max,pares_iguais_pct,saltos_pct,"
-                 "cobertura_pct\n");
+                 "cobertura_pct,faixas_vazias\n");
 
     const scenes::Id cenas[] = {scenes::Id::kCubo, scenes::Id::kEsfera, scenes::Id::kModelo,
                                 scenes::Id::kComposta};

@@ -1,2 +1,4 @@
 eta2,cena,a,b
-
+0.0225,composta,shade,escalar
+0.0218,cubo,shade,escalar
+0.0201,cubo,vis,cull

@@ -2575,8 +2575,10 @@
     <bcf:citekey order="107" intorder="1">wohlin2012</bcf:citekey>
     <bcf:citekey order="108" intorder="1">newell1975</bcf:citekey>
     <bcf:citekey order="109" intorder="1">newell1975</bcf:citekey>
-    <bcf:citekey order="110" intorder="1">wohlin2012</bcf:citekey>
-    <bcf:citekey order="111" intorder="1">wohlin2012</bcf:citekey>
+    <bcf:citekey order="110" intorder="1">pulli2007</bcf:citekey>
+    <bcf:citekey order="111" intorder="1">spagnolo2025</bcf:citekey>
+    <bcf:citekey order="112" intorder="1">wohlin2012</bcf:citekey>
+    <bcf:citekey order="113" intorder="1">wohlin2012</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">

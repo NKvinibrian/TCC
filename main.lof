@@ -18,9 +18,12 @@
 \contentsline {figure}{\numberline {12}{\ignorespaces Configuração como ponto do desenho fatorial}}{43}{figure.caption.28}%
 \contentsline {figure}{\numberline {13}{\ignorespaces O destino que funde visibilidade e sombreamento}}{44}{figure.caption.29}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {14}{\ignorespaces Efeito principal de cada fator sobre o tempo por quadro nas quatro cenas}}{54}{figure.caption.36}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Falhas do algoritmo do pintor no quadro de maior divergência da órbita}}{57}{figure.caption.41}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Sombreamento plano e de Gouraud na cena Esfera}}{58}{figure.caption.43}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Tempo do laço de faixas em função do tempo de desenho}}{58}{figure.caption.37}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Tempo de processamento por nível de cada fator}}{61}{figure.caption.39}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Interação entre visibilidade e \emph {backface culling}}}{62}{figure.caption.42}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Interação entre sombreamento e aritmética}}{62}{figure.caption.43}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Falhas do algoritmo do pintor no quadro de maior divergência da órbita}}{65}{figure.caption.46}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Sombreamento plano e de Gouraud na cena Esfera}}{66}{figure.caption.48}%
 \addvspace {10\p@ }
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 

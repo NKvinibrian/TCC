@@ -1,6 +1,6 @@
 \begin{tabela}[H]
     \centering
-    \caption{Efeito principal de cada fator sobre o tempo por quadro}
+    \caption{Efeito de cada fator no tempo de processamento}
     \label{tab:efeitos}
     {\footnotesize
     \setlength{\tabcolsep}{4pt}
@@ -8,15 +8,15 @@
         \toprule
         \textbf{Fator} & \textbf{Mudança de nível} & \textbf{Cubo} & \textbf{Esfera} & \textbf{Modelo} & \textbf{Composta} \\
         \midrule
-        Visibilidade & \emph{z-buffer} $\to$ pintor & $-$40,1\% (13,0) & $-$42,3\% (12,7) & $-$42,9\% (13,1) & $-$33,8\% (16,9) \\
-        Rasterização & aresta $\to$ \emph{scanline} & $-$10,1\% (0,1) & 10,2\% (0,9) & 16,4\% (3,0) & 5,4\% (0,0) \\
-        Sombreamento & plano $\to$ Gouraud & 19,3\% (11,1) & 14,5\% (10,2) & 8,2\% (6,8) & 7,0\% (6,8) \\
-        Aritmética & \texttt{float} $\to$ Q16.16 & 54,8\% (27,7) & 46,3\% (22,3) & 32,7\% (13,3) & 38,2\% (14,5) \\
-        \emph{Backface culling} & ligado $\to$ desligado & 35,8\% (33,0) & 39,5\% (39,2) & 51,9\% (51,3) & 45,8\% (47,6) \\
+        Visibilidade & \emph{z-buffer} $\to$ pintor & $-$56,3\% (40,5) & $-$32,9\% (17,5) & $-$13,5\% (3,3) & $-$51,9\% (38,4) \\
+        Rasterização & aresta $\to$ \emph{scanline} & $-$22,9\% (4,4) & $-$4,3\% (0,2) & 0,1\% (0,0) & $-$11,7\% (1,2) \\
+        Sombreamento & plano $\to$ Gouraud & 57,5\% (13,1) & 28,5\% (7,0) & 12,2\% (2,1) & 54,5\% (14,3) \\
+        Aritmética & \texttt{float} $\to$ Q16.16 & 56,1\% (12,7) & 61,3\% (24,9) & 69,2\% (41,8) & 58,6\% (16,1) \\
+        \emph{Backface culling} & ligado $\to$ desligado & 72,3\% (18,6) & 89,8\% (43,4) & 76,6\% (48,4) & 67,5\% (19,9) \\
         \bottomrule
     \end{tabular}
     }
 
     \vspace{2pt}
-    {\footnotesize FONTE: O autor. Variação percentual do tempo médio por quadro ao trocar o nível de referência pelo alternativo, sobre as 16 configurações de cada nível; entre parênteses, $\eta^2$ do efeito principal (\%).}
+    {\footnotesize FONTE: O autor. Variação percentual do tempo de processamento (geometria e desenho) ao trocar o nível de referência pelo alternativo, sobre as 16 configurações de cada nível; entre parênteses, $\eta^2$ do efeito principal (\%).}
 \end{tabela}

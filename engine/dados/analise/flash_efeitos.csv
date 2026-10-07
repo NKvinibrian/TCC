@@ -1,6 +1,6 @@
-fator,delta_bytes
-vis,-1846
-raster,-1472
-shade,-1317
-escalar,5918
-cull,-607
+fator,delta_flash_b,delta_estatico_b
+vis,255,-10240
+raster,102,0
+shade,-120,883
+escalar,5010,0
+cull,-429,0

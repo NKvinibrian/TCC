@@ -60,6 +60,7 @@ std::vector<Color> render(const MeshView<float>& mesh, const Mat4<float>& mv,
     std::vector<Color>        band(static_cast<std::size_t>(kW) *
                             static_cast<std::size_t>(band_h));
     std::vector<CameraVertex<float>> verts(mesh.vertex_count);
+    std::vector<float>               inten(mesh.vertex_count);
     std::vector<ScreenTri<float>>    tris(mesh.triangle_count * kMaxTrisPerInput);
     std::vector<Depth>               depth(static_cast<std::size_t>(kW) *
                            static_cast<std::size_t>(band_h));
@@ -69,6 +70,7 @@ std::vector<Color> render(const MeshView<float>& mesh, const Mat4<float>& mv,
     b.triangles    = tris.data();
     b.tri_capacity = static_cast<int>(tris.size());
     b.depth        = depth.data();
+    b.intensity    = inten.data();
 
     Renderer<C> r(b);
     stats.reset();

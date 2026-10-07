@@ -66,6 +66,20 @@ struct ScalarTraits<float> {
         return static_cast<float>(num) / static_cast<float>(den);
     }
 
+    // Coordenada baricêntrica sem divisão por pixel. A razão acima, aplicada a
+    // cada pixel, custaria três divisões por fragmento — e no ESP32 a divisão
+    // em float não é instrução da FPU, é uma sequência de software. O recíproco
+    // da área é calculado UMA vez por triângulo (area_recip) e cada pixel
+    // multiplica (bary): é a interpolação linear em espaço de tela, sem a
+    // divisão que só a correção perspectiva exigiria (§2.4.2, fora do escopo).
+    using AreaRecip = float;
+    static float area_recip(std::int32_t area2) noexcept {
+        return 1.0f / static_cast<float>(area2);
+    }
+    static float bary(std::int32_t num, float recip) noexcept {
+        return static_cast<float>(num) * recip;
+    }
+
     // Divisão direta, em vez de multiplicar pelo recíproco. Caso real: o
     // parâmetro t do recorte, di / (di - dj). O quociente está em [0, 1], mas o
     // recíproco isolado é ilimitado quando o denominador é pequeno.

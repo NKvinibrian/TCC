@@ -26,7 +26,8 @@ TCC/
 ├── figuras/              ← figuras externas (Pineda, traduzidas)
 ├── Documentos/           ← normas UTP, guia, cronograma, PDF corrigido pelo orientador
 └── engine/               ← o artefato (C++17), ver engine/README.md e engine/PLANO.md
-    ├── dados/            ← CSVs da campanha; dados/analise/ é GERADO (não editar à mão)
+    ├── dados/            ← CSVs da campanha; dados/analise/ é GERADO (não editar à mão);
+    │                       descartado_*/ e diagnosticos/ guardam as medições anteriores às correções
     └── tools/            ← run_experiments.py, analyze.py, imagens.py
 ```
 
@@ -40,7 +41,7 @@ No macOS (MacTeX em `/Library/TeX/texbin`), da raiz do projeto:
 latexmk -pdf main.tex
 ```
 
-As tabelas e gráficos do Cap. 6 e do Apêndice B vêm de `engine/dados/analise/` por `\input`. Para regenerá-los:
+As tabelas e gráficos do Cap. 6 e do Apêndice B vêm de `engine/dados/analise/` por `\input`, e os números citados no texto vêm de macros em `engine/dados/analise/numeros.tex`, carregado no preâmbulo. Para regenerá-los:
 
 ```bash
 engine/tools/.venv/bin/python engine/tools/analyze.py   # tabelas e gráficos (pgfplots)
@@ -88,6 +89,12 @@ O `abntex2` por padrão **não** está em conformidade com a UTP. As diferenças
 
 - **Desenho experimental: 5 fatores, 32 configurações** (visibilidade, rasterização, sombreamento, aritmética, backface culling) × 4 cenas × 3 repetições. O orientador sugeriu reduzir o escopo no PG I e a versão corrigida chegou a fixar Q16.16; em 03/10/2026 o autor decidiu manter a aritmética como fator complementar, porque a implementação já estava pronta e o ESP32 tem FPU (Q16.16 mede ~40% mais lento).
 - **Correção da normal da face em Q16.16 (03/10/2026):** a métrica de qualidade visual revelou que o produto vetorial truncado a Q16.16 estragava a normal de triângulos pequenos (bule com sombreamento plano). `face_normal` ganhou sobrecarga fx16 em 64 bits; os binários float saíram idênticos; as execuções fx16 anteriores estão em `engine/dados/descartado_fx16_pre_correcao/`.
+- **Campanha refeita duas vezes em 03/10/2026, com os dados anteriores preservados em `engine/dados/descartado_*`.**
+  - *Sem geometria:* o binário de medição não cronometrava o estágio geométrico (`begin_frame`), e a ordenação do pintor ficava fora de qualquer métrica. Agora o tempo de quadro tem três parcelas: geometria, desenho e apresentação.
+  - *Divisão por pixel:* as baricêntricas eram calculadas com três divisões por pixel, o que penalizava o z-buffer e o Gouraud. Agora o recíproco da área é calculado uma vez por triângulo.
+  - *Outras correções no mesmo pacote:* iluminação depois do culling, Gouraud iluminando uma vez por vértice, heapsort com buraco e divisões de 32 bits no scanline.
+  - *Verificação:* nenhuma das correções altera imagens além de arredondamento (576 pixels em 65.536 quadros), e o CRC do computador e o do ESP32 continuam idênticos.
+- **Análise dos fatores sobre o tempo de processamento (geometria + desenho).** O tempo total tem um piso imposto pelo barramento SPI (~16 ms), que a ANOVA leria como interação espúria. O total, os FPS e o orçamento de 33 ms são reportados à parte.
 - **Qualidade visual** é medida no computador (`e3d_qualidade`), porque host e ESP32 produzem o mesmo quadro bit a bit (CRC).
 - **Backface culling e algoritmo do pintor:** o pintor é exato em objetos convexos só com culling ligado. A autocitação `wiggers2026` foi removida por correção da banca — não usar trabalho do próprio autor não publicado como evidência.
 - **kim2006 foi removida** (não verificável); a base de ponto fixo é `pulli2007`, e o ganho da FPU na Espressif é `spagnolo2025`.

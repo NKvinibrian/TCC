@@ -200,6 +200,7 @@ TEST_CASE("as baricêntricas somam 1 e reproduzem os vértices") {
 
     RasterTri<float> rt;
     REQUIRE(setup_raster_tri(s, rt));
+    prepare_barycentric(rt);
 
     std::vector<Color> px(80 * 60, 0);
     Framebuffer        fb{px.data(), 80, 60, 0};
