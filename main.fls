@@ -396,8 +396,6 @@ INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/placeins/placeins.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/placeins/placeins.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/newfloat/newfloat.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/newfloat/newfloat.sty
-INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazil-abnt.lbx
-INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazil-abnt.lbx
 INPUT ./engine/dados/analise/numeros.tex
 INPUT ./engine/dados/analise/numeros.tex
 INPUT ./engine/dados/analise/numeros.tex
@@ -412,6 +410,8 @@ INPUT ./main.aux
 INPUT main.aux
 OUTPUT main.aux
 OUTPUT main.pdf
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazil-abnt.lbx
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazil-abnt.lbx
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazil-abnt.lbx
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazilian-abnt.lbx
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/biblatex-abnt/brazilian-abnt.lbx

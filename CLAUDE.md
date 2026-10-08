@@ -71,7 +71,10 @@ O documento segue a 4ª edição das Normas Técnicas UTP (2024). Principais dec
 - **Figuras:** identificação acima (`Figura N – Título`), fonte abaixo em Times 10, e chamada no texto pelo número (p.20–22)
 - **Tabela × Quadro (p.24–26):** dados com tratamento estatístico vão em **Tabela** (ambiente `tabela`, só traços horizontais: `\toprule`/`\midrule`/`\bottomrule`, sem bordas laterais); características e relações sem cálculo vão em **Quadro** (ambiente `table`, contorno completo)
 - **Referências:** centralizado, 12pt negrito; ordem alfabética, espaçamento simples (p.64)
-- **Citações:** sistema autor-data (p.52)
+- **Citações:** sistema autor-data (p.52); citações múltiplas em ordem alfabética (`sortcites`, p.58); *et al.* em itálico (p.23, 56)
+- **FONTE de ilustração extraída de outra obra:** sobrenome, ano e **página** (`FONTE: Pineda, 1988, p.~17 (Adaptado).`); se a ilustração é do autor a partir de várias obras, `FONTE: O autor, com base em …` (p.21–22)
+- **Siglas (p.20):** na primeira ocorrência no texto, nome por extenso seguido da sigla; se estrangeira, também o original: `tradução~(\emph{Original Name}~-- SIGLA)`. Só entram na Lista de Siglas as que aparecem no texto.
+- **Uma linha em branco entre título e texto** (p.16, 38, 43, 64), também em listas, sumário, referências e apêndices
 
 ### Exigências tipográficas do orientador (correção do PG I)
 
@@ -84,6 +87,8 @@ O documento segue a 4ª edição das Normas Técnicas UTP (2024). Principais dec
 ### Customizações no main.tex que forçam conformidade
 
 O `abntex2` por padrão **não** está em conformidade com a UTP. As diferenças estão corrigidas no preâmbulo do `main.tex`: tamanhos e pesos de título, sumário, cabeçalho só com número de página, capa e folha de rosto reescritas, `hidelinks`, `\urlstyle{same}`, penalidades de órfãs/viúvas, o float `tabela` (pacote `newfloat`) e a folha de aprovação (`\imprimirfolhadeaprovacaoUTP`). Atenção: `\imprimirfolhaderosto*` lê um argumento obrigatório — mantenha o `{}` explícito.
+
+Espaçamentos: `\afterchapskip` = `\baselineskip` (uma linha em branco após o título), `\cftbeforechapterskip` = 0 e `\newfloatsetup{chapterlistsgap=0pt}` (sumário e listas com 1,5 uniforme). Listagens com `xleftmargin`/`framexleftmargin` para que números de linha e moldura fiquem dentro da margem de 3 cm. Não redefinir a string `andothers` com `\emph`: o estilo `abnt` já a põe em itálico, e o itálico duplo volta ao redondo.
 
 ## Decisões de conteúdo relevantes
 

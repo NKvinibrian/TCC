@@ -1,15 +1,15 @@
 [0] Config.pm:308> INFO - This is Biber 2.20
 [0] Config.pm:311> INFO - Logfile is 'main.blg'
-[31] biber-darwin:340> INFO - === Sun Oct  4, 2026, 01:49:09
-[38] Biber.pm:420> INFO - Reading 'main.bcf'
-[76] Biber.pm:994> INFO - Found 21 citekeys in bib section 0
-[82] Biber.pm:4463> INFO - Processing section 0
-[87] Biber.pm:4654> INFO - Looking for bibtex file 'referencias.bib' for section 0
-[87] bibtex.pm:1713> INFO - LaTeX decoding ...
-[95] bibtex.pm:1519> INFO - Found BibTeX data source 'referencias.bib'
-[159] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[159] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[159] Biber.pm:4283> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'pt-BR'
-[159] Biber.pm:4289> INFO - No sort tailoring available for locale 'pt-BR'
-[170] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[174] bbl.pm:779> INFO - Output to main.bbl
+[26] biber-darwin:340> INFO - === Wed Oct  7, 2026, 21:15:50
+[33] Biber.pm:420> INFO - Reading 'main.bcf'
+[68] Biber.pm:994> INFO - Found 21 citekeys in bib section 0
+[74] Biber.pm:4463> INFO - Processing section 0
+[78] Biber.pm:4654> INFO - Looking for bibtex file 'referencias.bib' for section 0
+[79] bibtex.pm:1713> INFO - LaTeX decoding ...
+[86] bibtex.pm:1519> INFO - Found BibTeX data source 'referencias.bib'
+[147] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[147] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[147] Biber.pm:4283> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'pt-BR'
+[147] Biber.pm:4289> INFO - No sort tailoring available for locale 'pt-BR'
+[158] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[162] bbl.pm:779> INFO - Output to main.bbl

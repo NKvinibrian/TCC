@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  4 OCT 2026 01:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  7 OCT 2026 21:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1508,10 +1508,10 @@ Package: placeins 2005/04/18  v 2.2
 Package: newfloat 2023/10/01 v1.2 Defining new floating environments (AR)
 )
 Package newfloat Info: New float `tabela' with options `fileext=lta, listname={
-Lista de Tabelas}, name=Tabela, placement=htbp, within=none' on input line 201.
+Lista de Tabelas}, name=Tabela, placement=htbp, within=none' on input line 220.
 
 \c@tabela=\count535
-Package newfloat Info: float type `tabela'=4 on input line 201.
+Package newfloat Info: float type `tabela'=4 on input line 220.
 \c@ltadepth=\count536
 
 (./engine/dados/analise/numeros.tex)
@@ -1521,32 +1521,32 @@ Package biblatex Warning: 'babel/polyglossia' detected but 'csquotes' missing.
 
 \@quotelevel=\count537
 \@quotereset=\count538
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 34
-1.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 35
+9.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 341.
-LaTeX Font Info:    ... okay on input line 341.
-Package hyperref Info: Link coloring OFF on input line 341.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 359.
+LaTeX Font Info:    ... okay on input line 359.
+Package hyperref Info: Link coloring OFF on input line 359.
 \myptabbox=\box78
 \myptabboxwidth=\skip283
 
@@ -1693,8 +1693,8 @@ Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
 
 (./main.bbl)
-Package biblatex Info: Reference section=0 on input line 341.
-Package biblatex Info: Reference segment=0 on input line 341.
+Package biblatex Info: Reference section=0 on input line 359.
+Package biblatex Info: Reference segment=0 on input line 359.
 
 (/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -1734,20 +1734,20 @@ Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 \c@lstlisting=\count545
-LaTeX Info: Redefining \microtypecontext on input line 341.
-Package microtype Info: Applying patch `item' on input line 341.
-Package microtype Info: Applying patch `toc' on input line 341.
-Package microtype Info: Applying patch `eqnum' on input line 341.
-Package microtype Info: Applying patch `footnote' on input line 341.
-Package microtype Info: Applying patch `verbatim' on input line 341.
-LaTeX Info: Redefining \microtypesetup on input line 341.
+LaTeX Info: Redefining \microtypecontext on input line 359.
+Package microtype Info: Applying patch `item' on input line 359.
+Package microtype Info: Applying patch `toc' on input line 359.
+Package microtype Info: Applying patch `eqnum' on input line 359.
+Package microtype Info: Applying patch `footnote' on input line 359.
+Package microtype Info: Applying patch `verbatim' on input line 359.
+LaTeX Info: Redefining \microtypesetup on input line 359.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 341.
+LaTeX Info: Redefining \showhyphens on input line 359.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -1765,7 +1765,7 @@ al/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 351
+LaTeX Font Info:    Trying to load font information for U+msa on input line 369
 .
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -1774,7 +1774,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 351
+LaTeX Font Info:    Trying to load font information for U+msb on input line 369
 .
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -1789,7 +1789,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.351 \imprimirfolhaderosto*{}
+l.369 \imprimirfolhaderosto*{}
                                [1
 
 
@@ -1806,7 +1806,7 @@ l.351 \imprimirfolhaderosto*{}
 (/usr/local/texlive/2025/texmf-dist/tex/generic/babel/locale/en/babel-english.t
 ex)
 Package babel Info: Importing data for english
-(babel)             from babel-en.ini. Reported on input line 365.
+(babel)             from babel-en.ini. Reported on input line 383.
 
 
 [4
@@ -1834,43 +1834,41 @@ Package babel Info: Importing data for english
 
 [10
 
-]
+])
 
-[11])
+[11]
 
-[12]
-
-[13
+[12
 
 
 ]
+
+[13]
 
 [14]
 
-[15]
-
-[16
+[15
 
 ]
 
-[17]
-<figuras/pineda_fig1.png, id=434, 1055.945pt x 600.2425pt>
+[16]
+<figuras/pineda_fig1.png, id=430, 1055.945pt x 600.2425pt>
 File: figuras/pineda_fig1.png Graphic file (type png)
 <use figuras/pineda_fig1.png>
-Package pdftex.def Info: figuras/pineda_fig1.png  used on input line 594.
+Package pdftex.def Info: figuras/pineda_fig1.png  used on input line 611.
 (pdftex.def)             Requested size: 409.71692pt x 232.8938pt.
-<figuras/pineda_fig3.png, id=441, 769.37437pt x 423.83344pt>
+<figuras/pineda_fig3.png, id=437, 769.37437pt x 423.83344pt>
 File: figuras/pineda_fig3.png Graphic file (type png)
 <use figuras/pineda_fig3.png>
-Package pdftex.def Info: figuras/pineda_fig3.png  used on input line 621.
+Package pdftex.def Info: figuras/pineda_fig3.png  used on input line 638.
 (pdftex.def)             Requested size: 409.71692pt x 225.71065pt.
 
 
-[18]
+[17]
 
-[19 <./figuras/pineda_fig1.png (PNG copy)> <./figuras/pineda_fig3.png>]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 65
-9.
+[18 <./figuras/pineda_fig1.png (PNG copy)> <./figuras/pineda_fig3.png>]
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 67
+6.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
@@ -1881,6 +1879,8 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 
 
+[19]
+
 [20]
 
 [21]
@@ -1890,13 +1890,13 @@ Package microtype Info: Loading generic protrusion settings for font family
 [23]
 
 [24]
-
-[25]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 8
-96.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 9
+13.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
+
+[25]
 
 [26]
 
@@ -1908,19 +1908,19 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 
 [30]
 
-[31]
-
-[32
+[31
 
 ]
+
+[32]
 
 [33]
 
-[34]
-
-[35
+[34
 
 ]
+
+[35]
 
 [36]
 
@@ -1930,9 +1930,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 
 [39]
 
-[40]
-
-[41] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+[40] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
@@ -1942,22 +1940,24 @@ File: lstlang1.sty 2024/09/23 1.10c listings language file
 File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
 )
 
-[42
+[41
 
 ]
 
+[42]
+
 [43]
+Package hyperref Info: bookmark level for unknown tabela defaults to 0 on input
+ line 1471.
+ (./engine/dados/analise/faixa.tex)
 
 [44]
-Package hyperref Info: bookmark level for unknown tabela defaults to 0 on input
- line 1454.
- (./engine/dados/analise/faixa.tex)
 
 [45]
 
-[46]
+[46] (./engine/dados/analise/cenas.tex)
 
-[47] (./engine/dados/analise/cenas.tex)
+[47]
 
 [48]
 
@@ -1971,136 +1971,134 @@ Package hyperref Info: bookmark level for unknown tabela defaults to 0 on input
 
 [53]
 
-[54]
-
-[55
+[54
 
 ] (./engine/dados/analise/resumo.tex)
 
-[56] (./engine/dados/analise/decomposicao.tex)
+[55] (./engine/dados/analise/decomposicao.tex)
 
-[57] (./engine/dados/analise/fig_laco.tex) (./engine/dados/analise/efeitos.tex)
+[56] (./engine/dados/analise/fig_laco.tex) (./engine/dados/analise/efeitos.tex)
 
 
-[58]
+[57]
 
-[59] (./engine/dados/analise/fig_efeitos.tex)
+[58] (./engine/dados/analise/fig_efeitos.tex)
 
-[60] (./engine/dados/analise/parcelas.tex) (./engine/dados/analise/anova.tex)
+[59] (./engine/dados/analise/parcelas.tex) (./engine/dados/analise/anova.tex)
 
-[61] (./engine/dados/analise/fig_interacao_vis_cull.tex)
+[60] (./engine/dados/analise/fig_interacao_vis_cull.tex)
 (./engine/dados/analise/fig_interacao_shade_escalar.tex)
 
-[62] (./engine/dados/analise/memoria.tex) (./engine/dados/analise/qualidade.tex
+[61] (./engine/dados/analise/memoria.tex) (./engine/dados/analise/qualidade.tex
 )
 
-[63]
-<engine/dados/analise/img/pintor_composta_ref.png, id=1028, 642.4pt x 481.8pt>
+[62]
+<engine/dados/analise/img/pintor_composta_ref.png, id=1026, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_composta_ref.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_composta_ref.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_composta_ref.png  used
- on input line 1754.
+ on input line 1771.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_composta_alt.png, id=1030, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_composta_alt.png, id=1028, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_composta_alt.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_composta_alt.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_composta_alt.png  used
- on input line 1755.
+ on input line 1772.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_composta_mapa.png, id=1032, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_composta_mapa.png, id=1030, 642.4pt x 481.8pt>
 
 File: engine/dados/analise/img/pintor_composta_mapa.png Graphic file (type png)
 
 <use engine/dados/analise/img/pintor_composta_mapa.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_composta_mapa.png  use
-d on input line 1756.
+d on input line 1773.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_modelo_ref.png, id=1034, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_modelo_ref.png, id=1032, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_modelo_ref.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_modelo_ref.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_modelo_ref.png  used o
-n input line 1759.
+n input line 1776.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_modelo_alt.png, id=1036, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_modelo_alt.png, id=1034, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_modelo_alt.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_modelo_alt.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_modelo_alt.png  used o
-n input line 1760.
+n input line 1777.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_modelo_mapa.png, id=1038, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_modelo_mapa.png, id=1036, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_modelo_mapa.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_modelo_mapa.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_modelo_mapa.png  used 
-on input line 1761.
+on input line 1778.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
 
 
-[64] (./engine/dados/analise/suavidade.tex)
+[63] (./engine/dados/analise/suavidade.tex)
 
-[65 <./engine/dados/analise/img/pintor_composta_ref.png (PNG copy)> <./engine/d
+[64 <./engine/dados/analise/img/pintor_composta_ref.png (PNG copy)> <./engine/d
 ados/analise/img/pintor_composta_alt.png (PNG copy)> <./engine/dados/analise/im
 g/pintor_composta_mapa.png (PNG copy)> <./engine/dados/analise/img/pintor_model
 o_ref.png (PNG copy)> <./engine/dados/analise/img/pintor_modelo_alt.png (PNG co
 py)> <./engine/dados/analise/img/pintor_modelo_mapa.png (PNG copy)>]
-<engine/dados/analise/img/sombreamento_esfera_ref.png, id=1059, 642.4pt x 481.8
+<engine/dados/analise/img/sombreamento_esfera_ref.png, id=1057, 642.4pt x 481.8
 pt>
 File: engine/dados/analise/img/sombreamento_esfera_ref.png Graphic file (type p
 ng)
 <use engine/dados/analise/img/sombreamento_esfera_ref.png>
 Package pdftex.def Info: engine/dados/analise/img/sombreamento_esfera_ref.png  
-used on input line 1788.
+used on input line 1805.
 (pdftex.def)             Requested size: 182.09486pt x 149.9633pt.
-<engine/dados/analise/img/sombreamento_esfera_alt.png, id=1061, 642.4pt x 481.8
+<engine/dados/analise/img/sombreamento_esfera_alt.png, id=1059, 642.4pt x 481.8
 pt>
 File: engine/dados/analise/img/sombreamento_esfera_alt.png Graphic file (type p
 ng)
 <use engine/dados/analise/img/sombreamento_esfera_alt.png>
 Package pdftex.def Info: engine/dados/analise/img/sombreamento_esfera_alt.png  
-used on input line 1789.
+used on input line 1806.
 (pdftex.def)             Requested size: 182.09486pt x 149.9633pt.
 
 
-[66 <./engine/dados/analise/img/sombreamento_esfera_ref.png (PNG copy)> <./engi
+[65 <./engine/dados/analise/img/sombreamento_esfera_ref.png (PNG copy)> <./engi
 ne/dados/analise/img/sombreamento_esfera_alt.png (PNG copy)>]
+
+[66]
 
 [67]
 
-[68]
-
-[69
+[68
 
 ]
 
-[70]
+[69]
 
-[71
+[70
 
 ]
 
-[72] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+[71] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 
-[73
+[72
 
 ]
 
-[74] (./engine/dados/analise/apendice_cubo.tex)
+[73] (./engine/dados/analise/apendice_cubo.tex)
 (./engine/dados/analise/apendice_esfera.tex)
 (./engine/dados/analise/apendice_modelo.tex
 
-[75
+[74
 
 ]) (./engine/dados/analise/apendice_composta.tex
 
-[76])
+[75])
+
+[76]
 
 [77]
-
-[78]
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
@@ -2123,13 +2121,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 53717 strings out of 473190
- 1153186 string characters out of 5715800
- 2247691 words of memory out of 5000000
- 75378 multiletter control sequences out of 15000+600000
- 640784 words of font info for 397 fonts, out of 8000000 for 9000
+ 53724 strings out of 473190
+ 1153359 string characters out of 5715800
+ 2224727 words of memory out of 5000000
+ 75395 multiletter control sequences out of 15000+600000
+ 640403 words of font info for 391 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,19n,107p,6849b,4312s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,19n,107p,7077b,4312s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb>
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><
@@ -2151,10 +2149,10 @@ onts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
 /urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.
 pfb>
-Output written on main.pdf (79 pages, 1491819 bytes).
+Output written on main.pdf (78 pages, 1493644 bytes).
 PDF statistics:
  1582 PDF objects out of 1728 (max. 8388607)
- 1425 compressed objects within 15 object streams
- 327 named destinations out of 1000 (max. 500000)
+ 1426 compressed objects within 15 object streams
+ 326 named destinations out of 1000 (max. 500000)
  77063 words of extra memory for PDF output out of 89155 (max. 10000000)
 

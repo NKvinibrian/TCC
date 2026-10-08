@@ -623,11 +623,19 @@ def main():
     # ---------------------------------------------------------------------------
     # 8. Gráficos (pgfplots)
     # ---------------------------------------------------------------------------
-    estilos = {"cubo": "mark=square*", "esfera": "mark=*", "modelo": "mark=triangle*",
-               "composta": "mark=diamond*"}
+    # Uma cor por cena, a mesma nas duas figuras. A paleta distingue todos os
+    # pares sob daltonismo simulado (exigência da dispersão, em que qualquer par
+    # se sobrepõe); Cubo e Composta, que quase coincidem nos efeitos, ficam com o
+    # par mais distante. O marcador repete a identidade, para impressão em cinza.
+    cores = {"cubo": "2A78D6", "esfera": "1BAF7A", "modelo": "4A3AA7", "composta": "EB6834"}
+    marcas = {"cubo": "square*", "esfera": "*", "modelo": "triangle*", "composta": "diamond*"}
+    cor = {c: "cena" + c.capitalize() for c in cores}
+    def_cores = [f"\\definecolor{{{cor[c]}}}{{HTML}}{{{h}}}" for c, h in cores.items()]
+    estilos = {c: f"color={cor[c]}, mark={marcas[c]}, mark options={{solid, fill={cor[c]}}}"
+               for c in cores}
 
     # 8a. Efeitos principais sobre o tempo de processamento, um painel por fator.
-    L = ["% gerado por tools/analyze.py — não editar",
+    L = ["% gerado por tools/analyze.py — não editar", *def_cores,
          "\\begin{tikzpicture}",
          "\\begin{groupplot}[group style={group size=5 by 1, horizontal sep=0.35cm,"
          " y descriptions at=edge left},",
@@ -674,7 +682,7 @@ def main():
     xmax = desc_todas["desenho"].max() * 1.05
     ymax = desc_todas["laco"].max() * 1.05
     piso = desc_todas["laco"].min()
-    L = ["% gerado por tools/analyze.py — não editar",
+    L = ["% gerado por tools/analyze.py — não editar", *def_cores,
          "\\begin{tikzpicture}",
          f"\\begin{{axis}}[width=0.82\\textwidth, height=6.4cm, xmin=0, xmax={xmax:.0f}, "
          f"ymin=0, ymax={ymax:.0f},",
@@ -686,12 +694,15 @@ def main():
     for cena in cenas:
         d = desc_todas[desc_todas["cena"] == cena]
         pts = " ".join(f"({r.desenho:.3f},{r.laco:.3f})" for r in d.itertuples())
-        L.append(f"\\addplot[only marks, {estilos[cena]}, mark size=1.6pt, "
-                 f"fill opacity=0.7] coordinates {{{pts}}};")
+        # Contorno branco: separa os pontos que se amontoam sobre o piso.
+        L.append(f"\\addplot[only marks, color={cor[cena]}, mark={marcas[cena]}, "
+                 f"mark size=2pt, mark options={{fill={cor[cena]}, draw=white, "
+                 f"line width=0.3pt}}] coordinates {{{pts}}};")
         L.append(f"\\addlegendentry{{{nome_cena(cena)}}}")
-    L.append(f"\\addplot[dashed, thin, domain=0:{xmax:.0f}, samples=2] {{{piso:.3f}}};")
+    L.append(f"\\addplot[dashed, thin, black!60, domain=0:{xmax:.0f}, samples=2] "
+             f"{{{piso:.3f}}};")
     L.append("\\addlegendentry{piso do barramento}")
-    L.append(f"\\addplot[dotted, thin, domain=0:{xmax:.0f}, samples=2] {{x}};")
+    L.append(f"\\addplot[dotted, thin, black!60, domain=0:{xmax:.0f}, samples=2] {{x}};")
     L.append("\\addlegendentry{desenho = laço}")
     L += ["\\end{axis}", "\\end{tikzpicture}", ""]
     (SAIDA / "fig_laco.tex").write_text("\n".join(L))
@@ -714,8 +725,16 @@ def main():
         "eta2,cena,a,b\n" + "\n".join(f"{e:.4f},{c},{a},{b}" for e, c, a, b in inter) + "\n")
     for velho in SAIDA.glob("fig_interacao_*.tex"):
         velho.unlink()
+    # As séries aqui são níveis de fator, não cenas: duas cores fora da paleta das
+    # cenas, para que nenhuma seja lida como "Cubo" ou "Composta". Referência em
+    # verde, alternativo em magenta, com o tracejado como segunda codificação.
+    cores_nivel = ["\\definecolor{nivelRef}{HTML}{008300}",
+                   "\\definecolor{nivelAlt}{HTML}{E87BA4}"]
+    estilos_nivel = ("color=nivelRef, mark=*, mark options={solid, fill=nivelRef}",
+                     "color=nivelAlt, mark=square*, dashed, mark options={solid, fill=nivelAlt}")
     for a, b in figs[:3]:
-        L = ["% gerado por tools/analyze.py — não editar", "\\begin{tikzpicture}",
+        L = ["% gerado por tools/analyze.py — não editar", *cores_nivel,
+             "\\begin{tikzpicture}",
              f"\\begin{{groupplot}}[group style={{group size={len(cenas)} by 1, "
              "horizontal sep=0.3cm, y descriptions at=edge left},",
              "    width=4.1cm, height=5cm, xmin=-0.35, xmax=1.35, xtick={0,1}, ymin=0,",
@@ -735,7 +754,7 @@ def main():
                          "legend style={font=\\scriptsize, draw=none, "
                          "/tikz/every even column/.append style={column sep=0.4cm}}")
             L.append(f"\\nextgroupplot[title={{{nome_cena(cena)}}}{extra}]")
-            for nb, est in zip(NIVEIS[b], ("mark=*", "mark=square*, dashed")):
+            for nb, est in zip(NIVEIS[b], estilos_nivel):
                 if nb not in pv.columns:
                     continue
                 pts = " ".join(f"({k},{pv.loc[n, nb]:.3f})" for k, n in enumerate(NIVEIS[a])

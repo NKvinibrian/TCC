@@ -216,10 +216,10 @@
       \field{year}{2023}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://docs.espressif.com
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf
       \endverb
       \verb{url}
-      \verb https://docs.espressif.com
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf
       \endverb
     \endentry
     \entry{foley1990}{book}{}{}
@@ -347,6 +347,9 @@
            giveni={H\bibinitperiod},
            givenun=0}}%
       }
+      \list{location}{1}{%
+        {New York}%
+      }
       \strng{namehash}{6d9ffbf7450a90918105494af9c43341}
       \strng{fullhash}{6d9ffbf7450a90918105494af9c43341}
       \strng{fullhashraw}{6d9ffbf7450a90918105494af9c43341}
@@ -380,6 +383,9 @@
            given={Paul\bibnamedelima S.},
            giveni={P\bibinitperiod\bibinitdelim S\bibinitperiod},
            givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Los Alamitos}%
       }
       \strng{namehash}{8f9598aabaf2312feba985421616712c}
       \strng{fullhash}{8f9598aabaf2312feba985421616712c}
@@ -433,6 +439,9 @@
            giveni={S\bibinitperiod},
            givenun=0}}%
       }
+      \list{location}{1}{%
+        {Minneapolis}%
+      }
       \strng{namehash}{77b3350005135e016e7a83431f326d8f}
       \strng{fullhash}{b163bef761d9a2c79a3d232595321775}
       \strng{fullhashraw}{b163bef761d9a2c79a3d232595321775}
@@ -465,7 +474,7 @@
            givenun=0}}%
       }
       \list{institution}{1}{%
-        {University of Utah}%
+        {Department of Computer Science, University of Utah}%
       }
       \list{location}{1}{%
         {Salt Lake City}%
@@ -485,11 +494,13 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{bookpagination}{sheet}
+      \field{eventyear}{1975}
       \field{title}{The utilization of procedure models in digital image synthesis}
-      \field{type}{phdthesis}
+      \field{type}{Tese (Doutorado em Ciência da Computação)}
       \field{year}{1975}
+      \field{eventdateera}{ce}
     \endentry
-    \entry{newell1972}{article}{}{}
+    \entry{newell1972}{inproceedings}{}{}
       \name{author}{3}{}{%
         {{un=0,uniquepart=base,hash=410c511870964044ab691908368a81ee}{%
            family={Newell},
@@ -510,6 +521,12 @@
            giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod},
            givenun=0}}%
       }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {ACM}%
+      }
       \strng{namehash}{dfe88d46ab6754ecb35e14e9ec7c321b}
       \strng{fullhash}{dfe88d46ab6754ecb35e14e9ec7c321b}
       \strng{fullhashraw}{dfe88d46ab6754ecb35e14e9ec7c321b}
@@ -524,9 +541,14 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Proceedings of the {ACM} Annual Conference}
+      \field{booktitle}{Proceedings}
+      \field{eventtitle}{{ACM} Annual Conference}
+      \field{eventyear}{1972}
       \field{title}{A solution to the hidden surface problem}
+      \field{venue}{Boston}
+      \field{volume}{1}
       \field{year}{1972}
+      \field{eventdateera}{ce}
       \field{pages}{443\bibrangedash 450}
       \range{pages}{8}
       \verb{doi}
@@ -541,6 +563,9 @@
            given={Bui\bibnamedelima Tuong},
            giveni={B\bibinitperiod\bibinitdelim T\bibinitperiod},
            givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
       }
       \strng{namehash}{ad1ca902b14e36805e8a9ac4e0e12fe5}
       \strng{fullhash}{ad1ca902b14e36805e8a9ac4e0e12fe5}
@@ -575,6 +600,9 @@
            given={Juan},
            giveni={J\bibinitperiod},
            givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
       }
       \strng{namehash}{1bcfcbbb4e878adcd714bed4e594fe93}
       \strng{fullhash}{1bcfcbbb4e878adcd714bed4e594fe93}

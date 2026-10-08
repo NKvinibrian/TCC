@@ -1,30 +1,23 @@
 \babel@toc {brazil}{}\relax 
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {1}{\ignorespaces \emph {Pipeline} gráfico de rasterização por \emph {software}}}{16}{figure.caption.11}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Triângulo como pilha de segmentos horizontais}}{17}{figure.caption.12}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Decomposição do triângulo em lado longo e dois lados curtos}}{18}{figure.caption.13}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Função de aresta e triângulo como interseção de três meios-planos}}{19}{figure.caption.14}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Estratégias de travessia para a rasterização por função de aresta}}{19}{figure.caption.15}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Pseudocódigo do algoritmo do pintor (\emph {paint order})}}{21}{figure.caption.16}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Ciclo de oclusão: configuração sem ordenação \emph {back-to-front} válida}}{21}{figure.caption.17}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Pontos em que a iluminação é avaliada nas três técnicas de sombreamento}}{23}{figure.caption.18}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Mapeamento de coordenadas UV de um triângulo para uma textura}}{25}{figure.caption.20}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Texturização afim (esquerda) versus correção perspectiva (direita)}}{25}{figure.caption.21}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {11}{\ignorespaces Interface de saída}}{42}{figure.caption.27}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Configuração como ponto do desenho fatorial}}{43}{figure.caption.28}%
-\contentsline {figure}{\numberline {13}{\ignorespaces O destino que funde visibilidade e sombreamento}}{44}{figure.caption.29}%
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {14}{\ignorespaces Tempo do laço de faixas em função do tempo de desenho}}{58}{figure.caption.37}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Tempo de processamento por nível de cada fator}}{61}{figure.caption.39}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Interação entre visibilidade e \emph {backface culling}}}{62}{figure.caption.42}%
-\contentsline {figure}{\numberline {17}{\ignorespaces Interação entre sombreamento e aritmética}}{62}{figure.caption.43}%
-\contentsline {figure}{\numberline {18}{\ignorespaces Falhas do algoritmo do pintor no quadro de maior divergência da órbita}}{65}{figure.caption.46}%
-\contentsline {figure}{\numberline {19}{\ignorespaces Sombreamento plano e de Gouraud na cena Esfera}}{66}{figure.caption.48}%
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1}{\ignorespaces \emph {Pipeline} gráfico de rasterização por \emph {software}}}{15}{figure.caption.11}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Triângulo como pilha de segmentos horizontais}}{16}{figure.caption.12}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Decomposição do triângulo em lado longo e dois lados curtos}}{17}{figure.caption.13}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Função de aresta e triângulo como interseção de três meios-planos}}{18}{figure.caption.14}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Estratégias de travessia para a rasterização por função de aresta}}{18}{figure.caption.15}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Pseudocódigo do algoritmo do pintor (\emph {paint order})}}{20}{figure.caption.16}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Ciclo de oclusão: configuração sem ordenação \emph {back-to-front} válida}}{20}{figure.caption.17}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Pontos em que a iluminação é avaliada nas três técnicas de sombreamento}}{22}{figure.caption.18}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Mapeamento de coordenadas UV de um triângulo para uma textura}}{24}{figure.caption.20}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Texturização afim (esquerda) versus correção perspectiva (direita)}}{24}{figure.caption.21}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Interface de saída}}{41}{figure.caption.27}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Configuração como ponto do desenho fatorial}}{42}{figure.caption.28}%
+\contentsline {figure}{\numberline {13}{\ignorespaces O destino que funde visibilidade e sombreamento}}{43}{figure.caption.29}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Tempo do laço de faixas em função do tempo de desenho}}{57}{figure.caption.37}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Tempo de processamento por nível de cada fator}}{60}{figure.caption.39}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Interação entre visibilidade e \emph {backface culling}}}{61}{figure.caption.42}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Interação entre sombreamento e aritmética}}{61}{figure.caption.43}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Falhas do algoritmo do pintor no quadro de maior divergência da órbita}}{64}{figure.caption.46}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Sombreamento plano e de Gouraud na cena Esfera}}{65}{figure.caption.48}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
@@ -37,5 +30,3 @@
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\addvspace {10\p@ }
-\addvspace {10\p@ }
