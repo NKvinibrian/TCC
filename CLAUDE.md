@@ -65,21 +65,24 @@ O documento segue a 4ª edição das Normas Técnicas UTP (2024). Principais dec
 - **Espaçamento:** 1,5 no texto; simples em citações longas, notas, legendas, referências (p.17)
 - **Parágrafo:** recuo de 1,25 cm (p.17)
 - **Paginação:** Times 10pt, canto superior direito, visível a partir da Introdução (p.17)
-- **Títulos:** mesmo tamanho do corpo (12pt); chapter negrito + MAIÚSCULAS; section MAIÚSCULAS sem negrito; subsection inicial maiúscula sem negrito (p.16)
+- **Títulos:** mesmo tamanho do corpo (12pt); chapter negrito + MAIÚSCULAS; section MAIÚSCULAS sem negrito; subsection inicial maiúscula sem negrito; indicativo numérico separado do título por **um espaço** (`\setsecnumformat`) (p.16)
 - **Capa / folha de rosto / folha de aprovação:** p.29, p.31, p.33–34
 - **Palavras-chave:** separadas por ponto-e-vírgula, finalizadas por ponto (p.36)
 - **Figuras:** identificação acima (`Figura N – Título`), fonte abaixo em Times 10, e chamada no texto pelo número (p.20–22)
-- **Tabela × Quadro (p.24–26):** dados com tratamento estatístico vão em **Tabela** (ambiente `tabela`, só traços horizontais: `\toprule`/`\midrule`/`\bottomrule`, sem bordas laterais); características e relações sem cálculo vão em **Quadro** (ambiente `table`, contorno completo)
-- **Referências:** centralizado, 12pt negrito; ordem alfabética, espaçamento simples (p.64)
+- **Tabela × Quadro (p.24–26):** dados com tratamento estatístico vão em **Tabela** (ambiente `tabela`, traço só no topo, sob o cabeçalho e no fim: `\toprule`/`\midrule`/`\bottomrule`; grupos de linhas separados por `\addlinespace`, nunca por traço interno; sem bordas laterais); características e relações sem cálculo vão em **Quadro** (ambiente `table`, contorno completo)
+- **Referências:** centralizado, 12pt negrito; ordem alfabética, espaçamento simples (p.64); só o título em negrito — subtítulo vai no campo `subtitle` do `.bib`; intervalos de página com hífen (p.92)
 - **Citações:** sistema autor-data (p.52); citações múltiplas em ordem alfabética (`sortcites`, p.58); *et al.* em itálico (p.23, 56)
 - **FONTE de ilustração extraída de outra obra:** sobrenome, ano e **página** (`FONTE: Pineda, 1988, p.~17 (Adaptado).`); se a ilustração é do autor a partir de várias obras, `FONTE: O autor, com base em …` (p.21–22)
 - **Siglas (p.20):** na primeira ocorrência no texto, nome por extenso seguido da sigla; se estrangeira, também o original: `tradução~(\emph{Original Name}~-- SIGLA)`. Só entram na Lista de Siglas as que aparecem no texto.
+- **Legendas e FONTEs em espaço simples** (p.17): toda FONTE termina com `\par` dentro do grupo, `{\footnotesize FONTE: …\par}`, senão a linha de 10 pt herda a entrelinha de 12 pt
+- **Resumo e abstract na voz ativa, terceira pessoa** (p.36): "desenvolve", "mede", "o trabalho conclui", e não "desenvolveu-se", "foram medidas"
+- **Fonte Times também na matemática** (`newtxmath`; não carregar `amssymb`) (p.15)
 - **Uma linha em branco entre título e texto** (p.16, 38, 43, 64), também em listas, sumário, referências e apêndices
 
 ### Exigências tipográficas do orientador (correção do PG I)
 
 - Nenhuma linha começando com símbolo ou número: unir com `~` à palavra anterior (`de~33~ms`, `quadro~---`, `Seção~\ref{}`, `pixel~\cite{}`). Conferir com `bash checa_inicio_linha.sh main.pdf` (acentos iniciais e listas numeradas são falsos positivos).
-- Não deixar espaço em branco sobrando no fim de página; evitar linhas órfãs e viúvas.
+- Não deixar espaço em branco sobrando no fim de página; evitar linhas órfãs e viúvas. O vão aparece quando um flutuante `[H]` não cabe: use `[htbp]` nele (nas tabelas geradas, `posicao="htbp"` em `tabela_latex` do `analyze.py`); se o flutuante for o último de uma seção, a barreira do `placeins` o segura, e `\semBarreira` antes do `\section` seguinte a dispensa só ali.
 - Rótulos de figuras traduzidos para o português.
 - Nomes de cena em fonte normal (Cubo, Esfera, Modelo, Composta), não em versalete.
 - "este trabalho" em vez de "o presente trabalho".
@@ -88,7 +91,7 @@ O documento segue a 4ª edição das Normas Técnicas UTP (2024). Principais dec
 
 O `abntex2` por padrão **não** está em conformidade com a UTP. As diferenças estão corrigidas no preâmbulo do `main.tex`: tamanhos e pesos de título, sumário, cabeçalho só com número de página, capa e folha de rosto reescritas, `hidelinks`, `\urlstyle{same}`, penalidades de órfãs/viúvas, o float `tabela` (pacote `newfloat`) e a folha de aprovação (`\imprimirfolhadeaprovacaoUTP`). Atenção: `\imprimirfolhaderosto*` lê um argumento obrigatório — mantenha o `{}` explícito.
 
-Espaçamentos: `\afterchapskip` = `\baselineskip` (uma linha em branco após o título), `\cftbeforechapterskip` = 0 e `\newfloatsetup{chapterlistsgap=0pt}` (sumário e listas com 1,5 uniforme). Listagens com `xleftmargin`/`framexleftmargin` para que números de linha e moldura fiquem dentro da margem de 3 cm. Não redefinir a string `andothers` com `\emph`: o estilo `abnt` já a põe em itálico, e o itálico duplo volta ao redondo.
+Espaçamentos: `\afterchapskip` e `\setafter(sub)(sub)secskip` = `\baselineskip` (uma linha em branco após o título), `\cftbeforechapterskip` = 0 e `\newfloatsetup{chapterlistsgap=0pt}` (sumário e listas com 1,5 uniforme). Listagens com `xleftmargin`/`framexleftmargin` para que números de linha e moldura fiquem dentro da margem de 3 cm. Não redefinir a string `andothers` com `\emph`: o estilo `abnt` já a põe em itálico, e o itálico duplo volta ao redondo.
 
 ## Decisões de conteúdo relevantes
 

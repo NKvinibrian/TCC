@@ -150,7 +150,8 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{2}
-      \field{title}{Programming embedded systems: with C and GNU development tools}
+      \field{subtitle}{with C and GNU development tools}
+      \field{title}{Programming embedded systems}
       \field{year}{2006}
     \endentry
     \entry{bellard1997}{online}{}{}
@@ -176,7 +177,8 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{{TinyGL}: a small implementation of {OpenGL}}
+      \field{subtitle}{a small implementation of {OpenGL}}
+      \field{title}{{TinyGL}}
       \field{urlday}{1}
       \field{urlmonth}{3}
       \field{urlyear}{2026}
@@ -270,7 +272,8 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{2}
-      \field{title}{Computer graphics: principles and practice}
+      \field{subtitle}{principles and practice}
+      \field{title}{Computer graphics}
       \field{year}{1990}
     \endentry
     \entry{gambetta2021}{book}{}{}
@@ -715,7 +718,8 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Game engine black book: {Wolfenstein 3D}}
+      \field{subtitle}{{Wolfenstein 3D}}
+      \field{title}{Game engine black book}
       \field{year}{2017}
     \endentry
     \entry{shirley2009}{book}{}{}
@@ -786,7 +790,8 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Floating-point units on {Espressif SoCs}: why (and when) they matter}
+      \field{subtitle}{why (and when) they matter}
+      \field{title}{Floating-point units on {Espressif SoCs}}
       \field{urlday}{22}
       \field{urlmonth}{8}
       \field{urlyear}{2026}

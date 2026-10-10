@@ -4,12 +4,12 @@
 \contentsline {tabela}{\numberline {4}{\ignorespaces Tempo por quadro da melhor, da pior e da configuração de referência}}{55}{tabela.caption.35}%
 \contentsline {tabela}{\numberline {5}{\ignorespaces Composição do tempo de quadro, média das 32 configurações}}{56}{tabela.caption.36}%
 \contentsline {tabela}{\numberline {6}{\ignorespaces Efeito de cada fator no tempo de processamento}}{58}{tabela.caption.38}%
-\contentsline {tabela}{\numberline {7}{\ignorespaces Variação de cada parcela do tempo de quadro ao trocar o nível de cada fator}}{60}{tabela.caption.40}%
+\contentsline {tabela}{\numberline {7}{\ignorespaces Variação de cada parcela do tempo de quadro ao trocar o nível de cada fator}}{59}{tabela.caption.40}%
 \contentsline {tabela}{\numberline {8}{\ignorespaces Fração da variação explicada por cada termo da ANOVA}}{60}{tabela.caption.41}%
 \contentsline {tabela}{\numberline {9}{\ignorespaces Uso de memória por cena, política de visibilidade e sombreamento}}{62}{tabela.caption.44}%
-\contentsline {tabela}{\numberline {10}{\ignorespaces Divergência forte de cada alternativa em relação à renderização de referência (média / máximo por quadro, \% dos pixels)}}{63}{tabela.caption.45}%
-\contentsline {tabela}{\numberline {11}{\ignorespaces Suavidade da imagem nos dois sombreamentos}}{65}{tabela.caption.47}%
-\contentsline {tabela}{\numberline {12}{\ignorespaces Desempenho das 32 configurações na cena Cubo}}{74}{tabela.caption.54}%
-\contentsline {tabela}{\numberline {13}{\ignorespaces Desempenho das 32 configurações na cena Esfera}}{75}{tabela.caption.55}%
-\contentsline {tabela}{\numberline {14}{\ignorespaces Desempenho das 32 configurações na cena Modelo}}{76}{tabela.caption.56}%
-\contentsline {tabela}{\numberline {15}{\ignorespaces Desempenho das 32 configurações na cena Composta}}{77}{tabela.caption.57}%
+\contentsline {tabela}{\numberline {10}{\ignorespaces Divergência forte de cada alternativa em relação à renderização de referência (média / máximo por quadro, \% dos pixels)}}{62}{tabela.caption.45}%
+\contentsline {tabela}{\numberline {11}{\ignorespaces Suavidade da imagem nos dois sombreamentos}}{64}{tabela.caption.47}%
+\contentsline {tabela}{\numberline {12}{\ignorespaces Desempenho das 32 configurações na cena Cubo}}{73}{tabela.caption.54}%
+\contentsline {tabela}{\numberline {13}{\ignorespaces Desempenho das 32 configurações na cena Esfera}}{74}{tabela.caption.55}%
+\contentsline {tabela}{\numberline {14}{\ignorespaces Desempenho das 32 configurações na cena Modelo}}{75}{tabela.caption.56}%
+\contentsline {tabela}{\numberline {15}{\ignorespaces Desempenho das 32 configurações na cena Composta}}{76}{tabela.caption.57}%

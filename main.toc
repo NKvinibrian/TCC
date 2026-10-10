@@ -15,18 +15,18 @@
 \contentsline {subsection}{\numberline {2.2.2}Algoritmo do pintor (\emph {paint order})}{19}{subsection.2.2.2}%
 \contentsline {section}{\numberline {2.3}Iluminação e Sombreamento}{21}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Modelo de iluminação}{21}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Sombreamento plano (\emph {flat shading})}{22}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.2}Sombreamento plano (\emph {flat shading})}{21}{subsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.3.3}Sombreamento de Gouraud}{22}{subsection.2.3.3}%
-\contentsline {subsection}{\numberline {2.3.4}Sombreamento de Phong}{23}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.4}Sombreamento de Phong}{22}{subsection.2.3.4}%
 \contentsline {section}{\numberline {2.4}Texturização}{23}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}Coordenadas UV e mapeamento}{23}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Correção perspectiva}{24}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3}Filtragem}{25}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.2}Correção perspectiva}{23}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Filtragem}{24}{subsection.2.4.3}%
 \contentsline {section}{\numberline {2.5}Matemática para Computação Gráfica}{25}{section.2.5}%
 \contentsline {subsection}{\numberline {2.5.1}Vetores e operações vetoriais}{25}{subsection.2.5.1}%
 \contentsline {subsection}{\numberline {2.5.2}Transformações afins}{26}{subsection.2.5.2}%
 \contentsline {subsection}{\numberline {2.5.3}Câmera e matriz de visão}{27}{subsection.2.5.3}%
-\contentsline {subsection}{\numberline {2.5.4}Projeção perspectiva}{28}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.4}Projeção perspectiva}{27}{subsection.2.5.4}%
 \contentsline {subsection}{\numberline {2.5.5}Aritmética de ponto fixo}{28}{subsection.2.5.5}%
 \contentsline {section}{\numberline {2.6}Sistemas Embarcados}{29}{section.2.6}%
 \contentsline {section}{\numberline {2.7}Otimização para \emph {Hardware} Limitado}{29}{section.2.7}%
@@ -79,13 +79,13 @@
 \contentsline {section}{\numberline {6.4}Efeito de Cada Fator}{57}{section.6.4}%
 \contentsline {section}{\numberline {6.5}Memória e Tamanho do Binário}{61}{section.6.5}%
 \contentsline {section}{\numberline {6.6}Qualidade Visual}{62}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Síntese: Resposta à Pergunta de Pesquisa}{65}{section.6.7}%
+\contentsline {section}{\numberline {6.7}Síntese: Resposta à Pergunta de Pesquisa}{64}{section.6.7}%
 \contentsline {section}{\numberline {6.8}Ameaças à Validade}{66}{section.6.8}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {7}\MakeTextUppercase []{Considerações Finais}}{68}{chapter.7}%
+\contentsline {chapter}{\chapternumberline {7}\MakeTextUppercase []{Considerações Finais}}{67}{chapter.7}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{REFERÊNCIAS}{70}{section*.52}%
+\contentsline {chapter}{REFERÊNCIAS}{69}{section*.52}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
@@ -102,8 +102,8 @@
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \cftinsert {A}
-\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Instruções para Compilação e Reprodução}}{72}{appendix.A}%
+\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Instruções para Compilação e Reprodução}}{71}{appendix.A}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \cftinsert {A}
-\contentsline {appendix}{\chapternumberline {B}\MakeTextUppercase []{Resultados por Configuração}}{74}{appendix.B}%
+\contentsline {appendix}{\chapternumberline {B}\MakeTextUppercase []{Resultados por Configuração}}{73}{appendix.B}%

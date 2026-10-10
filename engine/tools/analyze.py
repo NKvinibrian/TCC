@@ -109,12 +109,15 @@ def nome_cena(c):
 
 
 def tabela_latex(caminho, titulo, rotulo, colunas, linhas, alinhamento, nota=None,
-                 grupos=None, fonte="O autor", colsep=None):
+                 grupos=None, fonte="O autor", colsep=None, posicao="H"):
     """Tabela no formato das Normas UTP: título acima, fonte abaixo em 10 pt,
-    só traços horizontais. `grupos` insere \\midrule antes das linhas indicadas;
-    `colsep` estreita o espaço entre colunas de uma tabela larga."""
+    traço só no cabeçalho e no fim (UTP, p.25: "nas delimitações das linhas [...]
+    não se devem utilizar traços"). `grupos` separa as linhas indicadas por um
+    espaço vertical, e não por traço;
+    `colsep` estreita o espaço entre colunas de uma tabela larga; `posicao`
+    "htbp" deixa a tabela flutuar quando fixá-la abriria um vão no fim da página."""
     grupos = set(grupos or [])
-    L = ["\\begin{tabela}[H]", "    \\centering", f"    \\caption{{{titulo}}}",
+    L = [f"\\begin{{tabela}}[{posicao}]", "    \\centering", f"    \\caption{{{titulo}}}",
          f"    \\label{{{rotulo}}}", "    {\\footnotesize"]
     if colsep:
         L.append(f"    \\setlength{{\\tabcolsep}}{{{colsep}}}")
@@ -124,13 +127,14 @@ def tabela_latex(caminho, titulo, rotulo, colunas, linhas, alinhamento, nota=Non
          "        \\midrule"]
     for i, linha in enumerate(linhas):
         if i in grupos and i > 0:
-            L.append("        \\midrule")
+            L.append("        \\addlinespace")
         L.append("        " + " & ".join(str(c) for c in linha) + " \\\\")
     L += ["        \\bottomrule", "    \\end{tabular}", "    }", "", "    \\vspace{2pt}"]
     rodape = f"FONTE: {fonte}."
     if nota:
         rodape += f" {nota}"
-    L += [f"    {{\\footnotesize {rodape}}}", "\\end{tabela}", ""]
+    # \par dentro do grupo: a fonte sai em espaço simples de 10 pt (UTP, p.17)
+    L += [f"    {{\\footnotesize {rodape}\\par}}", "\\end{tabela}", ""]
     caminho.write_text("\n".join(L))
 
 
@@ -502,7 +506,8 @@ def main():
                  linhas, "llrrrrr", grupos=grupos, colsep="4pt",
                  nota="Valores em KB. Estática: \\emph{buffers} da \\emph{engine}; RAM total: "
                       "segmento de dados do binário, incluindo o ambiente de execução; "
-                      "\\emph{flash}: faixa de tamanho do binário entre as configurações.")
+                      "\\emph{flash}: faixa de tamanho do binário entre as configurações.",
+                 posicao="htbp")
     macros["SramMax"] = num(execs["estatico_b"].max(), 0)
     macros["SramMaxKB"] = num(execs["estatico_b"].max() / 1024, 1)
     macros["HeapMaxKB"] = num(execs["heap_pico_b"].max() / 1024, 1)
@@ -600,7 +605,8 @@ def main():
                      nota="Referência: \\emph{z-buffer}, função de aresta, \\texttt{float}, "
                           "\\emph{culling} ligado, com o mesmo sombreamento. Divergência forte: "
                           "diferença maior que um degrau de quantização em algum canal. "
-                          "512 quadros da órbita por cena.")
+                          "512 quadros da órbita por cena.",
+                     posicao="htbp")
 
         linhas = []
         for cena in cenas:
@@ -804,7 +810,8 @@ def main():
                           "plano, \\texttt{float}, \\emph{culling} ligado), uma execução por "
                           "altura sobre a órbita completa. Tempos em ms; Relativo: tempo total "
                           "dividido pelo da faixa de 16 linhas; SRAM: memória estática (KB). "
-                          "As alturas vão até a maior que cabe na memória em cada cena.")
+                          "As alturas vão até a maior que cabe na memória em cada cena.",
+                     posicao="htbp")
 
     # ---------------------------------------------------------------------------
     # 10. Números citados no texto

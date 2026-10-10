@@ -1,4 +1,4 @@
-\begin{tabela}[H]
+\begin{tabela}[htbp]
     \centering
     \caption{Uso de memória por cena, política de visibilidade e sombreamento}
     \label{tab:memoria}
@@ -10,13 +10,13 @@
         \midrule
         Cubo & \emph{z-buffer} & 31,2 & 31,3 & 7,3 & 52,9 & 307--312 \\
          & pintor & 21,2 & 21,3 & 7,3 & 42,9 & 307--313 \\
-        \midrule
+        \addlinespace
         Esfera & \emph{z-buffer} & 55,6 & 56,5 & 7,3 & 78,2 & 313--319 \\
          & pintor & 45,6 & 46,5 & 7,3 & 68,2 & 314--319 \\
-        \midrule
+        \addlinespace
         Modelo & \emph{z-buffer} & 92,8 & 94,8 & 7,3 & 116,5 & 324--330 \\
          & pintor & 82,8 & 84,8 & 7,3 & 106,5 & 324--330 \\
-        \midrule
+        \addlinespace
         Composta & \emph{z-buffer} & 34,7 & 35,1 & 7,3 & 56,7 & 308--314 \\
          & pintor & 24,7 & 25,1 & 7,3 & 46,7 & 309--314 \\
         \bottomrule
@@ -24,5 +24,5 @@
     }
 
     \vspace{2pt}
-    {\footnotesize FONTE: O autor. Valores em KB. Estática: \emph{buffers} da \emph{engine}; RAM total: segmento de dados do binário, incluindo o ambiente de execução; \emph{flash}: faixa de tamanho do binário entre as configurações.}
+    {\footnotesize FONTE: O autor. Valores em KB. Estática: \emph{buffers} da \emph{engine}; RAM total: segmento de dados do binário, incluindo o ambiente de execução; \emph{flash}: faixa de tamanho do binário entre as configurações.\par}
 \end{tabela}

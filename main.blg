@@ -1,15 +1,15 @@
 [0] Config.pm:308> INFO - This is Biber 2.20
 [0] Config.pm:311> INFO - Logfile is 'main.blg'
-[26] biber-darwin:340> INFO - === Wed Oct  7, 2026, 21:15:50
+[26] biber-darwin:340> INFO - === Wed Oct  7, 2026, 21:41:32
 [33] Biber.pm:420> INFO - Reading 'main.bcf'
-[68] Biber.pm:994> INFO - Found 21 citekeys in bib section 0
-[74] Biber.pm:4463> INFO - Processing section 0
-[78] Biber.pm:4654> INFO - Looking for bibtex file 'referencias.bib' for section 0
+[69] Biber.pm:994> INFO - Found 21 citekeys in bib section 0
+[75] Biber.pm:4463> INFO - Processing section 0
+[79] Biber.pm:4654> INFO - Looking for bibtex file 'referencias.bib' for section 0
 [79] bibtex.pm:1713> INFO - LaTeX decoding ...
-[86] bibtex.pm:1519> INFO - Found BibTeX data source 'referencias.bib'
-[147] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[147] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[147] Biber.pm:4283> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'pt-BR'
-[147] Biber.pm:4289> INFO - No sort tailoring available for locale 'pt-BR'
-[158] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[162] bbl.pm:779> INFO - Output to main.bbl
+[87] bibtex.pm:1519> INFO - Found BibTeX data source 'referencias.bib'
+[150] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[150] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[150] Biber.pm:4283> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'pt-BR'
+[150] Biber.pm:4289> INFO - No sort tailoring available for locale 'pt-BR'
+[161] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[165] bbl.pm:779> INFO - Output to main.bbl
