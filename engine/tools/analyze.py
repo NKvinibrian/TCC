@@ -443,7 +443,8 @@ def main():
                  nota="Variação percentual do tempo de processamento (geometria e desenho) "
                       "ao trocar o nível de referência pelo alternativo, sobre as 16 "
                       "configurações de cada nível; entre parênteses, $\\eta^2$ do efeito "
-                      "principal (\\%).")
+                      "principal (\\%).",
+                 posicao="htbp")
 
     # η² por termo e cena: termos com η² >= 1% em alguma cena.
     if eta:
