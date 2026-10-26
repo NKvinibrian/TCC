@@ -1,0 +1,49 @@
+\begin{tabela}[H]
+    \centering
+    \caption{Desempenho das 32 configurações na cena Composta}
+    \label{tab:ap-composta}
+    {\footnotesize
+    \setlength{\tabcolsep}{3.6pt}
+    \begin{tabular}{cccccrrrrrrrrr}
+        \toprule
+        \textbf{V} & \textbf{R} & \textbf{S} & \textbf{A} & \textbf{C} & \textbf{Geom.} & \textbf{Des.} & \textbf{Apres.} & \textbf{Total} & \textbf{FPS} & \textbf{$>$33} & \textbf{Div.} & \textbf{SRAM} & \textbf{\emph{Flash}} \\
+        \midrule
+        P & A & P & F & L & 0,42 & 2,67 & 13,44 & 16,53 & 60,5 & 0 & 0,157 & 24,7 & 309 \\
+        P & S & P & F & L & 0,42 & 1,61 & 14,51 & 16,53 & 60,5 & 0 & 0,157 & 24,7 & 309 \\
+        P & S & G & F & L & 0,59 & 4,02 & 12,09 & 16,69 & 59,9 & 0 & 0,157 & 25,1 & 309 \\
+        P & A & G & F & L & 0,59 & 4,50 & 11,63 & 16,73 & 59,8 & 0 & 0,157 & 25,1 & 309 \\
+        P & S & P & F & D & 0,69 & 2,62 & 13,48 & 16,79 & 59,5 & 0 & 0,195 & 24,7 & 309 \\
+        P & A & P & F & D & 0,71 & 4,72 & 11,41 & 16,83 & 59,4 & 0 & 0,195 & 24,7 & 309 \\
+        Z & S & P & F & L & 0,32 & 6,95 & 9,57 & 16,84 & 59,4 & 0 & 0,000 & 34,7 & 308 \\
+        P & S & P & Q & L & 0,99 & 1,61 & 14,55 & 17,16 & 58,3 & 0 & 0,165 & 24,7 & 314 \\
+        P & A & P & Q & L & 1,01 & 2,68 & 13,48 & 17,16 & 58,3 & 0 & 0,165 & 24,7 & 313 \\
+        Z & A & P & F & L & 0,32 & 7,87 & 9,22 & 17,41 & 57,4 & 0 & 0,000 & 34,7 & 308 \\
+        P & S & P & Q & D & 1,64 & 2,63 & 13,55 & 17,82 & 56,1 & 0 & 0,204 & 24,7 & 314 \\
+        P & A & P & Q & D & 1,63 & 4,73 & 11,46 & 17,82 & 56,1 & 0 & 0,204 & 24,7 & 313 \\
+        Z & S & G & F & L & 0,51 & 8,55 & 9,03 & 18,09 & 55,3 & 0 & 0,000 & 35,1 & 308 \\
+        P & S & G & F & D & 0,83 & 7,51 & 10,19 & 18,53 & 54,0 & 0 & 0,195 & 25,1 & 309 \\
+        Z & A & G & F & L & 0,50 & 9,48 & 8,75 & 18,72 & 53,4 & 0 & 0,000 & 35,1 & 308 \\
+        P & A & G & F & D & 0,82 & 8,41 & 9,91 & 19,13 & 52,3 & 0 & 0,195 & 25,1 & 309 \\
+        P & S & G & Q & L & 1,85 & 7,04 & 10,41 & 19,30 & 51,8 & 0 & 0,165 & 25,1 & 314 \\
+        Z & S & P & Q & L & 0,93 & 10,10 & 8,73 & 19,76 & 50,6 & 0 & 0,009 & 34,7 & 314 \\
+        P & A & G & Q & L & 1,85 & 8,08 & 10,09 & 20,02 & 50,0 & 0 & 0,165 & 25,1 & 314 \\
+        Z & S & P & F & D & 0,51 & 11,32 & 8,36 & 20,19 & 49,5 & 0 & 0,001 & 34,7 & 308 \\
+        Z & A & P & Q & L & 0,94 & 10,72 & 8,58 & 20,24 & 49,4 & 0 & 0,009 & 34,7 & 313 \\
+        Z & A & P & F & D & 0,50 & 12,98 & 8,12 & 21,60 & 46,3 & 0 & 0,001 & 34,7 & 308 \\
+        Z & S & G & F & D & 0,61 & 13,70 & 8,10 & 22,42 & 44,6 & 0 & 0,001 & 35,1 & 308 \\
+        Z & S & G & Q & L & 1,78 & 12,50 & 8,29 & 22,57 & 44,3 & 0 & 0,009 & 35,1 & 314 \\
+        Z & A & G & Q & L & 1,79 & 13,63 & 8,17 & 23,59 & 42,4 & 0 & 0,009 & 35,1 & 314 \\
+        Z & A & G & F & D & 0,59 & 15,34 & 7,95 & 23,87 & 41,9 & 0 & 0,001 & 35,1 & 308 \\
+        P & S & G & Q & D & 1,98 & 13,58 & 9,10 & 24,66 & 40,6 & 0 & 0,204 & 25,1 & 313 \\
+        P & A & G & Q & D & 1,97 & 15,76 & 8,93 & 26,66 & 37,5 & 0 & 0,204 & 25,1 & 312 \\
+        Z & S & P & Q & D & 1,44 & 17,59 & 7,95 & 26,98 & 37,1 & 0 & 0,010 & 34,7 & 314 \\
+        Z & A & P & Q & D & 1,47 & 18,57 & 7,85 & 27,89 & 35,9 & 0 & 0,010 & 34,7 & 313 \\
+        Z & S & G & Q & D & 1,83 & 20,86 & 7,73 & 30,42 & 32,9 & 0 & 0,010 & 35,1 & 312 \\
+        Z & A & G & Q & D & 1,85 & 23,04 & 7,60 & 32,48 & 30,8 & 35 & 0,010 & 35,1 & 312 \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. V: visibilidade (Z \emph{z-buffer}, P pintor); R: rasterização (A função de aresta, S \emph{scanline}); S: sombreamento (P plano, G Gouraud); A: aritmética (F \texttt{float}, Q Q16.16); C: \emph{backface culling} (L ligado, D desligado). Tempos em ms, médias das repetições, em ordem crescente de tempo total: geometria, desenho e apresentação. $>$33: quadros acima do orçamento (\%). Div.: divergência forte média na órbita (\%). SRAM: memória estática (KB). \emph{Flash}: binário (KB).\par}
+\end{tabela}

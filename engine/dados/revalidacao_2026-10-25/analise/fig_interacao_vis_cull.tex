@@ -1,0 +1,30 @@
+% gerado por tools/analyze.py — não editar
+\definecolor{nivelRef}{HTML}{008300}
+\definecolor{nivelAlt}{HTML}{E87BA4}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 1, horizontal sep=0.3cm, y descriptions at=edge left},
+    width=4.1cm, height=5cm, xmin=-0.35, xmax=1.35, xtick={0,1}, ymin=0, ymax=47,
+    xticklabels={{\emph{z-buffer}},{pintor}},
+    ylabel={tempo de processamento (ms)}, ylabel style={font=\footnotesize},
+    tick label style={font=\scriptsize}, title style={font=\footnotesize},
+    every axis plot/.append style={thick, mark size=1.8pt},
+    /pgf/number format/use comma]
+\nextgroupplot[title={Cubo}]
+\addplot[color=nivelRef, mark=*, mark options={solid, fill=nivelRef}] coordinates {(0,10.890) (1,4.509)};
+\addplot[color=nivelAlt, mark=square*, dashed, mark options={solid, fill=nivelAlt}] coordinates {(0,18.283) (1,8.242)};
+\nextgroupplot[title={Esfera}]
+\addplot[color=nivelRef, mark=*, mark options={solid, fill=nivelRef}] coordinates {(0,17.251) (1,10.577)};
+\addplot[color=nivelAlt, mark=square*, dashed, mark options={solid, fill=nivelAlt}] coordinates {(0,31.018) (1,21.804)};
+\nextgroupplot[title={Modelo}]
+\addplot[color=nivelRef, mark=*, mark options={solid, fill=nivelRef}] coordinates {(0,24.857) (1,20.568)};
+\addplot[color=nivelAlt, mark=square*, dashed, mark options={solid, fill=nivelAlt}] coordinates {(0,42.508) (1,37.693)};
+\nextgroupplot[title={Composta}, legend to name=leg:int-vis-cull, legend columns=2, legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=0.4cm}}]
+\addplot[color=nivelRef, mark=*, mark options={solid, fill=nivelRef}] coordinates {(0,10.859) (1,4.994)};
+\addlegendentry{\emph{Backface culling}: ligado}
+\addplot[color=nivelAlt, mark=square*, dashed, mark options={solid, fill=nivelAlt}] coordinates {(0,17.776) (1,8.777)};
+\addlegendentry{\emph{Backface culling}: desligado}
+\end{groupplot}
+\end{tikzpicture}
+
+\vspace{2pt}
+\ref{leg:int-vis-cull}

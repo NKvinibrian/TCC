@@ -1,0 +1,49 @@
+\begin{tabela}[H]
+    \centering
+    \caption{Desempenho das 32 configurações na cena Esfera}
+    \label{tab:ap-esfera}
+    {\footnotesize
+    \setlength{\tabcolsep}{3.6pt}
+    \begin{tabular}{cccccrrrrrrrrr}
+        \toprule
+        \textbf{V} & \textbf{R} & \textbf{S} & \textbf{A} & \textbf{C} & \textbf{Geom.} & \textbf{Des.} & \textbf{Apres.} & \textbf{Total} & \textbf{FPS} & \textbf{$>$33} & \textbf{Div.} & \textbf{SRAM} & \textbf{\emph{Flash}} \\
+        \midrule
+        P & A & P & F & L & 2,25 & 4,86 & 11,36 & 18,47 & 54,1 & 0 & 0,000 & 45,6 & 314 \\
+        P & S & P & F & L & 2,26 & 3,15 & 13,10 & 18,51 & 54,0 & 0 & 0,000 & 45,6 & 314 \\
+        P & A & G & F & L & 2,52 & 6,87 & 9,38 & 18,77 & 53,3 & 0 & 0,000 & 46,5 & 314 \\
+        P & S & G & F & L & 2,52 & 6,79 & 9,48 & 18,79 & 53,2 & 0 & 0,000 & 46,5 & 314 \\
+        Z & S & P & F & L & 1,70 & 10,00 & 7,42 & 19,12 & 52,3 & 0 & 0,000 & 55,6 & 313 \\
+        Z & A & P & F & L & 1,69 & 10,58 & 7,27 & 19,54 & 51,2 & 0 & 0,000 & 55,6 & 313 \\
+        P & S & P & Q & L & 5,01 & 3,26 & 13,02 & 21,29 & 47,0 & 0 & 0,007 & 45,6 & 319 \\
+        P & A & P & Q & L & 5,04 & 4,90 & 11,36 & 21,30 & 47,0 & 0 & 0,007 & 45,6 & 319 \\
+        Z & S & G & F & L & 1,91 & 12,15 & 7,24 & 21,30 & 47,0 & 0 & 0,000 & 56,5 & 314 \\
+        Z & A & G & F & L & 1,90 & 12,56 & 7,21 & 21,67 & 46,1 & 0 & 0,000 & 56,5 & 314 \\
+        P & S & P & F & D & 5,70 & 6,93 & 9,38 & 22,01 & 45,4 & 0 & 0,001 & 45,6 & 314 \\
+        P & A & P & F & D & 5,68 & 9,99 & 7,75 & 23,42 & 42,7 & 0 & 0,001 & 45,6 & 314 \\
+        P & S & G & Q & L & 6,15 & 11,15 & 8,10 & 25,40 & 39,4 & 0 & 0,002 & 46,5 & 319 \\
+        Z & S & P & Q & L & 4,46 & 14,12 & 7,16 & 25,74 & 38,8 & 0 & 0,007 & 55,6 & 319 \\
+        P & A & G & Q & L & 6,17 & 11,72 & 8,03 & 25,92 & 38,6 & 0 & 0,002 & 46,5 & 319 \\
+        Z & A & P & Q & L & 4,53 & 14,68 & 7,15 & 26,36 & 37,9 & 0 & 0,007 & 55,6 & 319 \\
+        P & A & G & F & D & 5,41 & 14,14 & 7,67 & 27,22 & 36,7 & 0 & 0,000 & 46,5 & 314 \\
+        P & S & G & F & D & 5,39 & 14,83 & 7,65 & 27,87 & 35,9 & 0 & 0,000 & 46,5 & 314 \\
+        P & S & P & Q & D & 11,92 & 7,10 & 9,22 & 28,25 & 35,4 & 0 & 0,008 & 45,6 & 319 \\
+        Z & S & P & F & D & 3,66 & 19,06 & 6,67 & 29,39 & 34,0 & 0 & 0,000 & 55,6 & 313 \\
+        Z & A & P & F & D & 3,67 & 19,10 & 6,63 & 29,39 & 34,0 & 0 & 0,000 & 55,6 & 313 \\
+        P & A & P & Q & D & 11,96 & 10,07 & 7,72 & 29,75 & 33,6 & 0 & 0,008 & 45,6 & 319 \\
+        Z & S & G & Q & L & 5,68 & 17,39 & 7,27 & 30,34 & 33,0 & 0 & 0,002 & 56,5 & 319 \\
+        Z & A & G & F & D & 3,30 & 21,32 & 6,59 & 31,20 & 32,0 & 0 & 0,000 & 56,5 & 313 \\
+        Z & S & G & F & D & 3,32 & 21,69 & 6,62 & 31,63 & 31,6 & 0 & 0,000 & 56,5 & 313 \\
+        Z & A & G & Q & L & 5,65 & 18,99 & 7,05 & 31,69 & 31,6 & 0 & 0,002 & 56,5 & 319 \\
+        P & S & G & Q & D & 9,40 & 23,10 & 7,51 & 40,02 & 25,0 & 100 & 0,002 & 46,5 & 318 \\
+        P & A & G & Q & D & 9,36 & 23,44 & 7,40 & 40,20 & 24,9 & 100 & 0,002 & 46,5 & 318 \\
+        Z & A & P & Q & D & 10,09 & 27,44 & 6,38 & 43,92 & 22,8 & 100 & 0,007 & 55,6 & 319 \\
+        Z & S & P & Q & D & 10,08 & 27,41 & 6,46 & 43,94 & 22,8 & 100 & 0,007 & 55,6 & 319 \\
+        Z & S & G & Q & D & 7,43 & 30,72 & 6,35 & 44,50 & 22,5 & 100 & 0,002 & 56,5 & 318 \\
+        Z & A & G & Q & D & 7,43 & 32,44 & 6,16 & 46,02 & 21,7 & 100 & 0,002 & 56,5 & 317 \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. V: visibilidade (Z \emph{z-buffer}, P pintor); R: rasterização (A função de aresta, S \emph{scanline}); S: sombreamento (P plano, G Gouraud); A: aritmética (F \texttt{float}, Q Q16.16); C: \emph{backface culling} (L ligado, D desligado). Tempos em ms, médias das repetições, em ordem crescente de tempo total: geometria, desenho e apresentação. $>$33: quadros acima do orçamento (\%). Div.: divergência forte média na órbita (\%). SRAM: memória estática (KB). \emph{Flash}: binário (KB).\par}
+\end{tabela}

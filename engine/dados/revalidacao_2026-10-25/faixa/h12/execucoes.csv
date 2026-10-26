@@ -1,0 +1,2 @@
+execucao,escalar,raster,vis,shade,cull,cena,rep,quadros,geometria_us_media,geometria_us_dp,desenho_us_media,desenho_us_dp,apresentacao_us_media,apresentacao_us_dp,total_us_media,fps,perdidos_33ms,estatico_b,heap_pico_b,ram_link_b,flash_b,estouro_total
+float-edge-zbuffer-flat-on-modelo-r1,float,edge,zbuffer,flat,on,modelo,1,512,4799.5,49.3,12239.7,184.5,7851.6,122.0,24890.8,40.18,0.0,87320,7476,109500,331552,0

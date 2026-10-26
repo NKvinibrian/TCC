@@ -80,12 +80,12 @@
 \contentsline {section}{\numberline {6.5}Memória e Tamanho do Binário}{59}{section.6.5}%
 \contentsline {section}{\numberline {6.6}Qualidade Visual}{61}{section.6.6}%
 \contentsline {section}{\numberline {6.7}Síntese: Resposta à Pergunta de Pesquisa}{63}{section.6.7}%
-\contentsline {section}{\numberline {6.8}Ameaças à Validade}{64}{section.6.8}%
+\contentsline {section}{\numberline {6.8}Ameaças à Validade}{65}{section.6.8}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {7}\MakeTextUppercase []{Considerações Finais}}{66}{chapter.7}%
+\contentsline {chapter}{\chapternumberline {7}\MakeTextUppercase []{Considerações Finais}}{67}{chapter.7}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{REFERÊNCIAS}{68}{section*.52}%
+\contentsline {chapter}{REFERÊNCIAS}{69}{section*.53}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
@@ -102,8 +102,8 @@
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \cftinsert {A}
-\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Instruções para Compilação e Reprodução}}{70}{appendix.A}%
+\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Instruções para Compilação e Reprodução}}{71}{appendix.A}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \cftinsert {A}
-\contentsline {appendix}{\chapternumberline {B}\MakeTextUppercase []{Resultados por Configuração}}{72}{appendix.B}%
+\contentsline {appendix}{\chapternumberline {B}\MakeTextUppercase []{Resultados por Configuração}}{73}{appendix.B}%

@@ -1,0 +1,20 @@
+\begin{tabela}[H]
+    \centering
+    \caption{Caracterização das cenas-teste ao longo da órbita}
+    \label{tab:cenas-medidas}
+    {\footnotesize
+    \begin{tabular}{lrrrrr}
+        \toprule
+        \textbf{Cena} & \textbf{Triângulos} & \textbf{Descartados} & \textbf{Cobertura} & \textbf{Pintor (média)} & \textbf{Pintor (máx.)} \\
+        \midrule
+        Cubo & 12 & 60,6\% & 12,9\% & 0,000\% & 0,000\% \\
+        Esfera & 396 & 66,1\% & 14,7\% & 0,000\% & 0,000\% \\
+        Modelo & 992 & 53,8\% & 11,3\% & 0,036\% & 0,130\% \\
+        Composta & 48 & 52,0\% & 9,5\% & 0,157\% & 0,333\% \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. Médias sobre os 512 quadros da órbita. Descartados: fração removida pelo \emph{backface culling}. Cobertura: fração da tela ocupada pela cena. Pintor: pixels em que o algoritmo do pintor diverge do \emph{z-buffer} por mais de um degrau de quantização, média e máximo por quadro.\par}
+\end{tabela}

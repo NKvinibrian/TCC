@@ -872,6 +872,11 @@ INPUT ./engine/dados/analise/img/sombreamento_esfera_alt.png
 INPUT ./engine/dados/analise/img/sombreamento_esfera_alt.png
 INPUT ./engine/dados/analise/img/sombreamento_esfera_alt.png
 INPUT ./engine/dados/analise/img/sombreamento_esfera_alt.png
+INPUT ./engine/dados/analise/fig_sintese.tex
+INPUT ./engine/dados/analise/fig_sintese.tex
+INPUT ./engine/dados/analise/fig_sintese.tex
+INPUT ./engine/dados/analise/fig_sintese.tex
+INPUT engine/dados/analise/fig_sintese.tex
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty

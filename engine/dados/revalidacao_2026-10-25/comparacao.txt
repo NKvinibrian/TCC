@@ -1,0 +1,207 @@
+
+=== campanha: execução a execução
+execuções: 384 originais, 384 novas, 384 pareadas, 0 sem par []
+  estatico_b      idênticos em 384/384
+  flash_b         idênticos em 384/384
+  heap_pico_b     idênticos em 384/384
+  ram_link_b      idênticos em 384/384
+  estouro_total   idênticos em 384/384
+  quadros         idênticos em 384/384
+  geometria     Δ médio    -0.00 µs | |Δ| máx      1.6 µs | |Δ%| médio 0.0107% | |Δ%| máx 0.3051% (float-edge-zbuffer-flat-on-cubo-r1)
+  desenho       Δ médio    -0.00 µs | |Δ| máx      1.3 µs | |Δ%| médio 0.0026% | |Δ%| máx 0.0306% (float-scanline-paint-flat-off-composta-r2)
+  apresentação  Δ médio    +0.00 µs | |Δ| máx      2.1 µs | |Δ%| médio 0.0030% | |Δ%| máx 0.0210% (fx16-scanline-paint-gouraud-on-esfera-r1)
+  total         Δ médio    +0.00 µs | |Δ| máx      1.3 µs | |Δ%| médio 0.0007% | |Δ%| máx 0.0077% (float-scanline-paint-flat-off-composta-r1)
+  perdidos>33ms  idênticos em 380/384; |Δ| máx 0.39 p.p.
+  fps            |Δ| máx 0.01
+  variação entre repetições (máx): original 0.0113%, nova 0.0077%
+  médias por célula (128): |Δ%| médio 0.0004%, máx 0.0019% em ('fx16', 'scanline', 'paint', 'flat', 'on', 'composta')
+  ordenação por tempo total em cubo: 32/32 posições iguais
+  ordenação por tempo total em esfera: 32/32 posições iguais
+  ordenação por tempo total em modelo: 32/32 posições iguais
+  ordenação por tempo total em composta: 32/32 posições iguais
+
+=== campanha: quadro a quadro
+quadros pareados: 196608 (original 196608, nova 196608)
+  submetidos    idênticos em 196608/196608
+  cortados      idênticos em 196608/196608
+  rasterizados  idênticos em 196608/196608
+  estouro       idênticos em 196608/196608
+  geometria_us     |Δ| por quadro: mediana 1 µs, p99 11 µs, máx 24 µs; idênticos 44.2%
+  desenho_us       |Δ| por quadro: mediana 3 µs, p99 36 µs, máx 100 µs; idênticos 12.2%
+  apresentacao_us  |Δ| por quadro: mediana 3 µs, p99 38 µs, máx 103 µs; idênticos 11.1%
+  quadros que mudaram de lado do orçamento de 33 ms: 9
+
+=== controle
+controle: 4 originais, 4 novas, 4 pareadas, 0 sem par []
+  estatico_b      idênticos em 4/4
+  flash_b         idênticos em 4/4
+  heap_pico_b     idênticos em 4/4
+  ram_link_b      idênticos em 4/4
+  estouro_total   idênticos em 4/4
+  quadros         idênticos em 4/4
+  geometria     Δ médio    -0.05 µs | |Δ| máx      0.2 µs | |Δ%| médio 0.0032% | |Δ%| máx 0.0129% (float-edge-zbuffer-flat-on-esfera-r1)
+  desenho       Δ médio    -0.03 µs | |Δ| máx      0.2 µs | |Δ%| médio 0.0115% | |Δ%| máx 0.0306% (float-edge-zbuffer-flat-on-esfera-r1)
+  apresentação  Δ médio    +0.18 µs | |Δ| máx      0.4 µs | |Δ%| médio 0.0011% | |Δ%| máx 0.0026% (float-edge-zbuffer-flat-on-esfera-r1)
+  total         Δ médio    +0.13 µs | |Δ| máx      0.4 µs | |Δ%| médio 0.0006% | |Δ%| máx 0.0019% (float-edge-zbuffer-flat-on-modelo-r1)
+  perdidos>33ms  idênticos em 4/4; |Δ| máx 0.00 p.p.
+  fps            |Δ| máx 0.01
+
+=== altura da faixa
+h08: 4 originais, 4 novas, 4 pareadas, 0 sem par []
+  estatico_b      idênticos em 4/4
+  flash_b         idênticos em 4/4
+  heap_pico_b     idênticos em 4/4
+  ram_link_b      idênticos em 4/4
+  estouro_total   idênticos em 4/4
+  quadros         idênticos em 4/4
+  geometria     Δ médio    -0.23 µs | |Δ| máx      0.4 µs | |Δ%| médio 0.0687% | |Δ%| máx 0.2288% (float-edge-zbuffer-flat-on-cubo-r1)
+  desenho       Δ médio    -0.20 µs | |Δ| máx      0.6 µs | |Δ%| médio 0.0036% | |Δ%| máx 0.0069% (float-edge-zbuffer-flat-on-cubo-r1)
+  apresentação  Δ médio    +0.02 µs | |Δ| máx      0.6 µs | |Δ%| médio 0.0035% | |Δ%| máx 0.0080% (float-edge-zbuffer-flat-on-esfera-r1)
+  total         Δ médio    -0.43 µs | |Δ| máx      1.2 µs | |Δ%| médio 0.0022% | |Δ%| máx 0.0069% (float-edge-zbuffer-flat-on-cubo-r1)
+  perdidos>33ms  idênticos em 4/4; |Δ| máx 0.00 p.p.
+  fps            |Δ| máx 0.01
+h12: 1 originais, 1 novas, 1 pareadas, 0 sem par []
+  estatico_b      idênticos em 1/1
+  flash_b         idênticos em 1/1
+  heap_pico_b     idênticos em 1/1
+  ram_link_b      idênticos em 1/1
+  estouro_total   idênticos em 1/1
+  quadros         idênticos em 1/1
+  geometria     Δ médio    -0.30 µs | |Δ| máx      0.3 µs | |Δ%| médio 0.0063% | |Δ%| máx 0.0063% (float-edge-zbuffer-flat-on-modelo-r1)
+  desenho       Δ médio    +0.40 µs | |Δ| máx      0.4 µs | |Δ%| médio 0.0033% | |Δ%| máx 0.0033% (float-edge-zbuffer-flat-on-modelo-r1)
+  apresentação  Δ médio    -1.10 µs | |Δ| máx      1.1 µs | |Δ%| médio 0.0140% | |Δ%| máx 0.0140% (float-edge-zbuffer-flat-on-modelo-r1)
+  total         Δ médio    -0.90 µs | |Δ| máx      0.9 µs | |Δ%| médio 0.0036% | |Δ%| máx 0.0036% (float-edge-zbuffer-flat-on-modelo-r1)
+  perdidos>33ms  idênticos em 1/1; |Δ| máx 0.00 p.p.
+  fps            |Δ| máx 0.01
+h16: 4 originais, 4 novas, 4 pareadas, 0 sem par []
+  estatico_b      idênticos em 4/4
+  flash_b         idênticos em 4/4
+  heap_pico_b     idênticos em 4/4
+  ram_link_b      idênticos em 4/4
+  estouro_total   idênticos em 4/4
+  quadros         idênticos em 4/4
+  geometria     Δ médio    -0.03 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0275% | |Δ%| máx 0.0765% (float-edge-zbuffer-flat-on-cubo-r1)
+  desenho       Δ médio    +0.03 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0008% | |Δ%| máx 0.0013% (float-edge-zbuffer-flat-on-composta-r1)
+  apresentação  Δ médio    -0.03 µs | |Δ| máx      0.7 µs | |Δ%| médio 0.0041% | |Δ%| máx 0.0087% (float-edge-zbuffer-flat-on-cubo-r1)
+  total         Δ médio    +0.00 µs | |Δ| máx      0.6 µs | |Δ%| médio 0.0016% | |Δ%| máx 0.0036% (float-edge-zbuffer-flat-on-cubo-r1)
+  perdidos>33ms  idênticos em 4/4; |Δ| máx 0.00 p.p.
+  fps            |Δ| máx 0.00
+h24: 3 originais, 3 novas, 3 pareadas, 0 sem par []
+  estatico_b      idênticos em 3/3
+  flash_b         idênticos em 3/3
+  heap_pico_b     idênticos em 3/3
+  ram_link_b      idênticos em 3/3
+  estouro_total   idênticos em 3/3
+  quadros         idênticos em 3/3
+  geometria     Δ médio    -0.00 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0297% | |Δ%| máx 0.0833% (float-edge-zbuffer-flat-on-cubo-r1)
+  desenho       Δ médio    -0.03 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0004% | |Δ%| máx 0.0012% (float-edge-zbuffer-flat-on-cubo-r1)
+  apresentação  Δ médio    +0.07 µs | |Δ| máx      0.3 µs | |Δ%| médio 0.0018% | |Δ%| máx 0.0041% (float-edge-zbuffer-flat-on-esfera-r1)
+  total         Δ médio    +0.07 µs | |Δ| máx      0.2 µs | |Δ%| médio 0.0003% | |Δ%| máx 0.0010% (float-edge-zbuffer-flat-on-esfera-r1)
+  perdidos>33ms  idênticos em 3/3; |Δ| máx 0.00 p.p.
+  fps            |Δ| máx 0.00
+h30: 1 originais, 1 novas, 1 pareadas, 0 sem par []
+  estatico_b      idênticos em 1/1
+  flash_b         idênticos em 1/1
+  heap_pico_b     idênticos em 1/1
+  ram_link_b      idênticos em 1/1
+  estouro_total   idênticos em 1/1
+  quadros         idênticos em 1/1
+  geometria     Δ médio    +0.00 µs | |Δ| máx      0.0 µs | |Δ%| médio 0.0000% | |Δ%| máx 0.0000% (float-edge-zbuffer-flat-on-esfera-r1)
+  desenho       Δ médio    +0.10 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0010% | |Δ%| máx 0.0010% (float-edge-zbuffer-flat-on-esfera-r1)
+  apresentação  Δ médio    +0.20 µs | |Δ| máx      0.2 µs | |Δ%| médio 0.0028% | |Δ%| máx 0.0028% (float-edge-zbuffer-flat-on-esfera-r1)
+  total         Δ médio    +0.20 µs | |Δ| máx      0.2 µs | |Δ%| médio 0.0011% | |Δ%| máx 0.0011% (float-edge-zbuffer-flat-on-esfera-r1)
+  perdidos>33ms  idênticos em 1/1; |Δ| máx 0.00 p.p.
+  fps            |Δ| máx 0.00
+h40: 2 originais, 2 novas, 2 pareadas, 0 sem par []
+  estatico_b      idênticos em 2/2
+  flash_b         idênticos em 2/2
+  heap_pico_b     idênticos em 2/2
+  ram_link_b      idênticos em 2/2
+  estouro_total   idênticos em 2/2
+  quadros         idênticos em 2/2
+  geometria     Δ médio    +0.10 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0582% | |Δ%| máx 0.0836% (float-edge-zbuffer-flat-on-cubo-r1)
+  desenho       Δ médio    -0.00 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0012% | |Δ%| máx 0.0013% (float-edge-zbuffer-flat-on-composta-r1)
+  apresentação  Δ médio    -0.10 µs | |Δ| máx      0.2 µs | |Δ%| médio 0.0013% | |Δ%| máx 0.0025% (float-edge-zbuffer-flat-on-cubo-r1)
+  total         Δ médio    +0.00 µs | |Δ| máx      0.0 µs | |Δ%| médio 0.0000% | |Δ%| máx 0.0000% (float-edge-zbuffer-flat-on-composta-r1)
+  perdidos>33ms  idênticos em 2/2; |Δ| máx 0.00 p.p.
+  fps            |Δ| máx 0.00
+h48: 2 originais, 2 novas, 2 pareadas, 0 sem par []
+  estatico_b      idênticos em 2/2
+  flash_b         idênticos em 2/2
+  heap_pico_b     idênticos em 2/2
+  ram_link_b      idênticos em 2/2
+  estouro_total   idênticos em 2/2
+  quadros         idênticos em 2/2
+  geometria     Δ médio    -0.05 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0416% | |Δ%| máx 0.0833% (float-edge-zbuffer-flat-on-cubo-r1)
+  desenho       Δ médio    +0.10 µs | |Δ| máx      0.3 µs | |Δ%| médio 0.0024% | |Δ%| máx 0.0036% (float-edge-zbuffer-flat-on-cubo-r1)
+  apresentação  Δ médio    -0.10 µs | |Δ| máx      0.2 µs | |Δ%| médio 0.0012% | |Δ%| máx 0.0025% (float-edge-zbuffer-flat-on-cubo-r1)
+  total         Δ médio    -0.05 µs | |Δ| máx      0.1 µs | |Δ%| médio 0.0003% | |Δ%| máx 0.0006% (float-edge-zbuffer-flat-on-composta-r1)
+  perdidos>33ms  idênticos em 2/2; |Δ| máx 0.00 p.p.
+  fps            |Δ| máx 0.00
+
+=== CRC ESP32 x host
+38 configurações, 304 quadros: 38 idênticas, 0 diferentes
+
+=== qualidade visual
+idêntica bit a bit
+
+=== macros (numeros.tex)
+50 macros, 47 idênticas
+  \VariacaoMax: 0,011\% → 0,008\%
+  \ShapiroWmin: 0,782 → 0,870
+  \ShapiroWmax: 0,976 → 0,987
+
+=== tabelas e gráficos gerados
+  anova.tex: idêntico
+  apendice_composta.tex: 3 linha(s) diferente(s)
+      -        P & S & G & F & L & 0,59 & 4,02 & 12,08 & 16,69 & 59,9 & 0 & 0,157 & 25,1 & 309 \\
+      +        P & S & G & F & L & 0,59 & 4,02 & 12,09 & 16,69 & 59,9 & 0 & 0,157 & 25,1 & 309 \\
+      -        P & S & P & Q & L & 0,99 & 1,61 & 14,56 & 17,16 & 58,3 & 0 & 0,165 & 24,7 & 314 \\
+      +        P & S & P & Q & L & 0,99 & 1,61 & 14,55 & 17,16 & 58,3 & 0 & 0,165 & 24,7 & 314 \\
+      -        Z & S & G & Q & D & 1,83 & 20,86 & 7,72 & 30,42 & 32,9 & 0 & 0,010 & 35,1 & 312 \\
+      +        Z & S & G & Q & D & 1,83 & 20,86 & 7,73 & 30,42 & 32,9 & 0 & 0,010 & 35,1 & 312 \\
+  apendice_cubo.tex: 3 linha(s) diferente(s)
+      -        P & S & P & Q & D & 0,55 & 2,00 & 14,16 & 16,70 & 59,9 & 0 & 0,087 & 21,2 & 312 \\
+      +        P & S & P & Q & D & 0,55 & 1,99 & 14,16 & 16,70 & 59,9 & 0 & 0,087 & 21,2 & 312 \\
+      -        Z & A & P & F & L & 0,13 & 8,52 & 8,08 & 16,73 & 59,8 & 0 & 0,000 & 31,2 & 307 \\
+      +        Z & A & P & F & L & 0,13 & 8,52 & 8,09 & 16,74 & 59,8 & 0 & 0,000 & 31,2 & 307 \\
+      -        Z & A & G & F & D & 0,22 & 17,01 & 7,22 & 24,45 & 40,9 & 0 & 0,001 & 31,3 & 307 \\
+      +        Z & A & G & F & D & 0,22 & 17,02 & 7,22 & 24,45 & 40,9 & 0 & 0,001 & 31,3 & 307 \\
+  apendice_esfera.tex: 1 linha(s) diferente(s)
+      -        Z & S & P & Q & D & 10,08 & 27,40 & 6,46 & 43,94 & 22,8 & 100 & 0,007 & 55,6 & 319 \\
+      +        Z & S & P & Q & D & 10,08 & 27,41 & 6,46 & 43,94 & 22,8 & 100 & 0,007 & 55,6 & 319 \\
+  apendice_modelo.tex: 2 linha(s) diferente(s)
+      -        P & S & G & Q & L & 17,33 & 12,94 & 8,81 & 39,08 & 25,6 & 100 & 0,039 & 84,8 & 330 \\
+      +        P & S & G & Q & L & 17,33 & 12,94 & 8,82 & 39,08 & 25,6 & 100 & 0,039 & 84,8 & 330 \\
+      -        Z & S & G & F & D & 7,82 & 25,58 & 6,93 & 40,33 & 24,8 & 100 & 0,031 & 94,8 & 324 \\
+      +        Z & S & G & F & D & 7,82 & 25,58 & 6,94 & 40,33 & 24,8 & 100 & 0,031 & 94,8 & 324 \\
+  cenas.tex: idêntico
+  decomposicao.tex: idêntico
+  efeitos.tex: idêntico
+  faixa.tex: idêntico
+  fig_efeitos.tex: 1 linha(s) diferente(s)
+      -\addplot[color=cenaComposta, mark=diamond*, mark options={solid, fill=cenaComposta}] coordinates {(0,11.258) (1,9.945)};
+      +\addplot[color=cenaComposta, mark=diamond*, mark options={solid, fill=cenaComposta}] coordinates {(0,11.257) (1,9.945)};
+  fig_interacao_shade_escalar.tex: idêntico
+  fig_interacao_vis_cull.tex: 1 linha(s) diferente(s)
+      -\addplot[color=nivelRef, mark=*, mark options={solid, fill=nivelRef}] coordinates {(0,24.856) (1,20.568)};
+      +\addplot[color=nivelRef, mark=*, mark options={solid, fill=nivelRef}] coordinates {(0,24.857) (1,20.568)};
+  fig_laco.tex: 4 linha(s) diferente(s)
+      -\addplot[only marks, color=cenaCubo, mark=square*, mark size=2pt, mark options={fill=cenaCubo, draw=white, line width=0.3pt}] coordinates {(3.048,16.081) (1.276,16.098) 
+      +\addplot[only marks, color=cenaCubo, mark=square*, mark size=2pt, mark options={fill=cenaCubo, draw=white, line width=0.3pt}] coordinates {(3.048,16.081) (1.276,16.098) 
+      -\addplot[only marks, color=cenaEsfera, mark=*, mark size=2pt, mark options={fill=cenaEsfera, draw=white, line width=0.3pt}] coordinates {(4.859,16.223) (3.146,16.250) (6
+      +\addplot[only marks, color=cenaEsfera, mark=*, mark size=2pt, mark options={fill=cenaEsfera, draw=white, line width=0.3pt}] coordinates {(4.859,16.223) (3.146,16.250) (6
+      -\addplot[only marks, color=cenaModelo, mark=triangle*, mark size=2pt, mark options={fill=cenaModelo, draw=white, line width=0.3pt}] coordinates {(6.406,16.433) (5.219,16
+      +\addplot[only marks, color=cenaModelo, mark=triangle*, mark size=2pt, mark options={fill=cenaModelo, draw=white, line width=0.3pt}] coordinates {(6.405,16.433) (5.219,16
+  fig_sintese.tex: 5 linha(s) diferente(s)
+      -\addplot[only marks, mark=*, mark size=2pt, mark options={fill=nivelRef, draw=white, line width=0.3pt}, forget plot] coordinates {(19.118,0.0000) (19.540,0.0000) (21.297
+      +\addplot[only marks, mark=*, mark size=2pt, mark options={fill=nivelRef, draw=white, line width=0.3pt}, forget plot] coordinates {(19.117,0.0000) (19.540,0.0000) (21.297
+      -\addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=white, draw=nivelAlt, line width=0.7pt}, forget plot] coordinates {(32.862,0.1615) (32.886,0.1615)
+      +\addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=white, draw=nivelAlt, line width=0.7pt}, forget plot] coordinates {(32.862,0.1615) (32.886,0.1615)
+      -\addplot[only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=nivelRef, line width=0.7pt}, forget plot] coordinates {(19.756,0.0677) (20.189,0.0260) (20.2
+      -\addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=white, draw=nivelAlt, line width=0.7pt}, forget plot] coordinates {(16.792,0.4701) (16.833,0.4701)
+  memoria.tex: idêntico
+  parcelas.tex: idêntico
+  qualidade.tex: idêntico
+  resumo.tex: idêntico
+  suavidade.tex: idêntico

@@ -1,0 +1,28 @@
+Revalidação de 25/10/2026: a bancada da campanha definitiva repetida no mesmo
+ESP32, com o mesmo código da engine (sem alteração desde f66f3f5) e as mesmas
+ferramentas. Não substitui dados/execucoes.csv: serve para mostrar que a
+campanha se reproduz.
+
+Mesma sequência de campanha.log da campanha definitiva: controle
+(-D E3D_SO_LIMPEZA), campanha de 3 repetições (384 execuções, 149,9 min),
+segunda passada (nada a refazer) e altura da faixa (as mesmas 17 medições).
+Acrescentados:
+  crc_esp32_host.csv  CRC-32 dos 8 primeiros quadros no ESP32 (-D E3D_CHECKSUM)
+                      contra e3d_demo --crc no host: 32 configurações no Modelo
+                      e a referência em float e Q16.16 nas outras cenas
+  qualidade.csv       e3d_qualidade refeito no host
+  analise/            saída de tools/analyze.py --dados nesta pasta
+  comparacao.txt      comparação com a campanha definitiva
+
+Resultado (comparacao.txt):
+  - memória estática, flash, heap e estouro idênticos nas 384 execuções;
+    contadores de triângulos idênticos nos 196.608 quadros
+  - tempo total por execução: diferença máxima de 0,008%; médias das 128
+    células, no máximo 0,002%; ordem das 32 configurações igual nas 4 cenas
+  - controle e altura da faixa: no máximo 0,007% no tempo total
+  - CRC: 38 de 38 configurações idênticas entre ESP32 e host
+  - qualidade.csv idêntico bit a bit
+  - tabelas do Cap. 6 regeneradas idênticas; no Apêndice B, 9 células mudam na
+    segunda casa decimal; 47 de 50 macros idênticas (VariacaoMax 0,011% ->
+    0,008%; W de Shapiro-Wilk 0,782-0,976 -> 0,870-0,987, rejeitando nas
+    mesmas cenas, Esfera e Composta)

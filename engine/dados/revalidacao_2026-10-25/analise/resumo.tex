@@ -1,0 +1,31 @@
+\begin{tabela}[H]
+    \centering
+    \caption{Tempo por quadro da melhor, da pior e da configuração de referência}
+    \label{tab:resumo}
+    {\footnotesize
+    \begin{tabular}{lllrr}
+        \toprule
+        \textbf{Cena} & \textbf{} & \textbf{Configuração} & \textbf{Total (ms)} & \textbf{FPS} \\
+        \midrule
+        Cubo & melhor & pintor, aresta, plano, \texttt{float}, ligado & 16,2 & 61,6 \\
+         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 16,7 & 59,8 \\
+         & pior & \emph{z-buffer}, aresta, Gouraud, Q16.16, desligado & 34,2 & 29,2 \\
+        \addlinespace
+        Esfera & melhor & pintor, aresta, plano, \texttt{float}, ligado & 18,5 & 54,1 \\
+         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 19,5 & 51,2 \\
+         & pior & \emph{z-buffer}, aresta, Gouraud, Q16.16, desligado & 46,0 & 21,7 \\
+        \addlinespace
+        Modelo & melhor & pintor, aresta, plano, \texttt{float}, ligado & 23,7 & 42,2 \\
+         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 24,3 & 41,2 \\
+         & pior & \emph{z-buffer}, \emph{scanline}, plano, Q16.16, desligado & 62,6 & 16,0 \\
+        \addlinespace
+        Composta & melhor & pintor, aresta, plano, \texttt{float}, ligado & 16,5 & 60,5 \\
+         & referência & \emph{z-buffer}, aresta, plano, \texttt{float}, ligado & 17,4 & 57,4 \\
+         & pior & \emph{z-buffer}, aresta, Gouraud, Q16.16, desligado & 32,5 & 30,8 \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. Configuração: visibilidade, rasterização, sombreamento, aritmética e \emph{backface culling}. Tempo total por quadro (geometria, desenho e apresentação), média das repetições.\par}
+\end{tabela}

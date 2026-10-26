@@ -1,0 +1,6 @@
+fator,delta_flash_b,delta_estatico_b
+vis,255,-10240
+raster,102,0
+shade,-120,883
+escalar,5010,0
+cull,-429,0

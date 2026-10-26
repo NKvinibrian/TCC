@@ -1,0 +1,55 @@
+% gerado por tools/analyze.py — não editar
+\definecolor{nivelRef}{HTML}{008300}
+\definecolor{nivelAlt}{HTML}{E87BA4}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2, horizontal sep=0.9cm, vertical sep=1.5cm, y descriptions at=edge left},
+    scale only axis, width=6.3cm, height=3.9cm, ymin=-0.03, ymax=0.56,
+    ytick={0,0.1,0.2,0.3,0.4,0.5}, ylabel={divergência no pior quadro (\%)},
+    label style={font=\footnotesize}, tick label style={font=\scriptsize},
+    title style={font=\footnotesize},
+    /pgf/number format/use comma, /pgf/number format/fixed]
+\nextgroupplot[title={Cubo}, xmin=15, xmax=35]
+\addplot[only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=nivelRef, line width=0.7pt}, forget plot] coordinates {(18.360,0.0247) (19.165,0.0065) (19.744,0.0247) (21.226,0.0247) (21.548,0.0065) (21.823,0.0065) (23.372,0.0247) (24.450,0.0065) (25.580,0.0247) (28.514,0.0247) (29.582,0.0247) (34.217,0.0247)};
+\addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=white, draw=nivelAlt, line width=0.7pt}, forget plot] coordinates {(16.323,0.5013) (16.356,0.5013) (16.536,0.0247) (16.580,0.0247) (16.594,0.5013) (16.705,0.5026) (16.734,0.5026) (17.063,0.0247) (18.361,0.5013) (18.405,0.0247) (22.417,0.5026) (26.435,0.5026)};
+\addplot[only marks, mark=*, mark size=2pt, mark options={fill=nivelRef, draw=white, line width=0.3pt}, forget plot] coordinates {(16.343,0.0000) (16.735,0.0000) (16.967,0.0000) (18.237,0.0000)};
+\addplot[only marks, mark=square*, mark size=2pt, mark options={fill=nivelAlt, draw=white, line width=0.3pt}, forget plot] coordinates {(16.238,0.0000) (16.270,0.0000) (16.315,0.0000) (16.345,0.0000)};
+\addplot[only marks, mark=o, mark size=3.6pt, black, line width=0.8pt, forget plot] coordinates {(16.238,0.0000)};
+\addplot[dashed, thin, black!60, forget plot] coordinates {(33.0,-0.03) (33.0,0.56)};
+\nextgroupplot[title={Esfera}, xmin=15, xmax=50]
+\addplot[only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=nivelRef, line width=0.7pt}, forget plot] coordinates {(25.744,0.0573) (26.357,0.0573) (29.392,0.0013) (29.393,0.0013) (30.338,0.0091) (31.204,0.0000) (31.629,0.0000) (31.686,0.0091) (43.916,0.0573) (43.944,0.0573) (44.497,0.0091) (46.021,0.0091)};
+\addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=white, draw=nivelAlt, line width=0.7pt}, forget plot] coordinates {(21.294,0.0573) (21.295,0.0573) (22.007,0.0039) (23.418,0.0039) (25.398,0.0091) (25.918,0.0091) (27.222,0.0026) (27.870,0.0026) (28.249,0.0573) (29.750,0.0573) (40.015,0.0091) (40.201,0.0091)};
+\addplot[only marks, mark=*, mark size=2pt, mark options={fill=nivelRef, draw=white, line width=0.3pt}, forget plot] coordinates {(19.117,0.0000) (19.540,0.0000) (21.297,0.0000) (21.673,0.0000)};
+\addplot[only marks, mark=square*, mark size=2pt, mark options={fill=nivelAlt, draw=white, line width=0.3pt}, forget plot] coordinates {(18.472,0.0000) (18.513,0.0000) (18.768,0.0000) (18.791,0.0000)};
+\addplot[only marks, mark=o, mark size=3.6pt, black, line width=0.8pt, forget plot] coordinates {(18.472,0.0000)};
+\addplot[dashed, thin, black!60, forget plot] coordinates {(33.0,-0.03) (33.0,0.56)};
+\nextgroupplot[title={Modelo}, xmin=20, xmax=65, xlabel={tempo total por quadro (ms)}]
+\addplot[only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=nivelRef, line width=0.7pt}, forget plot] coordinates {(36.929,0.0703) (37.491,0.0378) (37.825,0.0378) (38.144,0.0703) (38.262,0.0703) (40.332,0.0703) (41.537,0.0208) (42.105,0.0208) (58.531,0.0742) (59.085,0.0742) (61.417,0.0794) (62.583,0.0794)};
+\addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=white, draw=nivelAlt, line width=0.7pt}, forget plot] coordinates {(32.862,0.1615) (32.886,0.1615) (33.736,0.2253) (35.560,0.2253) (38.965,0.1237) (39.084,0.1237) (39.618,0.1940) (40.733,0.1940) (49.981,0.2461) (51.959,0.2461) (57.064,0.1992) (57.753,0.1992)};
+\addplot[only marks, mark=*, mark size=2pt, mark options={fill=nivelRef, draw=white, line width=0.3pt}, forget plot] coordinates {(24.289,0.0000) (24.631,0.0000) (26.363,0.0000) (27.008,0.0000)};
+\addplot[only marks, mark=square*, mark size=2pt, mark options={fill=nivelAlt, draw=white, line width=0.3pt}, forget plot] coordinates {(23.699,0.1302) (23.743,0.1302) (25.428,0.1237) (25.901,0.1237)};
+\addplot[only marks, mark=o, mark size=3.6pt, black, line width=0.8pt, forget plot] coordinates {(24.289,0.0000)};
+\addplot[dashed, thin, black!60, forget plot] coordinates {(33.0,-0.03) (33.0,0.56)};
+\nextgroupplot[title={Composta}, xmin=15, xmax=35, xlabel={tempo total por quadro (ms)}, legend to name=leg:sintese, legend columns=2, legend cell align=left, legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=0.5cm}}]
+\addlegendimage{only marks, mark=*, mark size=2pt, mark options={fill=nivelRef, draw=white, line width=0.3pt}}
+\addlegendentry{\emph{z-buffer}, com \texttt{float} e \emph{culling} ligado}
+\addlegendimage{only marks, mark=square*, mark size=2pt, mark options={fill=nivelAlt, draw=white, line width=0.3pt}}
+\addlegendentry{pintor, com \texttt{float} e \emph{culling} ligado}
+\addlegendimage{only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=nivelRef, line width=0.7pt}}
+\addlegendentry{\emph{z-buffer}, demais configurações}
+\addlegendimage{only marks, mark=square*, mark size=1.9pt, mark options={fill=white, draw=nivelAlt, line width=0.7pt}}
+\addlegendentry{pintor, demais configurações}
+\addlegendimage{only marks, mark=o, mark size=3.6pt, black, line width=0.8pt}
+\addlegendentry{mais rápida sem divergência}
+\addlegendimage{dashed, thin, black!60}
+\addlegendentry{orçamento de 33~ms}
+\addplot[only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=nivelRef, line width=0.7pt}, forget plot] coordinates {(19.756,0.0677) (20.188,0.0260) (20.236,0.0677) (21.596,0.0260) (22.418,0.0260) (22.574,0.0677) (23.586,0.0677) (23.875,0.0260) (26.980,0.0677) (27.892,0.0677) (30.423,0.0677) (32.485,0.0677)};
+\addplot[only marks, mark=square*, mark size=1.9pt, mark options={fill=white, draw=nivelAlt, line width=0.7pt}, forget plot] coordinates {(16.792,0.4701) (16.832,0.4701) (17.163,0.3516) (17.165,0.3516) (17.816,0.4688) (17.821,0.4688) (18.532,0.4701) (19.131,0.4701) (19.299,0.3516) (20.015,0.3516) (24.658,0.4688) (26.660,0.4688)};
+\addplot[only marks, mark=*, mark size=2pt, mark options={fill=nivelRef, draw=white, line width=0.3pt}, forget plot] coordinates {(16.839,0.0000) (17.408,0.0000) (18.087,0.0000) (18.720,0.0000)};
+\addplot[only marks, mark=square*, mark size=2pt, mark options={fill=nivelAlt, draw=white, line width=0.3pt}, forget plot] coordinates {(16.531,0.3333) (16.534,0.3333) (16.694,0.3333) (16.729,0.3333)};
+\addplot[only marks, mark=o, mark size=3.6pt, black, line width=0.8pt, forget plot] coordinates {(16.839,0.0000)};
+\addplot[dashed, thin, black!60, forget plot] coordinates {(33.0,-0.03) (33.0,0.56)};
+\end{groupplot}
+\end{tikzpicture}
+
+\vspace{2pt}
+\ref{leg:sintese}\par

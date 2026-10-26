@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  18 OCT 2026 22:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  21 OCT 2026 20:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2133,12 +2133,12 @@ LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 
 
 [15{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}]
-<figuras/pineda_fig1.png, id=421, 1055.945pt x 600.2425pt>
+<figuras/pineda_fig1.png, id=424, 1055.945pt x 600.2425pt>
 File: figuras/pineda_fig1.png Graphic file (type png)
 <use figuras/pineda_fig1.png>
 Package pdftex.def Info: figuras/pineda_fig1.png  used on input line 629.
 (pdftex.def)             Requested size: 409.71692pt x 232.8938pt.
-<figuras/pineda_fig3.png, id=428, 769.37437pt x 423.83344pt>
+<figuras/pineda_fig3.png, id=431, 769.37437pt x 423.83344pt>
 File: figuras/pineda_fig3.png Graphic file (type png)
 <use figuras/pineda_fig3.png>
 Package pdftex.def Info: figuras/pineda_fig3.png  used on input line 656.
@@ -2344,19 +2344,21 @@ LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
 [59] (./engine/dados/analise/memoria.tex)
 
 [60] (./engine/dados/analise/qualidade.tex)
-<engine/dados/analise/img/pintor_composta_ref.png, id=1006, 642.4pt x 481.8pt>
+
+[61]
+<engine/dados/analise/img/pintor_composta_ref.png, id=1013, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_composta_ref.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_composta_ref.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_composta_ref.png  used
  on input line 1791.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_composta_alt.png, id=1008, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_composta_alt.png, id=1015, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_composta_alt.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_composta_alt.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_composta_alt.png  used
  on input line 1792.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_composta_mapa.png, id=1010, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_composta_mapa.png, id=1017, 642.4pt x 481.8pt>
 
 File: engine/dados/analise/img/pintor_composta_mapa.png Graphic file (type png)
 
@@ -2364,34 +2366,32 @@ File: engine/dados/analise/img/pintor_composta_mapa.png Graphic file (type png)
 Package pdftex.def Info: engine/dados/analise/img/pintor_composta_mapa.png  use
 d on input line 1793.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_modelo_ref.png, id=1012, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_modelo_ref.png, id=1019, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_modelo_ref.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_modelo_ref.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_modelo_ref.png  used o
 n input line 1796.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_modelo_alt.png, id=1014, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_modelo_alt.png, id=1021, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_modelo_alt.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_modelo_alt.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_modelo_alt.png  used o
 n input line 1797.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-<engine/dados/analise/img/pintor_modelo_mapa.png, id=1016, 642.4pt x 481.8pt>
+<engine/dados/analise/img/pintor_modelo_mapa.png, id=1023, 642.4pt x 481.8pt>
 File: engine/dados/analise/img/pintor_modelo_mapa.png Graphic file (type png)
 <use engine/dados/analise/img/pintor_modelo_mapa.png>
 Package pdftex.def Info: engine/dados/analise/img/pintor_modelo_mapa.png  used 
 on input line 1798.
 (pdftex.def)             Requested size: 145.68144pt x 101.97968pt.
-
-
-[61] (./engine/dados/analise/suavidade.tex)
+ (./engine/dados/analise/suavidade.tex)
 
 [62 <./engine/dados/analise/img/pintor_composta_ref.png (PNG copy)> <./engine/d
 ados/analise/img/pintor_composta_alt.png (PNG copy)> <./engine/dados/analise/im
 g/pintor_composta_mapa.png (PNG copy)> <./engine/dados/analise/img/pintor_model
 o_ref.png (PNG copy)> <./engine/dados/analise/img/pintor_modelo_alt.png (PNG co
 py)> <./engine/dados/analise/img/pintor_modelo_mapa.png (PNG copy)>]
-<engine/dados/analise/img/sombreamento_esfera_ref.png, id=1037, 642.4pt x 481.8
+<engine/dados/analise/img/sombreamento_esfera_ref.png, id=1040, 642.4pt x 481.8
 pt>
 File: engine/dados/analise/img/sombreamento_esfera_ref.png Graphic file (type p
 ng)
@@ -2399,7 +2399,7 @@ ng)
 Package pdftex.def Info: engine/dados/analise/img/sombreamento_esfera_ref.png  
 used on input line 1825.
 (pdftex.def)             Requested size: 182.09486pt x 149.9633pt.
-<engine/dados/analise/img/sombreamento_esfera_alt.png, id=1039, 642.4pt x 481.8
+<engine/dados/analise/img/sombreamento_esfera_alt.png, id=1042, 642.4pt x 481.8
 pt>
 File: engine/dados/analise/img/sombreamento_esfera_alt.png Graphic file (type p
 ng)
@@ -2411,45 +2411,48 @@ used on input line 1826.
 
 [63 <./engine/dados/analise/img/sombreamento_esfera_ref.png (PNG copy)> <./engi
 ne/dados/analise/img/sombreamento_esfera_alt.png (PNG copy)>]
+(./engine/dados/analise/fig_sintese.tex)
 
 [64]
 
 [65]
 
-[66
+[66]
+
+[67
 
 ]
 
-[67]
+[68]
 
-[68
+[69
 
 ]
 
-[69] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+[70] (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 
-[70
+[71
 
 ]
 
-[71] (./engine/dados/analise/apendice_cubo.tex)
+[72] (./engine/dados/analise/apendice_cubo.tex)
 (./engine/dados/analise/apendice_esfera.tex)
 (./engine/dados/analise/apendice_modelo.tex
 
-[72
+[73
 
 ]) (./engine/dados/analise/apendice_composta.tex
 
-[73])
-
-[74]
+[74])
 
 [75]
+
+[76]
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
@@ -2472,13 +2475,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 56470 strings out of 473190
- 1187165 string characters out of 5715800
- 2262405 words of memory out of 5000000
- 78080 multiletter control sequences out of 15000+600000
- 694109 words of font info for 478 fonts, out of 8000000 for 9000
+ 56510 strings out of 473190
+ 1188114 string characters out of 5715800
+ 2267756 words of memory out of 5000000
+ 78111 multiletter control sequences out of 15000+600000
+ 694239 words of font info for 480 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,19n,117p,7077b,4447s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,19n,117p,10189b,4447s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></us
 r/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/
 texlive/2025/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/local/texlive
@@ -2491,10 +2494,10 @@ bi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><
 /usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb></usr/loca
 l/texlive/2025/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/local/texlive
 /2025/texmf-dist/fonts/type1/public/newtx/ztmr.pfb>
-Output written on main.pdf (76 pages, 1453394 bytes).
+Output written on main.pdf (77 pages, 1463949 bytes).
 PDF statistics:
- 1531 PDF objects out of 1728 (max. 8388607)
- 1394 compressed objects within 14 object streams
- 324 named destinations out of 1000 (max. 500000)
+ 1544 PDF objects out of 1728 (max. 8388607)
+ 1405 compressed objects within 15 object streams
+ 327 named destinations out of 1000 (max. 500000)
  83207 words of extra memory for PDF output out of 89155 (max. 10000000)
 

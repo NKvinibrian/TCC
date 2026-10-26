@@ -506,7 +506,8 @@ def main():
                   "Pico de \\emph{heap}", "RAM total", "\\emph{Flash}"],
                  linhas, "llrrrrr", grupos=grupos, colsep="4pt",
                  nota="Valores em KB. Estática: \\emph{buffers} da \\emph{engine}; RAM total: "
-                      "segmento de dados do binário, incluindo o ambiente de execução; "
+                      "segmento de dados do binário, incluindo o ambiente de execução, "
+                      "na configuração com sombreamento de Gouraud, a maior do grupo; "
                       "\\emph{flash}: faixa de tamanho do binário entre as configurações.",
                  posicao="htbp")
     macros["SramMax"] = num(execs["estatico_b"].max(), 0)
@@ -773,6 +774,80 @@ def main():
               f"\\ref{{leg:int-{a}-{b}}}", ""]
         texto = "\n".join(L).replace("ymin=0,", f"ymin=0, ymax={ymax * 1.1:.0f},")
         (SAIDA / f"fig_interacao_{a}_{b}.tex").write_text(texto)
+
+    # 8d. Síntese: tempo total contra divergência, as duas dimensões que separam as
+    # configurações (a memória cabe em todas). Um ponto por configuração; as séries
+    # são os níveis da visibilidade, com as cores de referência e alternativo das
+    # interações. Cheio é float com culling ligado, as duas escolhas que não dependem
+    # da cena. O anel marca a mais rápida que não diverge da referência no pior quadro.
+    if qual is not None:
+        ylim = (-0.03, 0.56)
+        series = [("zbuffer", False), ("paint", False), ("zbuffer", True), ("paint", True)]
+        marca_vis = {"zbuffer": ("nivelRef", "*"), "paint": ("nivelAlt", "square*")}
+
+        def estilo(vis, cheio):
+            c, m = marca_vis[vis]
+            if cheio:
+                return (f"only marks, mark={m}, mark size=2pt, "
+                        f"mark options={{fill={c}, draw=white, line width=0.3pt}}")
+            return (f"only marks, mark={m}, mark size=1.9pt, "
+                    f"mark options={{fill=white, draw={c}, line width=0.7pt}}")
+
+        legenda = [estilo("zbuffer", True), estilo("paint", True),
+                   estilo("zbuffer", False), estilo("paint", False),
+                   "only marks, mark=o, mark size=3.6pt, black, line width=0.8pt",
+                   "dashed, thin, black!60"]
+        rotulos = ["\\emph{z-buffer}, com \\texttt{float} e \\emph{culling} ligado",
+                   "pintor, com \\texttt{float} e \\emph{culling} ligado",
+                   "\\emph{z-buffer}, demais configurações",
+                   "pintor, demais configurações",
+                   "mais rápida sem divergência",
+                   f"orçamento de {num(ORCAMENTO_MS, 0)}~ms"]
+        L = ["% gerado por tools/analyze.py — não editar", *cores_nivel,
+             "\\begin{tikzpicture}",
+             "\\begin{groupplot}[group style={group size=2 by 2, horizontal sep=0.9cm,"
+             " vertical sep=1.5cm, y descriptions at=edge left},",
+             f"    scale only axis, width=6.3cm, height=3.9cm, ymin={ylim[0]}, "
+             f"ymax={ylim[1]},",
+             "    ytick={0,0.1,0.2,0.3,0.4,0.5}, ylabel={divergência no pior quadro (\\%)},",
+             "    label style={font=\\footnotesize}, tick label style={font=\\scriptsize},",
+             "    title style={font=\\footnotesize},",
+             "    /pgf/number format/use comma, /pgf/number format/fixed]"]
+        for i, cena in enumerate(cenas):
+            d = desc_todas[desc_todas["cena"] == cena]
+            # Escala de tempo própria por cena, em múltiplos de 5 ms, sempre com o
+            # orçamento dentro do painel.
+            x0 = 5 * int((d["total"].min() - 0.5) // 5)
+            x1 = 5 * -int(-(max(d["total"].max(), ORCAMENTO_MS) + 0.5) // 5)
+            extra = f", xmin={x0}, xmax={x1}"
+            if i >= len(cenas) - 2:
+                extra += ", xlabel={tempo total por quadro (ms)}"
+            if i == len(cenas) - 1:
+                extra += (", legend to name=leg:sintese, legend columns=2, "
+                          "legend cell align=left, legend style={font=\\scriptsize, "
+                          "draw=none, /tikz/every even column/.append style="
+                          "{column sep=0.5cm}}")
+            L.append(f"\\nextgroupplot[title={{{nome_cena(cena)}}}{extra}]")
+            if i == len(cenas) - 1:
+                for est, rot in zip(legenda, rotulos):
+                    L.append(f"\\addlegendimage{{{est}}}")
+                    L.append(f"\\addlegendentry{{{rot}}}")
+            # Vazados primeiro: os cheios, que formam o canto rápido, ficam por cima.
+            for vis, cheio in series:
+                sel = d[(d["vis"] == vis) &
+                        (((d["escalar"] == "float") & (d["cull"] == "on")) == cheio)]
+                pts = " ".join(f"({r.total:.3f},{r.forte_max_pct:.4f})"
+                               for r in sel.itertuples())
+                L.append(f"\\addplot[{estilo(vis, cheio)}, forget plot] "
+                         f"coordinates {{{pts}}};")
+            exata = d[d["forte_max_pct"] == 0].sort_values("total").iloc[0]
+            L.append(f"\\addplot[{legenda[4]}, forget plot] "
+                     f"coordinates {{({exata.total:.3f},{exata.forte_max_pct:.4f})}};")
+            L.append(f"\\addplot[{legenda[5]}, forget plot] coordinates "
+                     f"{{({ORCAMENTO_MS},{ylim[0]}) ({ORCAMENTO_MS},{ylim[1]})}};")
+        L += ["\\end{groupplot}", "\\end{tikzpicture}", "", "\\vspace{2pt}",
+              "\\ref{leg:sintese}\\par", ""]
+        (SAIDA / "fig_sintese.tex").write_text("\n".join(L))
 
     # ---------------------------------------------------------------------------
     # 9. Altura da faixa: medição auxiliar no alvo, fora do desenho fatorial

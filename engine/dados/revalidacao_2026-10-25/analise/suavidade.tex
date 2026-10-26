@@ -1,0 +1,20 @@
+\begin{tabela}[H]
+    \centering
+    \caption{Suavidade da imagem nos dois sombreamentos}
+    \label{tab:suavidade}
+    {\footnotesize
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Cena} & \textbf{Plano: iguais} & \textbf{Plano: saltos} & \textbf{Gouraud: iguais} & \textbf{Gouraud: saltos} \\
+        \midrule
+        Cubo & 98,7\% & 0,96\% & 96,2\% & 0,92\% \\
+        Esfera & 92,4\% & 1,87\% & 57,5\% & 0,01\% \\
+        Modelo & 86,8\% & 3,70\% & 52,7\% & 1,55\% \\
+        Composta & 96,8\% & 2,29\% & 94,8\% & 2,22\% \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{2pt}
+    {\footnotesize FONTE: O autor. Pares de pixels horizontalmente vizinhos pertencentes à cena: fração de pares idênticos e de pares com salto maior que 32 (escala de 8 bits). Médias sobre a órbita.\par}
+\end{tabela}
