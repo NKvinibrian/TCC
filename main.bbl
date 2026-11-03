@@ -276,6 +276,54 @@
       \field{title}{Computer graphics}
       \field{year}{1990}
     \endentry
+    \entry{frolov2020}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=840cddfd43687c931107275daf5de0ee}{%
+           family={Frolov},
+           familyi={F\bibinitperiod},
+           given={Vladimir\bibnamedelima Alexandrovich},
+           giveni={V\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=962fcb9990289155b98d2817b7c16999}{%
+           family={Galaktionov},
+           familyi={G\bibinitperiod},
+           given={Vladimir\bibnamedelima Alexandrovich},
+           giveni={V\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3efd10ddf5c68b50f758b3377c9ca0d6}{%
+           family={Barladyan},
+           familyi={B\bibinitperiod},
+           given={Boris\bibnamedelima Haimovich},
+           giveni={B\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Podgorica}%
+      }
+      \strng{namehash}{e964d2ff0aab9388e8e634079cc71f5c}
+      \strng{fullhash}{e964d2ff0aab9388e8e634079cc71f5c}
+      \strng{fullhashraw}{e964d2ff0aab9388e8e634079cc71f5c}
+      \strng{bibnamehash}{e964d2ff0aab9388e8e634079cc71f5c}
+      \strng{authorbibnamehash}{e964d2ff0aab9388e8e634079cc71f5c}
+      \strng{authornamehash}{e964d2ff0aab9388e8e634079cc71f5c}
+      \strng{authorfullhash}{e964d2ff0aab9388e8e634079cc71f5c}
+      \strng{authorfullhashraw}{e964d2ff0aab9388e8e634079cc71f5c}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematica Montisnigri}
+      \field{title}{Comparative study of high performance software rasterization techniques}
+      \field{volume}{47}
+      \field{year}{2020}
+      \field{pages}{152\bibrangedash 175}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.20948/mathmontis-2020-47-13
+      \endverb
+    \endentry
     \entry{gambetta2021}{book}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=1cf0f11213db40d088c94d74a6cb71b3}{%
@@ -466,6 +514,43 @@
       \field{year}{2004}
       \field{pages}{75\bibrangedash 105}
       \range{pages}{31}
+    \endentry
+    \entry{lempiainen2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=40f4ac217cfefef3618bec54123cf502}{%
+           family={Lempiainen},
+           familyi={L\bibinitperiod},
+           given={Jarkko},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{40f4ac217cfefef3618bec54123cf502}
+      \strng{fullhash}{40f4ac217cfefef3618bec54123cf502}
+      \strng{fullhashraw}{40f4ac217cfefef3618bec54123cf502}
+      \strng{bibnamehash}{40f4ac217cfefef3618bec54123cf502}
+      \strng{authorbibnamehash}{40f4ac217cfefef3618bec54123cf502}
+      \strng{authornamehash}{40f4ac217cfefef3618bec54123cf502}
+      \strng{authorfullhash}{40f4ac217cfefef3618bec54123cf502}
+      \strng{authorfullhashraw}{40f4ac217cfefef3618bec54123cf502}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{subtitle}{low-level {2D/3D} graphics library}
+      \field{title}{{EmberGL}}
+      \field{urlday}{2}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/EmberGL-org/EmberGL
+      \endverb
+      \verb{url}
+      \verb https://github.com/EmberGL-org/EmberGL
+      \endverb
     \endentry
     \entry{newell1975}{thesis}{}{}
       \name{author}{1}{}{%
@@ -760,6 +845,43 @@
       \field{edition}{3}
       \field{title}{Fundamentals of computer graphics}
       \field{year}{2009}
+    \endentry
+    \entry{singh2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=29c0d066a49ef45cff8594e185895b2d}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Arvind},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{29c0d066a49ef45cff8594e185895b2d}
+      \strng{fullhash}{29c0d066a49ef45cff8594e185895b2d}
+      \strng{fullhashraw}{29c0d066a49ef45cff8594e185895b2d}
+      \strng{bibnamehash}{29c0d066a49ef45cff8594e185895b2d}
+      \strng{authorbibnamehash}{29c0d066a49ef45cff8594e185895b2d}
+      \strng{authornamehash}{29c0d066a49ef45cff8594e185895b2d}
+      \strng{authorfullhash}{29c0d066a49ef45cff8594e185895b2d}
+      \strng{authorfullhashraw}{29c0d066a49ef45cff8594e185895b2d}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{subtitle}{a tiny {2D/3D} graphics library}
+      \field{title}{{TGX}}
+      \field{urlday}{2}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/vindar/tgx
+      \endverb
+      \verb{url}
+      \verb https://github.com/vindar/tgx
+      \endverb
     \endentry
     \entry{spagnolo2025}{online}{}{}
       \name{author}{2}{}{%

@@ -369,7 +369,8 @@ def main():
                   "Total"], linhas, "llrrrr", colsep="4pt",
                  nota="Diferença média, em ms, entre as 16 configurações com o nível "
                       "alternativo e as 16 com o de referência, na média das quatro cenas. "
-                      "Valores negativos: o nível alternativo é mais rápido naquela parcela.")
+                      "Valores negativos: o nível alternativo é mais rápido naquela parcela.",
+                 posicao="htbp")
     pd.DataFrame([{"fator": f, "parcela": c, "cena": cena, "delta_ms": v}
                   for f, dd in parcelas for c, s in dd.items() for cena, v in s.items()]
                  ).to_csv(SAIDA / "parcelas.csv", index=False)
@@ -440,9 +441,9 @@ def main():
                  "Efeito de cada fator no tempo de processamento",
                  "tab:efeitos", ["Fator", "Mudança de nível"] + [nome_cena(c) for c in cenas],
                  linhas, "ll" + "r" * len(cenas), colsep="4pt",
-                 nota="Variação percentual do tempo de processamento (geometria e desenho) "
-                      "ao trocar o nível de referência pelo alternativo, sobre as 16 "
-                      "configurações de cada nível; entre parênteses, $\\eta^2$ do efeito "
+                 nota="Variação percentual entre as médias do tempo de processamento (geometria "
+                      "e desenho) das 16 configurações de cada nível, do nível de referência "
+                      "para o alternativo; entre parênteses, $\\eta^2$ do efeito "
                       "principal (\\%).",
                  posicao="htbp")
 
@@ -474,7 +475,8 @@ def main():
                      linhas, "l" + "r" * len(cenas),
                      nota="Valores de $\\eta^2$, em \\%, sobre o tempo de processamento "
                           "(geometria e desenho). Termos com $\\eta^2 \\geq 1\\%$ em alguma "
-                          "cena; todos os termos listados têm $p < 0{,}001$.")
+                          "cena; todos os termos listados têm $p < 0{,}001$.",
+                     posicao="htbp")
         pmax = max(float(aov.loc[t, "PR(>F)"]) for aov in eta.values() for t in termos
                    if t in aov.index and aov.loc[t, "eta2"] >= 0.01)
         print(f"maior p entre os termos listados: {pmax:.2e}")
@@ -605,7 +607,8 @@ def main():
                      "tab:qualidade", ["Alternativa"] + [nome_cena(c) for c in cenas],
                      linhas, "l" + "r" * len(cenas),
                      nota="Referência: \\emph{z-buffer}, função de aresta, \\texttt{float}, "
-                          "\\emph{culling} ligado, com o mesmo sombreamento. Divergência forte: "
+                          "\\emph{culling} ligado, com o mesmo sombreamento. Em cada linha, os fatores "
+                          "não citados ficam no nível de referência. Divergência forte: "
                           "diferença maior que um degrau de quantização em algum canal. "
                           "512 quadros da órbita por cena.",
                      posicao="htbp")
@@ -875,16 +878,17 @@ def main():
             for i, r in enumerate(d.itertuples()):
                 rel = num(r.tot / base.iloc[0], 2) if not base.empty else "--"
                 linhas.append([nome_cena(cena) if i == 0 else "", str(r.h),
-                               str(-(-240 // r.h)), num(r.des, 1), num(r.apr, 1),
+                               str(-(-240 // r.h)), num(r.geo, 1), num(r.des, 1), num(r.apr, 1),
                                num(r.tot, 1), rel, num(r.sram / 1024, 1)])
         tabela_latex(SAIDA / "faixa.tex",
                      "Tempo de quadro em função da altura da faixa, no ESP32",
                      "tab:faixa",
-                     ["Cena", "Altura", "Faixas", "Desenho", "Apresentação", "Total",
-                      "Relativo", "SRAM"], linhas, "lrrrrrrr", grupos=grupos,
+                     ["Cena", "Altura", "Faixas", "Geometria", "Desenho", "Apresentação", "Total",
+                      "Relativo", "SRAM"], linhas, "lrrrrrrrr", grupos=grupos, colsep="4pt",
                      nota="Configuração de referência (\\emph{z-buffer}, função de aresta, "
                           "plano, \\texttt{float}, \\emph{culling} ligado), uma execução por "
-                          "altura sobre a órbita completa. Tempos em ms; Relativo: tempo total "
+                          "altura sobre a órbita completa. Tempos em ms, com as parcelas descritas "
+                          "na Seção~\\ref{sec:harness}; Relativo: tempo total "
                           "dividido pelo da faixa de 16 linhas; SRAM: memória estática (KB). "
                           "As alturas vão até a maior que cabe na memória em cada cena.",
                      posicao="htbp")

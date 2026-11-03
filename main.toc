@@ -41,20 +41,22 @@
 \contentsline {section}{\numberline {3.3}Pulli \emph {et al.}\ (2007) --- \emph {Mobile 3D Graphics with OpenGL ES and M3G}}{30}{section.3.3}%
 \contentsline {section}{\numberline {3.4}Gambetta (2021) --- \emph {Computer Graphics from Scratch}}{31}{section.3.4}%
 \contentsline {section}{\numberline {3.5}Sanglard (2017) --- \emph {Game Engine Black Book: Wolfenstein 3D}}{31}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Quadro Comparativo}{31}{section.3.6}%
+\contentsline {section}{\numberline {3.6}Frolov, Galaktionov e Barladyan (2020) --- \emph {Comparative Study of High Performance Software Rasterization Techniques}}{31}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Singh (2026) --- \emph {TGX}}{32}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Lempiainen (2026) --- \emph {EmberGL}}{32}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Quadro Comparativo}{32}{section.3.9}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Metodologia}}{33}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Visão Geral do Artefato}{33}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Arquitetura Modular}{33}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Ferramentas e Tecnologias}{34}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Classificação Metodológica}{35}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Variáveis e Métricas}{35}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Variáveis independentes (fatores)}{35}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Variáveis dependentes (métricas)}{36}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Variáveis de controle}{36}{subsection.4.5.3}%
-\contentsline {section}{\numberline {4.6}Cenas-Teste}{37}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Protocolo Experimental}{37}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Cronograma}{38}{section.4.8}%
+\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Metodologia}}{34}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Visão Geral do Artefato}{34}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Arquitetura Modular}{34}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Ferramentas e Tecnologias}{35}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Classificação Metodológica}{36}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Variáveis e Métricas}{36}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Variáveis independentes (fatores)}{36}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Variáveis dependentes (métricas)}{37}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Variáveis de controle}{37}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}Cenas-Teste}{38}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Protocolo Experimental}{38}{section.4.7}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Desenvolvimento do Artefato}}{40}{chapter.5}%
 \contentsline {section}{\numberline {5.1}A Fronteira de Portabilidade}{40}{section.5.1}%
@@ -66,26 +68,34 @@
 \contentsline {subsection}{\numberline {5.4.3}A altura da faixa}{43}{subsection.5.4.3}%
 \contentsline {section}{\numberline {5.5}O Contrato de Rasterização}{44}{section.5.5}%
 \contentsline {section}{\numberline {5.6}Aritmética de Ponto Fixo}{45}{section.5.6}%
-\contentsline {section}{\numberline {5.7}As Cenas-Teste}{45}{section.5.7}%
-\contentsline {section}{\numberline {5.8}Instrumentação e Aparato de Medição}{46}{section.5.8}%
-\contentsline {section}{\numberline {5.9}Verificação do Artefato}{47}{section.5.9}%
+\contentsline {section}{\numberline {5.7}As Cenas-Teste}{46}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Instrumentação e Aparato de Medição}{47}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Verificação do Artefato}{48}{section.5.9}%
 \contentsline {section}{\numberline {5.10}Ambiente de Compilação e Organização do Código}{50}{section.5.10}%
-\contentsline {section}{\numberline {5.11}Desvios em Relação ao Planejamento}{50}{section.5.11}%
+\contentsline {section}{\numberline {5.11}Desvios em Relação ao Planejamento}{51}{section.5.11}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {6}\MakeTextUppercase []{Resultados e Discussão}}{53}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Validade da Campanha}{53}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Tempo por Quadro}{54}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Composição do Tempo de Quadro}{55}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Efeito de Cada Fator}{56}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Memória e Tamanho do Binário}{59}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Qualidade Visual}{61}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Síntese: Resposta à Pergunta de Pesquisa}{63}{section.6.7}%
-\contentsline {section}{\numberline {6.8}Ameaças à Validade}{65}{section.6.8}%
+\contentsline {chapter}{\chapternumberline {6}\MakeTextUppercase []{Resultados e Discussão}}{54}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Validade da Campanha}{54}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Tempo por Quadro}{55}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Composição do Tempo de Quadro}{56}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Efeito de Cada Fator}{57}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Memória e Tamanho do Binário}{61}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Qualidade Visual}{62}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Síntese: Resposta à Pergunta de Pesquisa}{65}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Ameaças à Validade}{67}{section.6.8}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {7}\MakeTextUppercase []{Considerações Finais}}{67}{chapter.7}%
+\contentsline {chapter}{\chapternumberline {7}\MakeTextUppercase []{Conclusão}}{69}{chapter.7}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{REFERÊNCIAS}{69}{section*.53}%
+\contentsline {chapter}{REFERÊNCIAS}{71}{section*.52}%
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
@@ -102,8 +112,8 @@
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \cftinsert {A}
-\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Instruções para Compilação e Reprodução}}{71}{appendix.A}%
+\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Instruções para Compilação e Reprodução}}{73}{appendix.A}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \cftinsert {A}
-\contentsline {appendix}{\chapternumberline {B}\MakeTextUppercase []{Resultados por Configuração}}{73}{appendix.B}%
+\contentsline {appendix}{\chapternumberline {B}\MakeTextUppercase []{Resultados por Configuração}}{75}{appendix.B}%

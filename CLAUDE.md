@@ -13,7 +13,7 @@ Contexto do projeto para agentes de IA e colaboradores.
 
 ## Prazos
 
-O cronograma institucional em `Documentos/` é o de 2026-1. Pelo Quadro de cronograma do `main.tex`, o PG II tem checkpoint por volta da semana 11 (outubro/2026: metodologia e implementação documentadas) e entrega para banca na semana 16 (fim de novembro/2026), seguida de apresentação oral (15–20 min) e arguição. Após a banca: correções em até 7 dias e Apêndice CC4 (autorização de publicação). Confirmar as datas exatas de 2026-2 com o curso.
+O cronograma institucional em `Documentos/` é o de 2026-1. Pelo cronograma previsto no PG I (já fora do `main.tex`), o PG II tem checkpoint por volta da semana 11 (outubro/2026: metodologia e implementação documentadas) e entrega para banca na semana 16 (fim de novembro/2026), seguida de apresentação oral (15–20 min) e arguição. Após a banca: correções em até 7 dias e Apêndice CC4 (autorização de publicação). Confirmar as datas exatas de 2026-2 com o curso.
 
 ## Estrutura de arquivos
 
@@ -53,7 +53,7 @@ python3 engine/tools/imagens.py                         # figuras de qualidade (
 1. Capa, folha de rosto, **folha de aprovação** (exigida para banca, UTP p.33–34)
 2. Resumo, Abstract, Listas de Figuras, de Quadros e de **Tabelas**, Sumário
 3. Cap. 1 Introdução · Cap. 2 Fundamentação Teórica · Cap. 3 Trabalhos Relacionados
-4. Cap. 4 Metodologia · Cap. 5 Desenvolvimento do Artefato · **Cap. 6 Resultados e Discussão** · Cap. 7 Considerações Finais
+4. Cap. 4 Metodologia · Cap. 5 Desenvolvimento do Artefato · **Cap. 6 Resultados e Discussão** · Cap. 7 Conclusão
 5. Referências · Apêndice A (compilação e reprodução) · Apêndice B (resultados por configuração)
 
 ## Normas UTP aplicadas
@@ -67,7 +67,7 @@ O documento segue a 4ª edição das Normas Técnicas UTP (2024). Principais dec
 - **Paginação:** Times 10pt, canto superior direito, visível a partir da Introdução (p.17)
 - **Títulos:** mesmo tamanho do corpo (12pt); chapter negrito + MAIÚSCULAS; section MAIÚSCULAS sem negrito; subsection inicial maiúscula sem negrito; indicativo numérico separado do título por **um espaço** (`\setsecnumformat`) (p.16)
 - **Capa / folha de rosto / folha de aprovação:** p.29, p.31, p.33–34
-- **Palavras-chave:** separadas por ponto-e-vírgula, finalizadas por ponto (p.36)
+- **Palavras-chave:** separadas por ponto-e-vírgula, finalizadas por ponto (p.36); no abstract, o rótulo é "Key words", em duas palavras (p.37)
 - **Figuras:** identificação acima (`Figura N – Título`), fonte abaixo em Times 10, e chamada no texto pelo número (p.20–22)
 - **Tabela × Quadro (p.24–26):** dados com tratamento estatístico vão em **Tabela** (ambiente `tabela`, traço só no topo, sob o cabeçalho e no fim: `\toprule`/`\midrule`/`\bottomrule`; grupos de linhas separados por `\addlinespace`, nunca por traço interno; sem bordas laterais); características e relações sem cálculo vão em **Quadro** (ambiente `table`, contorno completo)
 - **Referências:** centralizado, 12pt negrito; ordem alfabética, espaçamento simples (p.64); só o título em negrito — subtítulo vai no campo `subtitle` do `.bib`; intervalos de página com hífen (p.92)
@@ -95,6 +95,7 @@ Espaçamentos: `\afterchapskip` e `\setafter(sub)(sub)secskip` = `\baselineskip`
 
 ## Decisões de conteúdo relevantes
 
+- **Orientação enviada a todos por um dos orientadores do TCC (e-mail, novembro/2026):** o documento não tem mais cronograma, e o capítulo final se chama "Conclusão", não "Considerações Finais".
 - **Desenho experimental: 5 fatores, 32 configurações** (visibilidade, rasterização, sombreamento, aritmética, backface culling) × 4 cenas × 3 repetições. O orientador sugeriu reduzir o escopo no PG I e a versão corrigida chegou a fixar Q16.16; em 03/10/2026 o autor decidiu manter a aritmética como fator complementar, porque a implementação já estava pronta e o ESP32 tem FPU (Q16.16 mede ~40% mais lento).
 - **Correção da normal da face em Q16.16 (03/10/2026):** a métrica de qualidade visual revelou que o produto vetorial truncado a Q16.16 estragava a normal de triângulos pequenos (bule com sombreamento plano). `face_normal` ganhou sobrecarga fx16 em 64 bits; os binários float saíram idênticos; as execuções fx16 anteriores estão em `engine/dados/descartado_fx16_pre_correcao/`.
 - **Campanha refeita duas vezes em 03/10/2026, com os dados anteriores preservados em `engine/dados/descartado_*`.**
